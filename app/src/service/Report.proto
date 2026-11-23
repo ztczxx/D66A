@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package service;
+
+
+// 子命令
+message Subcommand {
+    string cmd = 1;            // 命令
+    uint32 timeout = 2;         // 超时时间
+    string fundesc = 3;         // 功能描述
+}
+
+
+// 序列组
+message SequenceGroup{ 
+    repeated Subcommand subcommands = 1;           // 子命令
+}
+
+
+
+// 命令结果
+message CmdResult{
+    int32 code_type = 1; // 0 命令返回码 1 锁返回码 (如果返回类型是 锁返回码 那么基本肯定就是有错误了)
+    int32 code = 2;                 // 返回码 超时 modbus错误 停止
+    string data = 3;         // (锁返回码的情况 是锁名称) (需要返回值的情况)
+}
+// 组结果
+message GroupResult{
+    repeated CmdResult cmd_results = 1; // 命令结果
+}
+
+// 伺服电机恢复结果
+message ServoRestoreResult{
+    int32 device_id = 1;
+    int32 position = 2;
+    int32 code = 3;
+    string msg = 4;
+};
+// 舵机恢复结果
+message AngleServoRestoreResult{
+    uint32 device_id = 1;
+    int32 angle = 2;
+    int32 code = 3;
+    string msg = 4;
+};
+
+
+// 数据
+message ReportData{
+    string command = 1;                             // 命令
+    string desc = 2;                                // 描述
+    repeated SequenceGroup sequence_groups = 3;     // 序列组
+    repeated GroupResult group_results = 4;         // 组命令结果
+    uint32 main_state = 5;                          // 主状态
+    string task_id = 6;                             // 命令ID用来区别不同命令的运行结果
+    map<int32, int32> servo_last_pos_ = 7;          // 伺服最后一次工作点位
+    map<uint32, int32> angle_servo_last_angle_ = 8;  // 舵机最后一次工作点位
+    repeated ServoRestoreResult servo_restore_result = 9;     // 伺服恢复结果
+    repeated AngleServoRestoreResult angle_servo_restore_result = 10; // 舵机恢复结果
+}

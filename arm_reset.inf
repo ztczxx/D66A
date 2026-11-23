@@ -1,0 +1,121 @@
+arm_reset:
+{
+    en = 1;
+    cmd_send =0;//发送命令
+    debug_level = 1;
+    timeout_ms = 5000;
+    
+    // 位置容差配置
+    x_tolerance = 50;
+    y_tolerance = 50;
+    z_tolerance = 50;
+    
+    // 伺服ID配置
+    x_servo_id = 1;
+    y_servo_id = 2;
+    z_servo_id = 3;
+    
+    // ========== 预检查配置 ==========
+    precheck_enabled = true;
+    precheck_timeout_ms = 2000;
+    
+    // IO点位检查配置
+    io_checks = (
+        {
+            channel = "MachineHandHaveBattFeedback";
+            expected_value = 0;
+            operator = "==";
+            description = "机械手没有电池反馈";
+            required = true;
+        },
+        {
+            channel = "CompressBoardOriginFeedback";
+            expected_value = 1;
+            operator = "==";
+            description = "压紧板原点反馈";
+            required = true;
+        },
+        {
+            channel = "PositioningOriginFeedback";
+            expected_value = 1;
+            operator = "==";
+            description = "定位电机原点反馈";
+            required = true;
+        },
+        {
+            channel = "HandlePositioningOriginFeedback";
+            expected_value = 1;
+            operator = "==";
+            description = "把手定位原点反馈";
+            required = true;
+        },
+        {
+            channel = "PlatformOriginFeedback";
+            expected_value = 1;
+            operator = "==";
+            description = "升降平台原点反馈";
+            required = true;
+        }
+    );
+    
+    // 伺服位置检查
+    servo_checks = (
+        {
+            servo_id = "servo_pos:compress_board_origin";
+            expected_value = true;
+            operator = "==";
+            description = "压紧板在原点检查";
+            required = true;
+        },
+        {
+            servo_id = "servo_pos:positioning_origin";
+            expected_value = true;
+            operator = "==";
+            description = "定位电机在原点检查";
+            required = true;
+        },
+        {
+            servo_id = "servo_pos:hand_positioning_origin";
+            expected_value = true;
+            operator = "==";
+            description = "把手定位电机在原点检查";
+            required = true;
+        },
+        {
+            servo_id = "servo_pos:platform_origin";
+            expected_value = true;
+            operator = "==";
+            description = "平台在原点检查";
+            required = true;
+        }
+    );
+    
+    // 动作列表
+    actions = (
+        {
+            action_code = 0;
+            action_name = "CmdToArmToOriginYZX";
+            description = "YZX顺序回原点";
+        },
+        {
+            action_code = 1;
+            action_name = "CmdToArmBatY2ToOriginZYX";
+            description = "Y到2仓准备插入点，ZYX顺序回原点";
+        },
+        {
+            action_code = 2;
+            action_name = "CmdToArmBatY4ToOriginZYX";
+            description = "Y到4仓准备插入点，ZYX顺序回原点";
+        },
+        {
+            action_code = 3;
+            action_name = "CmdToCloseHandSnap";
+            description = "关闭电池提手卡扣";
+        },
+        {
+            action_code = 4;
+            action_name = "CmdToArmToOriginZYX";
+            description = "ZYX顺序回原点";
+        }
+    );
+};

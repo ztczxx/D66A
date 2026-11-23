@@ -1,0 +1,63 @@
+#include "hr_robot_monitor_thread.hpp"
+
+#include "hr_config.hpp"
+#include "hr_logger.hpp"
+#include "hr_robot_state_cache.hpp"
+#include "hr_robot_zmq_client.hpp"
+
+#include <chrono>
+#include <thread>
+
+namespace hr::thread
+{
+    int RobotZmqMonitor()
+    {
+        auto cfg = hr::config::ConfigFactory::GetRobotProxy();
+        if (!cfg || !cfg->Enabled())
+        {
+            LINFO("RobotZmqMonitor disabled (robot_proxy.enabled=false or missing)");
+            return 0;
+        }
+
+        auto &client = hr::robot::RobotZmqClient::Instance();
+        if (!client.Init(cfg->Endpoint(), static_cast<int>(cfg->RecvTimeoutMs())))
+        {
+            LERROR("RobotZmqMonitor: initial connect failed, will retry in loop");
+        }
+
+        const auto cycle = std::chrono::milliseconds(cfg->PollCycleMs() > 0 ? cfg->PollCycleMs() : 100);
+        auto next_deadline = std::chrono::steady_clock::now();
+
+        while (true)
+        {
+            next_deadline += cycle;
+
+            if (!client.IsReady())
+            {
+                client.Init(cfg->Endpoint(), static_cast<int>(cfg->RecvTimeoutMs()));
+            }
+
+            hr::robot::RobotStateSnapshot snap;
+            auto [rc, msg] = client.FetchState(snap);
+            if (rc == 0)
+            {
+                hr::robot::RobotStateCache::Instance().SetState(snap);
+            }
+            else
+            {
+                hr::robot::RobotStateCache::Instance().Clear();
+                LERROR("RobotZmqMonitor fetch failed: {} ({})", msg, rc);
+            }
+
+            const auto now = std::chrono::steady_clock::now();
+            if (now < next_deadline)
+            {
+                std::this_thread::sleep_for(next_deadline - now);
+            }
+            else
+            {
+                next_deadline = now;
+            }
+        }
+    }
+}

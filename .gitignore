@@ -1,0 +1,96 @@
+# ---- 依赖 / 虚拟环境 ----
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ---- CMake / 构建产物 ----
+build/
+build_*/
+cmake-build-*/
+out/
+dist/
+install/
+app/build/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.sdd-tmp
+.ninja_deps
+.ninja_log
+
+# 本机编译输出 / 辅助目录
+z_bin/
+bin/
+
+# 根目录编译数据库（由 cmake 生成，指向 build/）
+/compile_commands.json
+
+# clangd 索引缓存（保留项目级 .clangd 配置）
+.cache/
+**/.cache/
+
+# ---- IDE ----
+.idea/
+*.iml
+*.user
+*.user.*
+*.suo
+*.ncb
+*.swp
+*~
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+app/.vscode/*
+!app/.vscode/settings.json
+
+# ---- 日志 / 运行时垃圾 ----
+logs/
+*.log
+cal1.txt
+*.core
+core.*
+
+# ---- 密钥 / 本地环境（不误伤 libs 里示例证书） ----
+.env
+.env.*
+/*.key
+/*.pem
+/secrets/
+
+# ---- third_party in-source 构建残留 ----
+third_party/libmodbus/.libs/
+third_party/libmodbus/*.lo
+third_party/libmodbus/*.la
+third_party/libmodbus/*.o
+third_party/libmodbus/config.status
+third_party/libmodbus/config.log
+third_party/libmodbus/libtool
+third_party/libmodbus/stamp-h1
+third_party/sqlite/config.status
+third_party/sqlite/config.log
+third_party/sqlite/.libs/
+
+# Boost 本地 b2 编译残留
+libs/boost-*/bin.v2/
+libs/boost-*/b2
+libs/boost-*/bjam
+libs/boost-*/project-config.jam
+libs/boost-*/boost/
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
+desktop.ini

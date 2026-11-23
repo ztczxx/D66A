@@ -1,0 +1,557 @@
+#include "hr_logger.hpp"
+#include <vector>
+#include <algorithm>
+#include "hr_action_command.hpp"
+#include "hr_action_robot.hpp"
+
+namespace hr::action {
+    // 静态成员定义
+    std::unordered_map<std::string, ActionCommand::CmdFunc> ActionCommand::cmd_map;
+    std::unordered_map<std::string, ActionCommand::CmdFunc> ActionCommand::feedback_map;
+    std::shared_ptr<ActionSetPos> ActionCommand::action_instance_ptr;
+
+    // 初始化函数映射
+    int ActionCommand::Init(std::shared_ptr<ActionSetPos> instance_ptr) {
+        if (instance_ptr == nullptr) {
+            LERROR("ActionCommand::Init() - SetPosAction instance is null");
+            return -1;
+        }
+
+        action_instance_ptr = instance_ptr;
+        cmd_map.clear();
+        feedback_map.clear();
+
+        try {
+            cmd_map["ResetAction"] = [](std::string param, uint64_t timeout) {
+                return std::make_pair(0, std::string());
+            };
+            // 顶盖机构原点
+            cmd_map["ALeftTopCoverToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftTopCoverToOrigin(param, timeout);
+            };
+            cmd_map["BRightTopCoverToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightTopCoverToOrigin(param, timeout);
+            };
+            cmd_map["FrontBackClampToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->FrontBackClampToOrigin(param, timeout);
+            };
+            cmd_map["LeftClampToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->LeftClampToOrigin(param, timeout);
+            };
+            cmd_map["RightClampToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->RightClampToOrigin(param, timeout);
+            };
+            // 左顶盖机构位置
+            cmd_map["ALeftTopCoverClose"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftTopCoverClose(param, timeout);
+            };
+            cmd_map["ALeftTopCoverToMiddle"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftTopCoverToMiddle(param, timeout);
+            };
+            cmd_map["ALeftUavFrontBackClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftUavFrontBackClamp(param, timeout);
+            };
+            cmd_map["ALeftUavLeftClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftUavLeftClamp(param, timeout);
+            };
+            cmd_map["ALeftUavRightClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftUavRightClamp(param, timeout);
+            };
+            cmd_map["AUavLeftClampRePush"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->AUavLeftClampRePush(param, timeout);
+            };
+            cmd_map["AUavRightClampRePush"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->AUavRightClampRePush(param, timeout);
+            };
+            // 右顶盖机构位置
+            cmd_map["BRightTopCoverClose"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightTopCoverClose(param, timeout);
+            };
+            cmd_map["BRightTopCoverToMiddle"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightTopCoverToMiddle(param, timeout);
+            };
+            cmd_map["BRightUavFrontBackClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightUavFrontBackClamp(param, timeout);
+            };
+            cmd_map["BRightUavLeftClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightUavLeftClamp(param, timeout);
+            };
+            cmd_map["BRightUavRightClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightUavRightClamp(param, timeout);
+            };
+            cmd_map["BUavLeftClampRePush"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BUavLeftClampRePush(param, timeout);
+            };
+            cmd_map["BUavRightClampRePush"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BUavRightClampRePush(param, timeout);
+            };
+            // 升降机构原点
+            cmd_map["ALeftPlatformToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftPlatformToOrigin(param, timeout);
+            };
+            cmd_map["BRightPlatformToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightPlatformToOrigin(param, timeout);
+            };
+            cmd_map["ALeftRetractBladeLifterToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftRetractBladeLifterToOrigin(param, timeout);
+            };
+            cmd_map["BRightRetractBladeLifterToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightRetractBladeLifterToOrigin(param, timeout);
+            };
+            cmd_map["ALeftRetractBladeRotateToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftRetractBladeRotateToOrigin(param, timeout);
+            };
+            cmd_map["BRightRetractBladeRotateToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightRetractBladeRotateToOrigin(param, timeout);
+            };
+            cmd_map["ALeftUavLeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftUavLeftHookHandToOrigin(param, timeout);
+            };
+            cmd_map["ALeftUavRightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftUavRightHookHandToOrigin(param, timeout);
+            };
+            cmd_map["BRightUavLeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightUavLeftHookHandToOrigin(param, timeout);
+            };
+            cmd_map["BRightUavRightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightUavRightHookHandToOrigin(param, timeout);
+            };
+            // 左升降机构位置
+            cmd_map["ALeftPlatformToTop"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftPlatformToTop(param, timeout);
+            };
+            cmd_map["ALeftPlatformToWaitUav"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftPlatformToWaitUav(param, timeout);
+            };
+            cmd_map["ALeftRetractBladeLifterUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftRetractBladeLifterUp(param, timeout);
+            };
+            cmd_map["ALeftRetractBladeRotateToRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftRetractBladeRotateToRotating(param, timeout);
+            };
+            cmd_map["ALeftRetractBladeLifterMidUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftRetractBladeLifterMidUp(param, timeout);
+            };
+            cmd_map["ALeftRetractBladeRotateToMidRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftRetractBladeRotateToMidRotating(param, timeout);
+            };
+            cmd_map["ALeftRetractBladeLifterFirstUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftRetractBladeLifterFirstUp(param, timeout);
+            };
+            cmd_map["ALeftRetractBladeRotateToFirstRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftRetractBladeRotateToFirstRotating(param, timeout);
+            };
+            cmd_map["ALeftUavLeftHookHandAction"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftUavLeftHookHandAction(param, timeout);
+            };
+            cmd_map["ALeftUavRightHookHandAction"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftUavRightHookHandAction(param, timeout);
+            };
+            // 右升降机构位置
+            cmd_map["BRightPlatformToTop"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightPlatformToTop(param, timeout);
+            };
+            cmd_map["BRightPlatformToWaitUav"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightPlatformToWaitUav(param, timeout);
+            };
+            cmd_map["BRightRetractBladeLifterUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightRetractBladeLifterUp(param, timeout);
+            };
+            cmd_map["BRightRetractBladeRotateToRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightRetractBladeRotateToRotating(param, timeout);
+            };
+            cmd_map["BRightRetractBladeLifterMidUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightRetractBladeLifterMidUp(param, timeout);
+            };
+            cmd_map["BRightRetractBladeRotateToMidRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightRetractBladeRotateToMidRotating(param, timeout);
+            };
+            cmd_map["BRightRetractBladeLifterFirstUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightRetractBladeLifterFirstUp(param, timeout);
+            };
+            cmd_map["BRightRetractBladeRotateToFirstRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightRetractBladeRotateToFirstRotating(param, timeout);
+            };
+            cmd_map["BRightUavLeftHookHandAction"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightUavLeftHookHandAction(param, timeout);
+            };
+            cmd_map["BRightUavRightHookHandAction"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightUavRightHookHandAction(param, timeout);
+            };
+            // ========== 伺服失能 ==========
+            cmd_map["ACoverformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ACoverformServoDisable(param, timeout);
+            };
+            cmd_map["BCoverformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BCoverformServoDisable(param, timeout);
+            };
+            cmd_map["FrontBackClampformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->FrontBackClampformServoDisable(param, timeout);
+            };
+            cmd_map["LeftClampformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->LeftClampformServoDisable(param, timeout);
+            };
+            cmd_map["RightClampformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->RightClampformServoDisable(param, timeout);
+            };
+            cmd_map["APlatformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->APlatformServoDisable(param, timeout);
+            };
+            cmd_map["ARetractBladeLifterformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ARetractBladeLifterformServoDisable(param, timeout);
+            };
+            cmd_map["ARetractBladeRotateformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ARetractBladeRotateformServoDisable(param, timeout);
+            };
+            cmd_map["ALeftHookHandformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftHookHandformServoDisable(param, timeout);
+            };
+            cmd_map["ARightHookHandformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ARightHookHandformServoDisable(param, timeout);
+            };
+            cmd_map["BPlatformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BPlatformServoDisable(param, timeout);
+            };
+            cmd_map["BRetractBladeLifterformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRetractBladeLifterformServoDisable(param, timeout);
+            };
+            cmd_map["BRetractBladeRotateformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRetractBladeRotateformServoDisable(param, timeout);
+            };
+            cmd_map["BLeftHookHandformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BLeftHookHandformServoDisable(param, timeout);
+            };
+            cmd_map["BRightHookHandformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BRightHookHandformServoDisable(param, timeout);
+            };
+            // ========== Wait ==========
+            // 等待：顶盖机构原点
+            cmd_map["WaitALeftTopCoverToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftTopCoverToOrigin(param, timeout);
+            };
+            cmd_map["WaitBRightTopCoverToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightTopCoverToOrigin(param, timeout);
+            };
+            cmd_map["WaitFrontBackClampToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitFrontBackClampToOrigin(param, timeout);
+            };
+            cmd_map["WaitLeftClampToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitLeftClampToOrigin(param, timeout);
+            };
+            cmd_map["WaitRightClampToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitRightClampToOrigin(param, timeout);
+            };
+            // 等待：左顶盖机构位置
+            cmd_map["WaitALeftTopCoverClose"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftTopCoverClose(param, timeout);
+            };
+            cmd_map["WaitALeftTopCoverToMiddle"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftTopCoverToMiddle(param, timeout);
+            };
+            cmd_map["WaitALeftUavFrontBackClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftUavFrontBackClamp(param, timeout);
+            };
+            cmd_map["WaitALeftUavLeftClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftUavLeftClamp(param, timeout);
+            };
+            cmd_map["WaitALeftUavRightClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftUavRightClamp(param, timeout);
+            };
+            cmd_map["WaitAUavLeftClampRePush"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitAUavLeftClampRePush(param, timeout);
+            };
+            cmd_map["WaitAUavRightClampRePush"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitAUavRightClampRePush(param, timeout);
+            };
+            // 等待：右顶盖机构位置
+            cmd_map["WaitBRightTopCoverClose"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightTopCoverClose(param, timeout);
+            };
+            cmd_map["WaitBRightTopCoverToMiddle"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightTopCoverToMiddle(param, timeout);
+            };
+            cmd_map["WaitBRightUavFrontBackClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightUavFrontBackClamp(param, timeout);
+            };
+            cmd_map["WaitBRightUavLeftClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightUavLeftClamp(param, timeout);
+            };
+            cmd_map["WaitBRightUavRightClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightUavRightClamp(param, timeout);
+            };
+            cmd_map["WaitBUavLeftClampRePush"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBUavLeftClampRePush(param, timeout);
+            };
+            cmd_map["WaitBUavRightClampRePush"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBUavRightClampRePush(param, timeout);
+            };
+            // 等待：升降机构原点
+            cmd_map["WaitALeftPlatformToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftPlatformToOrigin(param, timeout);
+            };
+            cmd_map["WaitBRightPlatformToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightPlatformToOrigin(param, timeout);
+            };
+            cmd_map["WaitALeftRetractBladeLifterToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftRetractBladeLifterToOrigin(param, timeout);
+            };
+            cmd_map["WaitBRightRetractBladeLifterToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightRetractBladeLifterToOrigin(param, timeout);
+            };
+            cmd_map["WaitALeftRetractBladeRotateToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftRetractBladeRotateToOrigin(param, timeout);
+            };
+            cmd_map["WaitBRightRetractBladeRotateToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightRetractBladeRotateToOrigin(param, timeout);
+            };
+            cmd_map["WaitALeftUavLeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftUavLeftHookHandToOrigin(param, timeout);
+            };
+            cmd_map["WaitALeftUavRightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftUavRightHookHandToOrigin(param, timeout);
+            };
+            cmd_map["WaitBRightUavLeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightUavLeftHookHandToOrigin(param, timeout);
+            };
+            cmd_map["WaitBRightUavRightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightUavRightHookHandToOrigin(param, timeout);
+            };
+            // 等待：左升降机构位置
+            cmd_map["WaitALeftPlatformToTop"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftPlatformToTop(param, timeout);
+            };
+            cmd_map["WaitALeftPlatformToWaitUav"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftPlatformToWaitUav(param, timeout);
+            };
+            cmd_map["WaitALeftRetractBladeLifterUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftRetractBladeLifterUp(param, timeout);
+            };
+            cmd_map["WaitALeftRetractBladeRotateToRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftRetractBladeRotateToRotating(param, timeout);
+            };
+            cmd_map["WaitALeftRetractBladeLifterMidUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftRetractBladeLifterMidUp(param, timeout);
+            };
+            cmd_map["WaitALeftRetractBladeRotateToMidRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftRetractBladeRotateToMidRotating(param, timeout);
+            };
+            cmd_map["WaitALeftRetractBladeLifterFirstUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftRetractBladeLifterFirstUp(param, timeout);
+            };
+            cmd_map["WaitALeftRetractBladeRotateToFirstRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftRetractBladeRotateToFirstRotating(param, timeout);
+            };
+            cmd_map["WaitALeftUavLeftHookHandAction"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftUavLeftHookHandAction(param, timeout);
+            };
+            cmd_map["WaitALeftUavRightHookHandAction"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftUavRightHookHandAction(param, timeout);
+            };
+            // 等待：右升降机构位置
+            cmd_map["WaitBRightPlatformToTop"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightPlatformToTop(param, timeout);
+            };
+            cmd_map["WaitBRightPlatformToWaitUav"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightPlatformToWaitUav(param, timeout);
+            };
+            cmd_map["WaitBRightRetractBladeLifterUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightRetractBladeLifterUp(param, timeout);
+            };
+            cmd_map["WaitBRightRetractBladeRotateToRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightRetractBladeRotateToRotating(param, timeout);
+            };
+            cmd_map["WaitBRightRetractBladeLifterMidUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightRetractBladeLifterMidUp(param, timeout);
+            };
+            cmd_map["WaitBRightRetractBladeRotateToMidRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightRetractBladeRotateToMidRotating(param, timeout);
+            };
+            cmd_map["WaitBRightRetractBladeLifterFirstUp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightRetractBladeLifterFirstUp(param, timeout);
+            };
+            cmd_map["WaitBRightRetractBladeRotateToFirstRotating"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightRetractBladeRotateToFirstRotating(param, timeout);
+            };
+            cmd_map["WaitBRightUavLeftHookHandAction"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightUavLeftHookHandAction(param, timeout);
+            };
+            cmd_map["WaitBRightUavRightHookHandAction"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightUavRightHookHandAction(param, timeout);
+            };
+            // ========== 等待IO状态 ==========
+            // 等待IO：顶盖单元
+            cmd_map["WaitTopCoverAOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitTopCoverAOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitTopCoverBOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitTopCoverBOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitFrontRearClampOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitFrontRearClampOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitLeftClampOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitLeftClampOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitRightClampOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitRightClampOriginFeedback(param, timeout);
+            };
+            // 等待IO：无人机A升降平台单元
+            cmd_map["WaitPlatformAOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitPlatformAOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitRetractBladeLifterAOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitRetractBladeLifterAOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitRetractBladeRotateAOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitRetractBladeRotateAOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitLeftHookHandAOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitLeftHookHandAOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitRightHookHandAOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitRightHookHandAOriginFeedback(param, timeout);
+            };
+            // 等待IO：无人机B升降平台单元
+            cmd_map["WaitPlatformBOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitPlatformBOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitRetractBladeLifterBOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitRetractBladeLifterBOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitRetractBladeRotateBOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitRetractBladeRotateBOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitLeftHookHandBOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitLeftHookHandBOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitRightHookHandBOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitRightHookHandBOriginFeedback(param, timeout);
+            };
+
+            // 机械臂（经本地 elibot_control ZMQ；路径来自 servo_config.yaml robot_tasks）
+            cmd_map["ExecuteRobotTask1"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask1(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask2"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask2(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask3"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask3(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask4"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask4(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask5"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask5(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask6"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask6(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask7"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask7(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask8"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask8(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask9"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask9(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask10"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask10(param, timeout);
+            };
+            cmd_map["WaitRobotTask1"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask1(param, timeout);
+            };
+            cmd_map["WaitRobotTask2"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask2(param, timeout);
+            };
+            cmd_map["WaitRobotTask3"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask3(param, timeout);
+            };
+            cmd_map["WaitRobotTask4"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask4(param, timeout);
+            };
+            cmd_map["WaitRobotTask5"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask5(param, timeout);
+            };
+            cmd_map["WaitRobotTask6"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask6(param, timeout);
+            };
+            cmd_map["WaitRobotTask7"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask7(param, timeout);
+            };
+            cmd_map["WaitRobotTask8"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask8(param, timeout);
+            };
+            cmd_map["WaitRobotTask9"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask9(param, timeout);
+            };
+            cmd_map["WaitRobotTask10"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask10(param, timeout);
+            };
+            cmd_map["WaitRobotTaskIdle"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTaskIdle(param, timeout);
+            };
+            cmd_map["CheckRobotAtOrigin"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::CheckRobotAtOrigin(param, timeout);
+            };
+            cmd_map["SetRobotVariable"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::SetRobotVariable(param, timeout);
+            };
+            cmd_map["ClearRobotActiveTask"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ClearRobotActiveTask(param, timeout);
+            };
+
+            LINFO("ActionCommand::Init() - 成功初始化 {} 个动作命令", cmd_map.size());
+            return 0;
+        } catch (const std::exception &e) {
+            LERROR("ActionCommand::Init() - 初始化失败: {}", e.what());
+            cmd_map.clear();
+            return -2;
+        }
+    }
+
+    // 调用指定的命令
+    std::pair<int, std::string> ActionCommand::CallCmd(const std::string &name, const std::string &param,
+                                                       uint64_t timeout) {
+        return cmd_map.at(name)(param, timeout);
+    }
+
+    // 调用指定的命令
+    std::pair<int, std::string> ActionCommand::CallLimit(const std::string &name, const std::string &param,
+                                                         uint64_t timeout) {
+        return feedback_map.at(name)(param, timeout);
+    }
+
+    // 获取所有可用命令列表
+    std::vector<std::string> ActionCommand::GetAvailableCommands() {
+        std::vector<std::string> commands;
+        commands.reserve(cmd_map.size());
+        for (const auto &pair: cmd_map) {
+            commands.push_back(pair.first);
+        }
+        std::sort(commands.begin(), commands.end());
+        return commands;
+    }
+
+    // 获取所有可用反馈列表
+    std::vector<std::string> ActionCommand::GetAvailableFeedbacks() {
+        std::vector<std::string> commands;
+        commands.reserve(feedback_map.size());
+        for (const auto &pair: feedback_map) {
+            commands.push_back(pair.first);
+        }
+        std::sort(commands.begin(), commands.end());
+        return commands;
+    }
+
+    // 检查命令是否存在
+    bool ActionCommand::HasCommand(const std::string &name) {
+        return cmd_map.find(name) != cmd_map.end();
+    }
+
+    // 检查反馈是否存在
+    bool ActionCommand::HasFeedback(const std::string &name) {
+        return feedback_map.find(name) != feedback_map.end();
+    }
+} // namespace hr::action
