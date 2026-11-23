@@ -160,14 +160,14 @@ namespace hr::action
         if (task.sport_type == kSportCartesian)
         {
             LINFO("FUN {} L {} 笛卡尔目标 x={} y={} z={} rx={} ry={} rz={}", __FUNCTION__, __LINE__,
-                  task.robot_pos_cartesian.x, task.robot_pos_cartesian.y, task.robot_pos_cartesian.z,
-                  task.robot_pos_cartesian.rx, task.robot_pos_cartesian.ry, task.robot_pos_cartesian.rz);
+                  task.cartesian_pos.x, task.cartesian_pos.y, task.cartesian_pos.z,
+                  task.cartesian_pos.rx, task.cartesian_pos.ry, task.cartesian_pos.rz);
         }
         else if (task.sport_type == kSportJoint)
         {
             LINFO("FUN {} L {} 关节目标 j1={} j2={} j3={} j4={} j5={} j6={}", __FUNCTION__, __LINE__,
-                  task.robot_pos_joint.j1, task.robot_pos_joint.j2, task.robot_pos_joint.j3, task.robot_pos_joint.j4,
-                  task.robot_pos_joint.j5, task.robot_pos_joint.j6);
+                  task.joint_pos.j1, task.joint_pos.j2, task.joint_pos.j3, task.joint_pos.j4,
+                  task.joint_pos.j5, task.joint_pos.j6);
         }
         return ExecuteWithPath(std::to_string(task.task_id), task.task_path, timeout);
     }
@@ -208,11 +208,11 @@ namespace hr::action
                 bool ok = false;
                 if (task.sport_type == kSportCartesian)
                 {
-                    ok = WithinCartesian(*snap.pose, task.robot_pos_cartesian, uav.robot_tolerance_cartesian);
+                    ok = WithinCartesian(*snap.pose, task.cartesian_pos, uav.cartesian_tolerance);
                 }
                 else
                 {
-                    ok = WithinJoint(*snap.pose, task.robot_pos_joint, uav.robot_tolerance_joint);
+                    ok = WithinJoint(*snap.pose, task.joint_pos, uav.joint_tolerance);
                 }
 
                 if (ok)

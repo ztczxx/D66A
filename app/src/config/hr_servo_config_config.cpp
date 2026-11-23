@@ -139,7 +139,7 @@ namespace hr::config
                 task_id : item["task_id"].as<int32_t>(),
                 task_path : item["task_path"].as<std::string>(),
                 sport_type : item["sport_type"].as<int32_t>(),
-                robot_pos_cartesian : robot_pos_cartesian{
+                cartesian_pos : robot_pos_cartesian{
                     x : cart["x"].as<float>(),
                     y : cart["y"].as<float>(),
                     z : cart["z"].as<float>(),
@@ -147,7 +147,7 @@ namespace hr::config
                     ry : cart["ry"].as<float>(),
                     rz : cart["rz"].as<float>(),
                 },
-                robot_pos_joint : robot_pos_joint{
+                joint_pos : robot_pos_joint{
                     j1 : joint["j1"].as<float>(),
                     j2 : joint["j2"].as<float>(),
                     j3 : joint["j3"].as<float>(),
@@ -220,7 +220,7 @@ namespace hr::config
         // 机械臂误差范围
         {
             const YAML::Node &tol = node["robot_tolerance_cartesian"];
-            uav_config_.robot_tolerance_cartesian = robot_tolerance_cartesian{
+            uav_config_.cartesian_tolerance = robot_tolerance_cartesian{
                 x_tolerance : tol["x_tolerance"].as<float>(),
                 y_tolerance : tol["y_tolerance"].as<float>(),
                 z_tolerance : tol["z_tolerance"].as<float>(),
@@ -231,7 +231,7 @@ namespace hr::config
         }
         {
             const YAML::Node &tol = node["robot_tolerance_joint"];
-            uav_config_.robot_tolerance_joint = robot_tolerance_joint{
+            uav_config_.joint_tolerance = robot_tolerance_joint{
                 j1_tolerance : tol["j1_tolerance"].as<float>(),
                 j2_tolerance : tol["j2_tolerance"].as<float>(),
                 j3_tolerance : tol["j3_tolerance"].as<float>(),

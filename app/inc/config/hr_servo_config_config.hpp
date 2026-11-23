@@ -95,8 +95,8 @@ namespace hr::config {
             int32_t task_id; // 任务id
             std::string task_path; // 任务路径
             int32_t sport_type; // 运动类型
-            robot_pos_cartesian robot_pos_cartesian; // 笛卡尔模式位置
-            robot_pos_joint robot_pos_joint; // 关节模式位置
+            robot_pos_cartesian cartesian_pos; // 笛卡尔模式位置
+            robot_pos_joint joint_pos; // 关节模式位置
         };
 
         struct UavConfig {
@@ -149,8 +149,8 @@ namespace hr::config {
             uint16_t b_retract_blade_rotate_tolerance; // 13 无人机B拨桨旋转
             uint16_t b_left_hook_hand_tolerance; // 14 无人机B左勾手
             uint16_t b_right_hook_hand_tolerance; // 15 无人机B右勾手
-            robot_tolerance_cartesian robot_tolerance_cartesian; // 笛卡尔模式误差范围
-            robot_tolerance_joint robot_tolerance_joint; // 关节模式误差范围
+            robot_tolerance_cartesian cartesian_tolerance; // 笛卡尔模式误差范围
+            robot_tolerance_joint joint_tolerance; // 关节模式误差范围
 
         };
 
