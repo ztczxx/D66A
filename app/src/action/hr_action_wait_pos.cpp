@@ -845,4 +845,56 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
+    // ========== 等待：电池夹爪位置 ==========
+    // 等待电池夹爪回原点（张开即原点，走位置）
+    std::pair<int, std::string> ActionSetPos::WaitBatteryGripperToOrigin(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.battery_gripper_id;
+        int32_t position = uav_config_.battery_gripper.open_pos;
+        uint16_t tolerance = uav_config_.battery_gripper_tolerance;
+        LINFO("id {} position {} tolerance {}", id, position, tolerance);
+        LINFO("FUN {} L {} 等待电池夹爪回原点 位置{}", __FUNCTION__, __LINE__, position);
+        int ret = hr::device::ServoUtil::WaitServoPosition(id,
+                                                           position,
+                                                           tolerance,
+                                                           uav_config_.retry_count,
+                                                           timeout,
+                                                           signal);
+        LINFO("FUN {} L {} 等待电池夹爪回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 等待电池夹爪到电池附近（走位置）
+    std::pair<int, std::string> ActionSetPos::WaitBatteryGripperToNear(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.battery_gripper_id;
+        int32_t position = uav_config_.battery_gripper.near_pos;
+        uint16_t tolerance = uav_config_.battery_gripper_tolerance;
+        LINFO("id {} position {} tolerance {}", id, position, tolerance);
+        LINFO("FUN {} L {} 等待电池夹爪到电池附近 位置{}", __FUNCTION__, __LINE__, position);
+        int ret = hr::device::ServoUtil::WaitServoPosition(id,
+                                                           position,
+                                                           tolerance,
+                                                           uav_config_.retry_count,
+                                                           timeout,
+                                                           signal);
+        LINFO("FUN {} L {} 等待电池夹爪到电池附近 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 等待电池夹爪夹紧电池（走力矩）
+    std::pair<int, std::string> ActionSetPos::WaitBatteryGripperClamp(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.battery_gripper_id;
+        int16_t torque = uav_config_.battery_gripper.clamp_torque;
+        uint16_t tolerance = uav_config_.battery_gripper_torque_tolerance;
+        LINFO("id {} torque {} tolerance {}", id, torque, tolerance);
+        LINFO("FUN {} L {} 等待电池夹爪夹紧电池 力矩{}%", __FUNCTION__, __LINE__, torque);
+        int ret = hr::device::ServoUtil::WaitServoTorque(id,
+                                                         torque,
+                                                         tolerance,
+                                                         uav_config_.retry_count,
+                                                         timeout,
+                                                         signal);
+        LINFO("FUN {} L {} 等待电池夹爪夹紧电池 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        return std::make_pair(ret, std::string());
+    }
+
 }

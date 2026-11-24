@@ -56,6 +56,7 @@ namespace hr::action
             return s == hr::robot::ActiveTaskStatus::Completed || s == hr::robot::ActiveTaskStatus::Failed;
         }
 
+        // 有活跃任务且还在 Pending 或 Running，才算忙
         bool IsBusy(const hr::robot::ActiveTaskSnapshot &t)
         {
             if (!t.has_active)
@@ -97,6 +98,7 @@ namespace hr::action
     {
         (void)timeout;
         auto cfg = hr::config::ConfigFactory::GetRobotProxy();
+        // 代理未启用时不发任务
         if (!cfg || !cfg->Enabled())
         {
             LERROR("FUN {} robot_proxy disabled", __FUNCTION__);
@@ -108,6 +110,7 @@ namespace hr::action
             return {hr::error::HR_CMD_NOT_EXIST, "task path empty"};
         }
 
+        // 监控线程正常时已经连上；未就绪就在这里重连一次
         auto &client = hr::robot::RobotZmqClient::Instance();
         if (!client.IsReady())
         {
@@ -126,6 +129,7 @@ namespace hr::action
             }
         }
 
+        // 任务号带毫秒时间戳，避免和上一次重名
         const std::string task_id = task_key + "_" +
                                     std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(
                                                        std::chrono::system_clock::now().time_since_epoch())
@@ -370,12 +374,14 @@ namespace hr::action
                     {
                         if (snap.active_task.status == hr::robot::ActiveTaskStatus::Failed)
                         {
+                            // 失败时清除任务，并带回臂侧错误码
                             LERROR("FUN {} robot task failed err={}", __FUNCTION__, snap.active_task.robot_task_error);
                             bool cleared = false;
                             hr::robot::RobotZmqClient::Instance().ClearActiveTask(cleared);
                             return {snap.active_task.robot_task_error != 0 ? snap.active_task.robot_task_error : -1,
                                     "robot task failed"};
                         }
+                        // 正常结束时清除任务；清除失败只打警告
                         bool cleared = false;
                         auto [crc, cmsg] = hr::robot::RobotZmqClient::Instance().ClearActiveTask(cleared);
                         if (crc != 0)
@@ -393,10 +399,12 @@ namespace hr::action
                 LERROR("FUN {} WaitRobotTaskIdle timeout", __FUNCTION__);
                 return {hr::error::HR_TIMEOUT_CODE, "wait robot idle timeout"};
             }
+            // 缓存还没拉到第一帧时，会一直睡 50ms 再看
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
     }
 
+    // 在 timeout 内等缓存关节角进入配置原点容差；timeout 为 0 时立刻超时
     std::pair<int, std::string> ActionRobot::CheckRobotAtOrigin(std::string param, uint64_t timeout)
     {
         (void)param;
@@ -414,6 +422,7 @@ namespace hr::action
             auto snap = hr::robot::RobotStateCache::Instance().GetState();
             if (snap.valid && snap.pose.has_value())
             {
+                // 6 轴都在容差内才算到原点
                 bool ok = true;
                 for (size_t i = 0; i < 6; ++i)
                 {

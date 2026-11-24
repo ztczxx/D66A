@@ -257,5 +257,16 @@ namespace hr
             value = IsPosition(uav_config.lifter_b.right_hook_hand_pos, position, uav_config.b_right_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
         }
+        else if (servo_id == uav_config.battery_gripper_id) // 电池夹爪
+        {
+            // 原点（张开即原点）
+            key = "servo_pos:battery_gripper_origin";
+            value = IsPosition(uav_config.battery_gripper.open_pos, position, uav_config.battery_gripper_tolerance) ? "1" : "0";
+            cache->Set(key, value, timeout_ms);
+            // 电池附近位
+            key = "servo_pos:battery_gripper_near";
+            value = IsPosition(uav_config.battery_gripper.near_pos, position, uav_config.battery_gripper_tolerance) ? "1" : "0";
+            cache->Set(key, value, timeout_ms);
+        }
     }
 }

@@ -904,6 +904,57 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
+    // ========== 电池夹爪位置 ==========
+    // 电池夹爪回原点（张开即原点，走位置）
+    std::pair<int, std::string> ActionSetPos::BatteryGripperToOrigin(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.battery_gripper_id;
+        int32_t position = uav_config_.battery_gripper.open_pos;
+        uint16_t speed = uav_config_.go_to_speed.at(id).speed;
+        uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
+        LINFO("FUN {} L {} 电池夹爪回原点 位置{}", __FUNCTION__, __LINE__, position);
+        int ret = hr::device::ServoUtil::ServoRunToPosition(id,
+                                                            position,
+                                                            speed,
+                                                            acc_time,
+                                                            uav_config_.retry_count,
+                                                            timeout,
+                                                            signal);
+        LINFO("FUN {} L {} 电池夹爪回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 电池夹爪到电池附近（走位置）
+    std::pair<int, std::string> ActionSetPos::BatteryGripperToNear(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.battery_gripper_id;
+        int32_t position = uav_config_.battery_gripper.near_pos;
+        uint16_t speed = uav_config_.go_to_speed.at(id).speed;
+        uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
+        LINFO("FUN {} L {} 电池夹爪到电池附近 位置{}", __FUNCTION__, __LINE__, position);
+        int ret = hr::device::ServoUtil::ServoRunToPosition(id,
+                                                            position,
+                                                            speed,
+                                                            acc_time,
+                                                            uav_config_.retry_count,
+                                                            timeout,
+                                                            signal);
+        LINFO("FUN {} L {} 电池夹爪到电池附近 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 电池夹爪夹紧电池（走力矩）
+    std::pair<int, std::string> ActionSetPos::BatteryGripperClamp(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.battery_gripper_id;
+        int16_t torque = uav_config_.battery_gripper.clamp_torque;
+        LINFO("FUN {} L {} 电池夹爪夹紧电池 力矩{}%", __FUNCTION__, __LINE__, torque);
+        int ret = hr::device::ServoUtil::ServoRunTorque(id,
+                                                        torque,
+                                                        uav_config_.retry_count,
+                                                        timeout,
+                                                        signal);
+        LINFO("FUN {} L {} 电池夹爪夹紧电池 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        return std::make_pair(ret, std::string());
+    }
+
     // ========== 伺服失能 ==========
     // 无人机A顶盖伺服失能
     std::pair<int, std::string> ActionSetPos::ACoverformServoDisable(std::string param, uint64_t timeout) const {
@@ -1037,6 +1088,15 @@ namespace hr::action
         LINFO("FUN {} L {} 无人机B右勾手伺服失能", __FUNCTION__, __LINE__);
         int ret = hr::device::ServoUtil::ServoDisable(id, uav_config_.retry_count, timeout, signal);
         LINFO("FUN {} L {} 无人机B右勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 电池夹爪伺服失能（失能后抱闸自动抱紧）
+    std::pair<int, std::string> ActionSetPos::BatteryGripperformServoDisable(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.battery_gripper_id;
+        LINFO("FUN {} L {} 电池夹爪伺服失能（抱闸自动抱紧）", __FUNCTION__, __LINE__);
+        int ret = hr::device::ServoUtil::ServoDisable(id, uav_config_.retry_count, timeout, signal);
+        LINFO("FUN {} L {} 电池夹爪伺服失能（抱闸自动抱紧） 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 

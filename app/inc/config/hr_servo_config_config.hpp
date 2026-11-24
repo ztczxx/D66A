@@ -58,6 +58,13 @@ namespace hr::config {
             int32_t right_hook_hand_pos; // 右勾手位置
         }; // 升降相关
 
+        struct BatteryGripperPos {
+            int32_t open_pos; // 张开位置（即原点）
+            int32_t near_pos; // 夹到电池附近位置（走位置）
+            int16_t clamp_torque; // 夹紧力矩（走力矩，单位%，范围 -100~100）
+        }; // 电池夹爪相关
+
+
         struct robot_pos_cartesian {
             float x; // x轴位置
             float y; // y轴位置
@@ -111,7 +118,9 @@ namespace hr::config {
             LifterServoPos lifter_a; // 无人机A升降机构位置
             LifterServoPos lifter_b; // 无人机B升降机构位置
 
+            BatteryGripperPos battery_gripper; // 电池夹爪位置
             std::unordered_map<int32_t, RobotTask> robot_tasks; // 机械臂任务
+
             std::unordered_map<uint16_t, Servo_speed_set> go_to_speed; // 速度
 
             float version; // 设备型号
@@ -133,6 +142,7 @@ namespace hr::config {
             uint16_t b_retract_blade_rotate_id; // 13 / 0x0D 无人机B拨桨旋转
             uint16_t b_left_hook_hand_id; // 14 / 0x0E 无人机B左勾手
             uint16_t b_right_hook_hand_id; // 15 / 0x0F 无人机B右勾手
+            uint16_t battery_gripper_id; // 16 / 0x10 电池夹爪
             // 伺服误差范围（声明顺序与伺服ID相同）
             uint16_t acover_tolerance; // 1 无人机A顶盖
             uint16_t bcover_tolerance; // 2 无人机B顶盖
@@ -149,6 +159,8 @@ namespace hr::config {
             uint16_t b_retract_blade_rotate_tolerance; // 13 无人机B拨桨旋转
             uint16_t b_left_hook_hand_tolerance; // 14 无人机B左勾手
             uint16_t b_right_hook_hand_tolerance; // 15 无人机B右勾手
+            uint16_t battery_gripper_tolerance; // 16 电池夹爪位置误差
+            uint16_t battery_gripper_torque_tolerance; // 16 电池夹爪力矩误差（夹紧判定用，≈±%）
             robot_tolerance_cartesian cartesian_tolerance; // 笛卡尔模式误差范围
             robot_tolerance_joint joint_tolerance; // 关节模式误差范围
 

@@ -4,6 +4,7 @@
 #include "hr_error.hpp"
 #include "hr_device_util.hpp"
 #include <future>
+#include "hr_logger.hpp"
 
 namespace hr::device
 {
@@ -221,6 +222,8 @@ namespace hr::device
                     UTIL_CHECK_TIMEOUT(timer, timeout_ms); // 检测超时
                     continue;
                 }
+                LINFO("FUN<{}>L:{} id={} need_pos={} pos={} tolerance={} retry_count={} timeout_ms={}",
+                    __FUNCTION__, __LINE__, servo_id, position, pos, tolerance, retry_count, timeout_ms);
                 return code;
             }
             // 清除重试次数
@@ -271,6 +274,8 @@ namespace hr::device
                     UTIL_CHECK_TIMEOUT(timer, timeout_ms); // 检测超时
                     continue;
                 }
+                LINFO("FUN<{}>L:{} id={} need_torque={} tor={} tolerance={} retry_count={} timeout_ms={}",
+                    __FUNCTION__, __LINE__, servo_id, torque, tor, tolerance, retry_count, timeout_ms);
                 return code;
             }
 

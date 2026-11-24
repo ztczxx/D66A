@@ -38,9 +38,6 @@ set(SOURCES
         ${SRC_DIR}/config/hr_temperature_humidity_config.cpp
         ${SRC_DIR}/config/hr_sm45bl_config.cpp
         ${SRC_DIR}/config/hr_robot_proxy_config.cpp
-        #robot (ZMQ client to local elibot_control)
-        ${SRC_DIR}/robot/hr_robot_state_cache.cpp
-        ${SRC_DIR}/robot/hr_robot_zmq_client.cpp
         #device
         ${SRC_DIR}/device/hr_modbus_rtu.cpp
         ${SRC_DIR}/device/hr_modbus_rtu_servo.cpp
@@ -56,6 +53,8 @@ set(SOURCES
         ${SRC_DIR}/device/hr_modbus_sm45bl_mb.cpp
         ${SRC_DIR}/device/hr_sm45bl_util.cpp
         ${SRC_DIR}/device/air_conditioning_util.cpp
+        ${SRC_DIR}/device/hr_robot_state_cache.cpp
+        ${SRC_DIR}/device/hr_robot_zmq_client.cpp
         #thread
         ${SRC_DIR}/thread/hr_thread.cpp
         ${SRC_DIR}/thread/hr_command_thread.cpp
@@ -91,7 +90,6 @@ set(INCLUDE_DIRS
         ${INC_DIR}/thread
         ${INC_DIR}/store
         ${INC_DIR}/action
-        ${INC_DIR}/robot
 
         ${SRC_DIR}/service
 

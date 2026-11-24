@@ -174,4 +174,25 @@ namespace hr::action {
         return std::make_pair(ret, std::string());
     }
 
+    // ========== 等待IO：电池夹爪单元 ==========
+    // 等待电池夹爪原点反馈
+    std::pair<int, std::string> ActionSetPos::WaitBatteryGripperOriginFeedback(std::string param, uint64_t timeout) const {
+        bool value = false; // 期望io
+        // io默认高电位
+        int ret = hr::device::ControlBoardUtil::WaitDI("MachineClampOriginFeedback", value, uav_config_.retry_count,
+                                                       timeout, signal);
+        PRINTF_WAIT_ORIGIN("等待电池夹爪原点反馈", ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 等待电池夹爪夹紧反馈
+    std::pair<int, std::string> ActionSetPos::WaitBatteryGripperClampFeedback(std::string param, uint64_t timeout) const {
+        bool value = false; // 期望io
+        // io默认高电位
+        int ret = hr::device::ControlBoardUtil::WaitDI("MachineClampClampFeedback", value, uav_config_.retry_count,
+                                                       timeout, signal);
+        PRINTF_WAIT_ORIGIN("等待电池夹爪夹紧反馈", ret);
+        return std::make_pair(ret, std::string());
+    }
+
 }

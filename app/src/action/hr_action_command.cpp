@@ -25,6 +25,10 @@ namespace hr::action {
             cmd_map["ResetAction"] = [](std::string param, uint64_t timeout) {
                 return std::make_pair(0, std::string());
             };
+            // 延时（timeout 即延时毫秒数）
+            cmd_map["SleepMs"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->SleepMs(param, timeout);
+            };
             // 顶盖机构原点
             cmd_map["ALeftTopCoverToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->ALeftTopCoverToOrigin(param, timeout);
@@ -224,6 +228,19 @@ namespace hr::action {
             cmd_map["BRightHookHandformServoDisable"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->BRightHookHandformServoDisable(param, timeout);
             };
+            // 电池夹爪位置
+            cmd_map["BatteryGripperToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BatteryGripperToOrigin(param, timeout);
+            };
+            cmd_map["BatteryGripperToNear"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BatteryGripperToNear(param, timeout);
+            };
+            cmd_map["BatteryGripperClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BatteryGripperClamp(param, timeout);
+            };
+            cmd_map["BatteryGripperformServoDisable"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->BatteryGripperformServoDisable(param, timeout);
+            };
             // ========== Wait ==========
             // 等待：顶盖机构原点
             cmd_map["WaitALeftTopCoverToOrigin"] = [](std::string param, uint64_t timeout) {
@@ -378,6 +395,16 @@ namespace hr::action {
             cmd_map["WaitBRightUavRightHookHandAction"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightUavRightHookHandAction(param, timeout);
             };
+            // 等待：电池夹爪位置
+            cmd_map["WaitBatteryGripperToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBatteryGripperToOrigin(param, timeout);
+            };
+            cmd_map["WaitBatteryGripperToNear"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBatteryGripperToNear(param, timeout);
+            };
+            cmd_map["WaitBatteryGripperClamp"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBatteryGripperClamp(param, timeout);
+            };
             // ========== 等待IO状态 ==========
             // 等待IO：顶盖单元
             cmd_map["WaitTopCoverAOriginFeedback"] = [](std::string param, uint64_t timeout) {
@@ -426,6 +453,13 @@ namespace hr::action {
             };
             cmd_map["WaitRightHookHandBOriginFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitRightHookHandBOriginFeedback(param, timeout);
+            };
+            // 等待IO：电池夹爪单元
+            cmd_map["WaitBatteryGripperOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBatteryGripperOriginFeedback(param, timeout);
+            };
+            cmd_map["WaitBatteryGripperClampFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBatteryGripperClampFeedback(param, timeout);
             };
 
             // 机械臂（经本地 elibot_control ZMQ；路径来自 servo_config.yaml robot_tasks）

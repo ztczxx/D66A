@@ -129,6 +129,16 @@ namespace hr::config
             // 右勾手位置
         };
 
+        const YAML::Node &battery_gripper = node["battery_gripper"];
+        uav_config_.battery_gripper = BatteryGripperPos{
+            open_pos : battery_gripper["open_pos"].as<int32_t>(),
+            // 张开位置（即原点）
+            near_pos : battery_gripper["near_pos"].as<int32_t>(),
+            // 夹到电池附近位置（走位置）
+            clamp_torque : battery_gripper["clamp_torque"].as<int16_t>(),
+            // 夹紧力矩（走力矩，单位%，范围 -100~100）
+        };
+
         // 机械臂任务
         const YAML::Node &robot_tasks = node["robot_tasks"];
         for (const auto &item : robot_tasks)
@@ -194,6 +204,7 @@ namespace hr::config
             uav_config_.b_retract_blade_rotate_id = servo_id["b_retract_blade_rotate_id"].as<uint16_t>(); // 13 / 0x0D 无人机B拨桨旋转
             uav_config_.b_left_hook_hand_id = servo_id["b_left_hook_hand_id"].as<uint16_t>(); // 14 / 0x0E 无人机B左勾手
             uav_config_.b_right_hook_hand_id = servo_id["b_right_hook_hand_id"].as<uint16_t>(); // 15 / 0x0F 无人机B右勾手
+            uav_config_.battery_gripper_id = servo_id["battery_gripper_id"].as<uint16_t>(); // 16 / 0x10 电池夹爪
         }
 
         // 误差范围配置
@@ -215,6 +226,8 @@ namespace hr::config
             uav_config_.b_retract_blade_rotate_tolerance = tolerance["b_retract_blade_rotate_tolerance"].as<int32_t>(); // 13 无人机B拨桨旋转
             uav_config_.b_left_hook_hand_tolerance = tolerance["b_left_hook_hand_tolerance"].as<int32_t>(); // 14 无人机B左勾手
             uav_config_.b_right_hook_hand_tolerance = tolerance["b_right_hook_hand_tolerance"].as<int32_t>(); // 15 无人机B右勾手
+            uav_config_.battery_gripper_tolerance = tolerance["battery_gripper_tolerance"].as<int32_t>(); // 16 电池夹爪位置误差
+            uav_config_.battery_gripper_torque_tolerance = tolerance["battery_gripper_torque_tolerance"].as<int32_t>(); // 16 电池夹爪力矩误差
         }
 
         // 机械臂误差范围

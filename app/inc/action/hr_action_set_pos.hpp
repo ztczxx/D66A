@@ -175,6 +175,16 @@ namespace hr::action
         // 无人机B右勾手勾住
         std::pair<int, std::string> BRightUavRightHookHandAction(std::string param, uint64_t timeout) const;
 
+        // ========== 电池夹爪位置 ==========
+        // 电池夹爪回原点（张开即原点，走位置）
+        std::pair<int, std::string> BatteryGripperToOrigin(std::string param, uint64_t timeout) const;
+
+        // 电池夹爪到电池附近（走位置）
+        std::pair<int, std::string> BatteryGripperToNear(std::string param, uint64_t timeout) const;
+
+        // 电池夹爪夹紧电池（走力矩）
+        std::pair<int, std::string> BatteryGripperClamp(std::string param, uint64_t timeout) const;
+
         //  延时
         std::pair<int, std::string> SleepMs(std::string param, uint64_t timeout);
 
@@ -223,6 +233,10 @@ namespace hr::action
 
         // 无人机B右勾手伺服失能
         std::pair<int, std::string> BRightHookHandformServoDisable(std::string param, uint64_t timeout) const;
+
+        // 电池夹爪伺服失能（失能后抱闸自动抱紧）
+        std::pair<int, std::string> BatteryGripperformServoDisable(std::string param, uint64_t timeout) const;
+
 
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // ========== 等待：顶盖机构原点 ==========
@@ -378,6 +392,16 @@ namespace hr::action
         // 等待无人机B右勾手勾住
         std::pair<int, std::string> WaitBRightUavRightHookHandAction(std::string param, uint64_t timeout) const;
 
+        // ========== 等待：电池夹爪位置 ==========
+        // 等待电池夹爪回原点（张开即原点，走位置）
+        std::pair<int, std::string> WaitBatteryGripperToOrigin(std::string param, uint64_t timeout) const;
+
+        // 等待电池夹爪到电池附近（走位置）
+        std::pair<int, std::string> WaitBatteryGripperToNear(std::string param, uint64_t timeout) const;
+
+        // 等待电池夹爪夹紧电池（走力矩）
+        std::pair<int, std::string> WaitBatteryGripperClamp(std::string param, uint64_t timeout) const;
+
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // ========== 等待IO：顶盖单元 ==========
         // 等待无人机A顶盖原点反馈
@@ -426,6 +450,13 @@ namespace hr::action
 
         // 等待无人机B右勾手原点反馈
         std::pair<int, std::string> WaitRightHookHandBOriginFeedback(std::string param, uint64_t timeout) const;
+
+        // ========== 等待IO：电池夹爪单元 ==========
+        // 等待电池夹爪原点反馈
+        std::pair<int, std::string> WaitBatteryGripperOriginFeedback(std::string param, uint64_t timeout) const;
+
+        // 等待电池夹爪夹紧反馈
+        std::pair<int, std::string> WaitBatteryGripperClampFeedback(std::string param, uint64_t timeout) const;
 
     };
 }
