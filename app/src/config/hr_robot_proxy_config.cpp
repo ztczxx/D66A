@@ -1,5 +1,4 @@
 #include "hr_robot_proxy_config.hpp"
-#include <stdexcept>
 
 namespace hr::config
 {
@@ -22,27 +21,6 @@ namespace hr::config
         if (node["recv_timeout_ms"])
         {
             recv_timeout_ms_ = node["recv_timeout_ms"].as<uint64_t>();
-        }
-
-        if (node["origin"])
-        {
-            const auto &origin = node["origin"];
-            if (origin["tolerance"])
-            {
-                origin_.tolerance = origin["tolerance"].as<double>();
-            }
-            if (origin["joint_positions"])
-            {
-                const auto joints = origin["joint_positions"].as<std::vector<double>>();
-                if (joints.size() != 6)
-                {
-                    throw std::runtime_error("robot_proxy.origin.joint_positions must have 6 elements");
-                }
-                for (size_t i = 0; i < 6; ++i)
-                {
-                    origin_.joint_positions[i] = joints[i];
-                }
-            }
         }
 
         if (node["tasks"])

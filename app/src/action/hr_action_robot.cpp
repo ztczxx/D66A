@@ -404,50 +404,6 @@ namespace hr::action
         }
     }
 
-    // 在 timeout 内等缓存关节角进入配置原点容差；timeout 为 0 时立刻超时
-    std::pair<int, std::string> ActionRobot::CheckRobotAtOrigin(std::string param, uint64_t timeout)
-    {
-        (void)param;
-        auto cfg = hr::config::ConfigFactory::GetRobotProxy();
-        if (!cfg || !cfg->Enabled())
-        {
-            return {hr::error::HR_CMD_NOT_EXIST, "robot_proxy disabled"};
-        }
-        const auto &origin = cfg->GetOrigin();
-        LINFO("FUN {} L {} CheckRobotAtOrigin tol={} timeout={}ms", __FUNCTION__, __LINE__, origin.tolerance, timeout);
-
-        const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
-        for (;;)
-        {
-            auto snap = hr::robot::RobotStateCache::Instance().GetState();
-            if (snap.valid && snap.pose.has_value())
-            {
-                // 6 轴都在容差内才算到原点
-                bool ok = true;
-                for (size_t i = 0; i < 6; ++i)
-                {
-                    if (std::fabs(snap.pose->joint_positions[i] - origin.joint_positions[i]) > origin.tolerance)
-                    {
-                        ok = false;
-                        break;
-                    }
-                }
-                if (ok)
-                {
-                    LINFO("FUN {} L {} CheckRobotAtOrigin OK", __FUNCTION__, __LINE__);
-                    return {0, {}};
-                }
-            }
-
-            if (std::chrono::steady_clock::now() >= deadline)
-            {
-                LERROR("FUN {} CheckRobotAtOrigin not at origin / no pose", __FUNCTION__);
-                return {hr::error::HR_OUT_POSITION_CODE, "robot not at origin"};
-            }
-            std::this_thread::sleep_for(std::chrono::milliseconds(50));
-        }
-    }
-
     std::pair<int, std::string> ActionRobot::SetRobotVariable(std::string param, uint64_t timeout)
     {
         (void)timeout;
