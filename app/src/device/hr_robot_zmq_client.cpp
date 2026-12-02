@@ -48,80 +48,124 @@ namespace hr::robot
 
     RobotZmqClient::~RobotZmqClient()
     {
-        std::lock_guard<std::mutex> lk(mutex_);
-        CloseUnlocked();
+        {
+            std::lock_guard<std::mutex> lk(monitor_.mutex);
+            CloseChannelUnlocked(monitor_);
+        }
+        {
+            std::lock_guard<std::mutex> lk(command_.mutex);
+            CloseChannelUnlocked(command_);
+        }
     }
 
-    void RobotZmqClient::CloseUnlocked()
+    void RobotZmqClient::CloseChannelUnlocked(Channel &ch)
     {
-        if (sock_ != nullptr)
+        if (ch.sock != nullptr)
         {
-            delete static_cast<zmq::socket_t *>(sock_);
-            sock_ = nullptr;
+            delete static_cast<zmq::socket_t *>(ch.sock);
+            ch.sock = nullptr;
         }
-        if (ctx_ != nullptr)
+        if (ch.ctx != nullptr)
         {
-            delete static_cast<zmq::context_t *>(ctx_);
-            ctx_ = nullptr;
+            delete static_cast<zmq::context_t *>(ch.ctx);
+            ch.ctx = nullptr;
         }
-        ready_ = false;
+        ch.ready = false;
     }
 
-    bool RobotZmqClient::EnsureSocketUnlocked()
+    bool RobotZmqClient::EnsureChannelUnlocked(Channel &ch)
     {
-        if (endpoint_.empty())
+        std::string endpoint;
+        int recv_timeout_ms = 1000;
+        {
+            std::lock_guard<std::mutex> lk(config_mutex_);
+            endpoint = endpoint_;
+            recv_timeout_ms = recv_timeout_ms_;
+        }
+        if (endpoint.empty())
         {
             return false;
         }
-        if (sock_ != nullptr && ctx_ != nullptr)
+        if (ch.sock != nullptr && ch.ctx != nullptr)
         {
             return true;
         }
-        CloseUnlocked();
+        CloseChannelUnlocked(ch);
         try
         {
             auto *ctx = new zmq::context_t(1);
             auto *sock = new zmq::socket_t(*ctx, zmq::socket_type::req);
-            sock->set(zmq::sockopt::rcvtimeo, recv_timeout_ms_);
+            sock->set(zmq::sockopt::rcvtimeo, recv_timeout_ms);
             sock->set(zmq::sockopt::linger, 0);
-            sock->connect(endpoint_);
-            ctx_ = ctx;
-            sock_ = sock;
-            ready_ = true;
+            sock->connect(endpoint);
+            ch.ctx = ctx;
+            ch.sock = sock;
+            ch.ready = true;
             return true;
         }
         catch (const std::exception &e)
         {
-            LERROR("RobotZmqClient connect failed ({}): {}", endpoint_, e.what());
-            CloseUnlocked();
+            LERROR("RobotZmqClient connect failed ({}): {}", endpoint, e.what());
+            CloseChannelUnlocked(ch);
             return false;
         }
     }
 
     bool RobotZmqClient::Init(const std::string &endpoint, int recv_timeout_ms)
     {
-        std::lock_guard<std::mutex> lk(mutex_);
-        CloseUnlocked();
-        endpoint_ = endpoint;
-        recv_timeout_ms_ = recv_timeout_ms > 0 ? recv_timeout_ms : 1000;
-        return EnsureSocketUnlocked();
+        {
+            std::lock_guard<std::mutex> lk(config_mutex_);
+            endpoint_ = endpoint;
+            recv_timeout_ms_ = recv_timeout_ms > 0 ? recv_timeout_ms : 1000;
+        }
+
+        bool ok_monitor = false;
+        bool ok_command = false;
+        {
+            std::lock_guard<std::mutex> lk(monitor_.mutex);
+            CloseChannelUnlocked(monitor_);
+            ok_monitor = EnsureChannelUnlocked(monitor_);
+        }
+        {
+            std::lock_guard<std::mutex> lk(command_.mutex);
+            CloseChannelUnlocked(command_);
+            ok_command = EnsureChannelUnlocked(command_);
+        }
+        return ok_monitor && ok_command;
     }
 
     bool RobotZmqClient::IsReady() const
     {
-        std::lock_guard<std::mutex> lk(mutex_);
-        return ready_;
+        bool mon = false;
+        bool cmd = false;
+        {
+            std::lock_guard<std::mutex> lk(monitor_.mutex);
+            mon = monitor_.ready;
+        }
+        {
+            std::lock_guard<std::mutex> lk(command_.mutex);
+            cmd = command_.ready;
+        }
+        return mon && cmd;
     }
 
-    std::pair<int, std::string> RobotZmqClient::Request(uint8_t req_type, const std::string &req_payload,
-                                                       uint8_t expect_reply_type, std::string &reply_payload)
+    bool RobotZmqClient::IsCommandReady() const
     {
-        if (!EnsureSocketUnlocked())
+        std::lock_guard<std::mutex> lk(command_.mutex);
+        return command_.ready;
+    }
+
+    std::pair<int, std::string> RobotZmqClient::RequestOn(Channel &ch, uint8_t req_type,
+                                                         const std::string &req_payload,
+                                                         uint8_t expect_reply_type,
+                                                         std::string &reply_payload)
+    {
+        if (!EnsureChannelUnlocked(ch))
         {
             return {hr::error::HR_CMD_NOT_EXIST, "robot zmq not ready"};
         }
 
-        auto *sock = static_cast<zmq::socket_t *>(sock_);
+        auto *sock = static_cast<zmq::socket_t *>(ch.sock);
         std::vector<std::string> send_str;
         elibot_message::serialize_multipart(static_cast<elibot_message::MessageType>(req_type),
                                             req_payload, send_str);
@@ -136,7 +180,7 @@ namespace hr::robot
             }
             if (!zmq::send_multipart(*sock, send_zmq))
             {
-                CloseUnlocked();
+                CloseChannelUnlocked(ch);
                 return {hr::error::HR_TIMEOUT_CODE, "zmq send failed"};
             }
 
@@ -145,7 +189,7 @@ namespace hr::robot
             if (!ret)
             {
                 // REQ 超时后 socket 需重建
-                CloseUnlocked();
+                CloseChannelUnlocked(ch);
                 return {hr::error::HR_TIMEOUT_CODE, "zmq recv timeout"};
             }
 
@@ -180,14 +224,14 @@ namespace hr::robot
         }
         catch (const std::exception &e)
         {
-            CloseUnlocked();
+            CloseChannelUnlocked(ch);
             return {-1, e.what()};
         }
     }
 
     std::pair<int, std::string> RobotZmqClient::FetchState(RobotStateSnapshot &out)
     {
-        std::lock_guard<std::mutex> lk(mutex_);
+        std::lock_guard<std::mutex> lk(monitor_.mutex);
         out = RobotStateSnapshot{};
 
         elibot_control::RequestQueryRobotState state_req;
@@ -197,42 +241,49 @@ namespace hr::robot
             return {-1, "serialize RequestQueryRobotState failed"};
         }
         std::string state_reply_raw;
-        auto [rc, msg] = Request(static_cast<uint8_t>(elibot_message::MessageType::kRequestRobotState),
-                                 state_payload,
-                                 static_cast<uint8_t>(elibot_message::MessageType::kRobotStateReply),
-                                 state_reply_raw);
-        if (rc != 0)
+        constexpr int kTaskBusy = 5; // elibot_message::ErrorCode::kTaskBusy
+
+        auto [rc, msg] = RequestOn(monitor_, static_cast<uint8_t>(elibot_message::MessageType::kRequestRobotState),
+                                   state_payload,
+                                   static_cast<uint8_t>(elibot_message::MessageType::kRobotStateReply),
+                                   state_reply_raw);
+        // 任务 Pending/Running 时服务端拒绝对状态查询；仍查活跃任务，避免监控 Clear 把缓存打成“离线”
+        const bool state_busy = (rc == kTaskBusy);
+        if (rc != 0 && !state_busy)
         {
             return {rc, msg};
         }
 
-        elibot_control::RobotStateReply state_reply;
-        if (!state_reply.ParseFromString(state_reply_raw))
+        if (!state_busy)
         {
-            return {-1, "RobotStateReply parse failed"};
-        }
+            elibot_control::RobotStateReply state_reply;
+            if (!state_reply.ParseFromString(state_reply_raw))
+            {
+                return {-1, "RobotStateReply parse failed"};
+            }
 
-        if (state_reply.has_pose())
-        {
-            RobotPose pose;
-            pose.timestamp = state_reply.pose().timestamp();
-            for (int i = 0; i < state_reply.pose().joint_positions_size() && i < 6; ++i)
+            if (state_reply.has_pose())
             {
-                pose.joint_positions[static_cast<size_t>(i)] = state_reply.pose().joint_positions(i);
+                RobotPose pose;
+                pose.timestamp = state_reply.pose().timestamp();
+                for (int i = 0; i < state_reply.pose().joint_positions_size() && i < 6; ++i)
+                {
+                    pose.joint_positions[static_cast<size_t>(i)] = state_reply.pose().joint_positions(i);
+                }
+                for (int i = 0; i < state_reply.pose().tcp_pose_size() && i < 6; ++i)
+                {
+                    pose.tcp_pose[static_cast<size_t>(i)] = state_reply.pose().tcp_pose(i);
+                }
+                out.pose = pose;
             }
-            for (int i = 0; i < state_reply.pose().tcp_pose_size() && i < 6; ++i)
+            if (state_reply.has_robot_mode())
             {
-                pose.tcp_pose[static_cast<size_t>(i)] = state_reply.pose().tcp_pose(i);
+                out.robot_mode = state_reply.robot_mode();
             }
-            out.pose = pose;
-        }
-        if (state_reply.has_robot_mode())
-        {
-            out.robot_mode = state_reply.robot_mode();
-        }
-        if (state_reply.has_task_status())
-        {
-            out.task_status = state_reply.task_status();
+            if (state_reply.has_task_status())
+            {
+                out.task_status = state_reply.task_status();
+            }
         }
 
         elibot_control::RequestQueryActiveTask active_req;
@@ -242,10 +293,10 @@ namespace hr::robot
             return {-1, "serialize RequestQueryActiveTask failed"};
         }
         std::string active_reply_raw;
-        auto [rc2, msg2] = Request(static_cast<uint8_t>(elibot_message::MessageType::kRequestQueryActiveTask),
-                                   active_payload,
-                                   static_cast<uint8_t>(elibot_message::MessageType::kQueryActiveTaskReply),
-                                   active_reply_raw);
+        auto [rc2, msg2] = RequestOn(monitor_, static_cast<uint8_t>(elibot_message::MessageType::kRequestQueryActiveTask),
+                                     active_payload,
+                                     static_cast<uint8_t>(elibot_message::MessageType::kQueryActiveTaskReply),
+                                     active_reply_raw);
         if (rc2 != 0)
         {
             return {rc2, msg2};
@@ -273,7 +324,7 @@ namespace hr::robot
     std::pair<int, std::string> RobotZmqClient::ExecuteRobotTask(const std::string &task_id,
                                                                 const std::string &task_path)
     {
-        std::lock_guard<std::mutex> lk(mutex_);
+        std::lock_guard<std::mutex> lk(command_.mutex);
         elibot_control::RequestExecuteRobotTask req;
         req.set_task_id(task_id);
         req.set_robot_task_path(task_path);
@@ -283,10 +334,10 @@ namespace hr::robot
             return {-1, "serialize RequestExecuteRobotTask failed"};
         }
         std::string reply_raw;
-        auto [rc, msg] = Request(static_cast<uint8_t>(elibot_message::MessageType::kRequestExecuteRobotTask),
-                                 payload,
-                                 static_cast<uint8_t>(elibot_message::MessageType::kExecuteRobotTaskReply),
-                                 reply_raw);
+        auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestExecuteRobotTask),
+                                   payload,
+                                   static_cast<uint8_t>(elibot_message::MessageType::kExecuteRobotTaskReply),
+                                   reply_raw);
         if (rc != 0)
         {
             return {rc, msg};
@@ -305,7 +356,7 @@ namespace hr::robot
 
     std::pair<int, std::string> RobotZmqClient::QueryActiveTask(ActiveTaskSnapshot &out)
     {
-        std::lock_guard<std::mutex> lk(mutex_);
+        std::lock_guard<std::mutex> lk(command_.mutex);
         elibot_control::RequestQueryActiveTask req;
         std::string payload;
         if (!req.SerializeToString(&payload))
@@ -313,10 +364,10 @@ namespace hr::robot
             return {-1, "serialize RequestQueryActiveTask failed"};
         }
         std::string reply_raw;
-        auto [rc, msg] = Request(static_cast<uint8_t>(elibot_message::MessageType::kRequestQueryActiveTask),
-                                 payload,
-                                 static_cast<uint8_t>(elibot_message::MessageType::kQueryActiveTaskReply),
-                                 reply_raw);
+        auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestQueryActiveTask),
+                                   payload,
+                                   static_cast<uint8_t>(elibot_message::MessageType::kQueryActiveTaskReply),
+                                   reply_raw);
         if (rc != 0)
         {
             return {rc, msg};
@@ -337,7 +388,7 @@ namespace hr::robot
 
     std::pair<int, std::string> RobotZmqClient::ClearActiveTask(bool &cleared)
     {
-        std::lock_guard<std::mutex> lk(mutex_);
+        std::lock_guard<std::mutex> lk(command_.mutex);
         elibot_control::RequestClearActiveTask req;
         std::string payload;
         if (!req.SerializeToString(&payload))
@@ -345,10 +396,10 @@ namespace hr::robot
             return {-1, "serialize RequestClearActiveTask failed"};
         }
         std::string reply_raw;
-        auto [rc, msg] = Request(static_cast<uint8_t>(elibot_message::MessageType::kRequestClearActiveTask),
-                                 payload,
-                                 static_cast<uint8_t>(elibot_message::MessageType::kClearActiveTaskReply),
-                                 reply_raw);
+        auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestClearActiveTask),
+                                   payload,
+                                   static_cast<uint8_t>(elibot_message::MessageType::kClearActiveTaskReply),
+                                   reply_raw);
         if (rc != 0)
         {
             return {rc, msg};
@@ -366,9 +417,46 @@ namespace hr::robot
         return {0, {}};
     }
 
+    std::pair<int, std::string> RobotZmqClient::GetVariableValue(const std::string &name, std::string &value)
+    {
+        std::lock_guard<std::mutex> lk(command_.mutex);
+        value.clear();
+        elibot_control::RequestGetVariableValue req;
+        req.set_name(name);
+        std::string payload;
+        if (!req.SerializeToString(&payload))
+        {
+            return {-1, "serialize RequestGetVariableValue failed"};
+        }
+        std::string reply_raw;
+        auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestGetVariableValue),
+                                   payload,
+                                   static_cast<uint8_t>(elibot_message::MessageType::kGetVariableValueReply),
+                                   reply_raw);
+        if (rc != 0)
+        {
+            return {rc, msg};
+        }
+        elibot_control::GetVariableValueReply reply;
+        if (!reply.ParseFromString(reply_raw))
+        {
+            return {-1, "GetVariableValueReply parse failed"};
+        }
+        if (reply.has_ret() && reply.ret() != 0)
+        {
+            const std::string err = reply.has_error_msg() ? reply.error_msg() : "get variable failed";
+            return {reply.ret(), err};
+        }
+        if (reply.has_value())
+        {
+            value = reply.value();
+        }
+        return {0, {}};
+    }
+
     std::pair<int, std::string> RobotZmqClient::SetVariableValue(const std::string &name, const std::string &value)
     {
-        std::lock_guard<std::mutex> lk(mutex_);
+        std::lock_guard<std::mutex> lk(command_.mutex);
         elibot_control::RequestSetVariableValue req;
         req.set_name(name);
         req.set_value(value);
@@ -378,10 +466,10 @@ namespace hr::robot
             return {-1, "serialize RequestSetVariableValue failed"};
         }
         std::string reply_raw;
-        auto [rc, msg] = Request(static_cast<uint8_t>(elibot_message::MessageType::kRequestSetVariableValue),
-                                 payload,
-                                 static_cast<uint8_t>(elibot_message::MessageType::kSetVariableValueReply),
-                                 reply_raw);
+        auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestSetVariableValue),
+                                   payload,
+                                   static_cast<uint8_t>(elibot_message::MessageType::kSetVariableValueReply),
+                                   reply_raw);
         if (rc != 0)
         {
             return {rc, msg};

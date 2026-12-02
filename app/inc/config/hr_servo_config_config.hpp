@@ -66,20 +66,20 @@ namespace hr::config {
 
 
         struct robot_pos_cartesian {
-            float x; // x轴位置
-            float y; // y轴位置
-            float z; // z轴位置
-            float rx; // rx轴位置
-            float ry; // ry轴位置
-            float rz; // rz轴位置
+            double x; // x轴位置
+            double y; // y轴位置
+            double z; // z轴位置
+            double rx; // rx轴位置
+            double ry; // ry轴位置
+            double rz; // rz轴位置
         }; // 笛卡尔模式位置
         struct robot_pos_joint {
-            float j1; // j1轴位置
-            float j2; // j2轴位置
-            float j3; // j3轴位置
-            float j4; // j4轴位置
-            float j5; // j5轴位置
-            float j6; // j6轴位置
+            double j1; // j1轴位置
+            double j2; // j2轴位置
+            double j3; // j3轴位置
+            double j4; // j4轴位置
+            double j5; // j5轴位置
+            double j6; // j6轴位置
         }; // 关节模式位置
         struct robot_tolerance_cartesian {
             float x_tolerance; // x轴误差范围

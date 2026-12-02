@@ -526,6 +526,9 @@ namespace hr::action {
             cmd_map["WaitRobotTaskIdle"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::WaitRobotTaskIdle(param, timeout);
             };
+            cmd_map["GetRobotVariable"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::GetRobotVariable(param, timeout);
+            };
             cmd_map["SetRobotVariable"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::SetRobotVariable(param, timeout);
             };

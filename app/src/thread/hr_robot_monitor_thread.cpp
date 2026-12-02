@@ -30,6 +30,8 @@ namespace hr::thread
 
         // 周期非法时用 100ms；截止时间从当前时刻起算
         const auto cycle = std::chrono::milliseconds(cfg->PollCycleMs() > 0 ? cfg->PollCycleMs() : 100);
+        const uint32_t retry_count = cfg->RetryCount() > 0 ? cfg->RetryCount() : 1;
+        uint32_t fail_streak = 0;
         auto next_deadline = std::chrono::steady_clock::now();
 
         while (true)
@@ -42,17 +44,23 @@ namespace hr::thread
                 client.Init(cfg->Endpoint(), static_cast<int>(cfg->RecvTimeoutMs()));
             }
 
-            // 成功写入缓存；失败清空，避免 Wait/Check 读到过期状态
+            // 成功写入缓存；连续失败 retry_count 次才清空，避免单次超时把 Wait 打成离线
             hr::robot::RobotStateSnapshot snap;
             auto [rc, msg] = client.FetchState(snap);
             if (rc == 0)
             {
+                fail_streak = 0;
                 hr::robot::RobotStateCache::Instance().SetState(snap);
             }
             else
             {
-                hr::robot::RobotStateCache::Instance().Clear();
-                LERROR("RobotZmqMonitor fetch failed: {} ({})", msg, rc);
+                ++fail_streak;
+                LERROR("RobotZmqMonitor fetch failed: {} ({}) streak={}/{}", msg, rc, fail_streak, retry_count);
+                if (fail_streak >= retry_count)
+                {
+                    hr::robot::RobotStateCache::Instance().Clear();
+                    fail_streak = retry_count;
+                }
             }
 
             // 本轮耗时未超过周期就睡到截止点；超时则把截止点拉回现在，避免连续补跑

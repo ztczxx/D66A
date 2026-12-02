@@ -18,7 +18,9 @@ namespace hr::action
     {
         constexpr int32_t kSportCartesian = 0;
         constexpr int32_t kSportJoint = 1;
+        constexpr int kTaskBusy = 5; // 与 elibot_message::ErrorCode::kTaskBusy 一致
 
+        // Action 不 Init：只认命令通道是否已由监控建好，未就绪直接报错
         std::pair<int, std::string> EnsureRobotClientReady()
         {
             auto cfg = hr::config::ConfigFactory::GetRobotProxy();
@@ -26,12 +28,7 @@ namespace hr::action
             {
                 return {hr::error::HR_CMD_NOT_EXIST, "robot_proxy disabled"};
             }
-            auto &client = hr::robot::RobotZmqClient::Instance();
-            if (!client.IsReady())
-            {
-                client.Init(cfg->Endpoint(), static_cast<int>(cfg->RecvTimeoutMs()));
-            }
-            if (!client.IsReady())
+            if (!hr::robot::RobotZmqClient::Instance().IsCommandReady())
             {
                 return {hr::error::HR_CMD_NOT_EXIST, "robot zmq client not ready"};
             }
@@ -110,23 +107,20 @@ namespace hr::action
             return {hr::error::HR_CMD_NOT_EXIST, "task path empty"};
         }
 
-        // 监控线程正常时已经连上；未就绪就在这里重连一次
-        auto &client = hr::robot::RobotZmqClient::Instance();
-        if (!client.IsReady())
+        auto [ready_rc, ready_msg] = EnsureRobotClientReady();
+        if (ready_rc != 0)
         {
-            client.Init(cfg->Endpoint(), static_cast<int>(cfg->RecvTimeoutMs()));
+            LERROR("FUN {} {}", __FUNCTION__, ready_msg);
+            return {ready_rc, ready_msg};
         }
 
-        // 若上次任务已结束但未清，先清掉，避免 kTaskBusy
+        // 有活跃任务在 Pending/Running 时直接报错，不再自动 Clear
         auto snap = hr::robot::RobotStateCache::Instance().GetState();
-        if (snap.valid && snap.active_task.has_active && IsTerminal(snap.active_task.status))
+        if (snap.valid && IsBusy(snap.active_task))
         {
-            bool cleared = false;
-            auto [crc, cmsg] = client.ClearActiveTask(cleared);
-            if (crc != 0)
-            {
-                LWARN("FUN {} pre-clear active task: {} ({})", __FUNCTION__, cmsg, crc);
-            }
+            LERROR("FUN {} robot task busy id={} status={}", __FUNCTION__, snap.active_task.task_id,
+                   static_cast<int>(snap.active_task.status));
+            return {kTaskBusy, "robot task busy"};
         }
 
         // 任务号带毫秒时间戳，避免和上一次重名
@@ -136,7 +130,7 @@ namespace hr::action
                                                        .count());
 
         LINFO("FUN {} L {} ExecuteRobotTask key={} path={} id={}", __FUNCTION__, __LINE__, task_key, path, task_id);
-        auto [rc, msg] = client.ExecuteRobotTask(task_id, path);
+        auto [rc, msg] = hr::robot::RobotZmqClient::Instance().ExecuteRobotTask(task_id, path);
         LINFO("FUN {} L {} ExecuteRobotTask done rc={} msg={}", __FUNCTION__, __LINE__, rc, msg);
         return {rc, msg};
     }
@@ -203,6 +197,19 @@ namespace hr::action
             return {hr::error::HR_CMD_NOT_EXIST, "unsupported sport_type"};
         }
 
+        if (task.sport_type == kSportCartesian)
+        {
+            LINFO("FUN {} L {} 期望笛卡尔 x={} y={} z={} rx={} ry={} rz={}", __FUNCTION__, __LINE__,
+                  task.cartesian_pos.x, task.cartesian_pos.y, task.cartesian_pos.z,
+                  task.cartesian_pos.rx, task.cartesian_pos.ry, task.cartesian_pos.rz);
+        }
+        else
+        {
+            LINFO("FUN {} L {} 期望关节 j1={} j2={} j3={} j4={} j5={} j6={}", __FUNCTION__, __LINE__,
+                  task.joint_pos.j1, task.joint_pos.j2, task.joint_pos.j3, task.joint_pos.j4,
+                  task.joint_pos.j5, task.joint_pos.j6);
+        }
+
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
         for (;;)
         {
@@ -212,11 +219,23 @@ namespace hr::action
                 bool ok = false;
                 if (task.sport_type == kSportCartesian)
                 {
+                    const auto &p = snap.pose->tcp_pose;
                     ok = WithinCartesian(*snap.pose, task.cartesian_pos, uav.cartesian_tolerance);
+                    LINFO("FUN {} L {} 笛卡尔 期望[{}, {}, {}, {}, {}, {}] 实际[{}, {}, {}, {}, {}, {}] ok={}",
+                          __FUNCTION__, __LINE__,
+                          task.cartesian_pos.x, task.cartesian_pos.y, task.cartesian_pos.z,
+                          task.cartesian_pos.rx, task.cartesian_pos.ry, task.cartesian_pos.rz,
+                          p[0], p[1], p[2], p[3], p[4], p[5], ok);
                 }
                 else
                 {
+                    const auto &j = snap.pose->joint_positions;
                     ok = WithinJoint(*snap.pose, task.joint_pos, uav.joint_tolerance);
+                    LINFO("FUN {} L {} 关节 期望[{}, {}, {}, {}, {}, {}] 实际[{}, {}, {}, {}, {}, {}] ok={}",
+                          __FUNCTION__, __LINE__,
+                          task.joint_pos.j1, task.joint_pos.j2, task.joint_pos.j3, task.joint_pos.j4,
+                          task.joint_pos.j5, task.joint_pos.j6,
+                          j[0], j[1], j[2], j[3], j[4], j[5], ok);
                 }
 
                 if (ok)
@@ -224,6 +243,11 @@ namespace hr::action
                     LINFO("FUN {} L {} 等待机械臂到位 OK task_id={}", __FUNCTION__, __LINE__, task.task_id);
                     return {0, {}};
                 }
+            }
+            else
+            {
+                LINFO("FUN {} L {} 等待机械臂到位 无有效位姿 valid={} has_pose={}", __FUNCTION__, __LINE__,
+                      snap.valid, snap.pose.has_value());
             }
 
             if (std::chrono::steady_clock::now() >= deadline)
@@ -402,6 +426,33 @@ namespace hr::action
             // 缓存还没拉到第一帧时，会一直睡 50ms 再看
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
+    }
+
+    std::pair<int, std::string> ActionRobot::GetRobotVariable(std::string param, uint64_t timeout)
+    {
+        (void)timeout;
+        if (param.empty())
+        {
+            LERROR("FUN {} empty param, expect variable name", __FUNCTION__);
+            return {hr::error::HR_CMD_NOT_EXIST, "param expect variable name"};
+        }
+
+        auto [ready_rc, ready_msg] = EnsureRobotClientReady();
+        if (ready_rc != 0)
+        {
+            LERROR("FUN {} {}", __FUNCTION__, ready_msg);
+            return {ready_rc, ready_msg};
+        }
+
+        std::string value;
+        LINFO("FUN {} L {} GetRobotVariable name={}", __FUNCTION__, __LINE__, param);
+        auto [rc, msg] = hr::robot::RobotZmqClient::Instance().GetVariableValue(param, value);
+        LINFO("FUN {} L {} GetRobotVariable done rc={} msg={} value={}", __FUNCTION__, __LINE__, rc, msg, value);
+        if (rc != 0)
+        {
+            return {rc, msg};
+        }
+        return {0, value};
     }
 
     std::pair<int, std::string> ActionRobot::SetRobotVariable(std::string param, uint64_t timeout)

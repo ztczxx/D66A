@@ -37,6 +37,9 @@ namespace hr::action
         // 等待活跃任务结束（COMPLETED/FAILED 或无活跃），并 ClearActiveTask
         static std::pair<int, std::string> WaitRobotTaskIdle(std::string param, uint64_t timeout);
 
+        // 读取机械臂变量；param 为变量名（对应 RequestGetVariableValue.name）
+        static std::pair<int, std::string> GetRobotVariable(std::string param, uint64_t timeout);
+
         // 设置机械臂变量；param 格式: name=value
         static std::pair<int, std::string> SetRobotVariable(std::string param, uint64_t timeout);
 

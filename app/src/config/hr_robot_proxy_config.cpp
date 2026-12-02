@@ -22,6 +22,14 @@ namespace hr::config
         {
             recv_timeout_ms_ = node["recv_timeout_ms"].as<uint64_t>();
         }
+        if (node["retry_count"])
+        {
+            retry_count_ = node["retry_count"].as<uint32_t>();
+        }
+        if (retry_count_ < 1)
+        {
+            retry_count_ = 1;
+        }
 
         if (node["tasks"])
         {
