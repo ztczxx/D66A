@@ -715,6 +715,12 @@ namespace hr::action {
             cmd_map["SetRobotVariable"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::SetRobotVariable(param, timeout);
             };
+            cmd_map["SetLeftPlanePoseMove"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::SetLeftPlanePoseMove(param, timeout);
+            };
+            cmd_map["SetRightPlanePoseMove"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::SetRightPlanePoseMove(param, timeout);
+            };
             cmd_map["ClearRobotActiveTask"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::ClearRobotActiveTask(param, timeout);
             };

@@ -97,7 +97,7 @@ namespace hr::action
         static std::pair<int, std::string> WaitRobotTask26(std::string param, uint64_t timeout);
         static std::pair<int, std::string> WaitRobotTask27(std::string param, uint64_t timeout);
 
-        // 等待活跃任务结束（COMPLETED/FAILED 或无活跃），并 ClearActiveTask
+        // 等到可再 Execute：无活跃任务、模式允许、task_status 为 Task is stopped；不清槽
         static std::pair<int, std::string> WaitRobotTaskIdle(std::string param, uint64_t timeout);
 
         // 读取机械臂变量；param 为变量名（对应 RequestGetVariableValue.name）
@@ -106,7 +106,12 @@ namespace hr::action
         // 设置机械臂变量；param 格式: name=value
         static std::pair<int, std::string> SetRobotVariable(std::string param, uint64_t timeout);
 
-        // 清除已结束的活跃任务（对应 ClearActiveTask）
+        // 上位机按识别结果写左侧飞机操作点（v_move_left_plane_move）；param 为笛卡尔 [x,y,z,rx,ry,rz]
+        static std::pair<int, std::string> SetLeftPlanePoseMove(std::string param, uint64_t timeout);
+        // 上位机按识别结果写右侧飞机操作点（v_move_right_plane_move）；param 为笛卡尔 [x,y,z,rx,ry,rz]
+        static std::pair<int, std::string> SetRightPlanePoseMove(std::string param, uint64_t timeout);
+
+        // 清除已结束的活跃任务；Pending/Running 直接报错
         static std::pair<int, std::string> ClearRobotActiveTask(std::string param, uint64_t timeout);
 
     private:

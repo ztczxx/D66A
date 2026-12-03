@@ -51,21 +51,6 @@ namespace hr::action
             return !name.empty();
         }
 
-        bool IsTerminal(hr::robot::ActiveTaskStatus s)
-        {
-            return s == hr::robot::ActiveTaskStatus::Completed || s == hr::robot::ActiveTaskStatus::Failed;
-        }
-
-        // 有活跃任务且还在 Pending 或 Running，才算忙
-        bool IsBusy(const hr::robot::ActiveTaskSnapshot &t)
-        {
-            if (!t.has_active)
-            {
-                return false;
-            }
-            return t.status == hr::robot::ActiveTaskStatus::Pending || t.status == hr::robot::ActiveTaskStatus::Running;
-        }
-
         // Execute 允许的机器人模式：下电 / 空闲 / 正在运行
         bool IsExecuteModeAllowed(hr::robot::RobotMode mode)
         {
@@ -195,13 +180,16 @@ namespace hr::action
             return {ready_rc, ready_msg};
         }
 
-        // 无活跃任务、task_status 为 stopped、模式为下电/空闲/正在运行才下发；否则直接报错
+        // 下发前读监控缓存：三道门都过才 Execute，否则直接失败（不轮询）
         auto snap = hr::robot::RobotStateCache::Instance().GetState();
+        // 监控还没拉到有效状态（未连上 / 连续查询失败被清空）
         if (!snap.valid)
         {
             LERROR("FUN {} robot state cache invalid", __FUNCTION__);
             return {hr::error::HR_CMD_NOT_EXIST, "robot state cache invalid"};
         }
+        // 槽位里还有任务就不能再发。Completed/Failed 仍 has_active，必须先 ClearActiveTask
+        // message 也要是 "no active task"；例如 "task dispatched to robot" 视为仍占用
         if (snap.active_task.has_active || snap.active_task.message != "no active task")
         {
             LERROR("FUN {} robot has active task id={} status={} msg={}", __FUNCTION__,
@@ -209,6 +197,7 @@ namespace hr::action
                    snap.active_task.message);
             return {kTaskBusy, "robot task busy"};
         }
+        // 仅允许：下电(3) / 空闲(5) / 正在运行(7)；上电中、保护停等直接拒
         if (!snap.robot_mode.has_value() || !IsExecuteModeAllowed(*snap.robot_mode))
         {
             const int mode_v = snap.robot_mode.has_value() ? static_cast<int>(*snap.robot_mode) : -999;
@@ -216,6 +205,7 @@ namespace hr::action
             LERROR("FUN {} robot_mode not allowed mode={} ({})", __FUNCTION__, mode_v, mode_name);
             return {hr::error::HR_CMD_NOT_EXIST, "robot mode not allowed"};
         }
+        // 控制器程序必须已停（dashboard "Task is stopped"），Playing/Paused 不下发
         if (!snap.task_status.has_value() || *snap.task_status != "Task is stopped")
         {
             LERROR("FUN {} task_status not allowed status={}", __FUNCTION__,
@@ -414,40 +404,56 @@ namespace hr::action
         for (;;)
         {
             auto snap = hr::robot::RobotStateCache::Instance().GetState();
-            if (snap.valid && snap.pose.has_value())
+            if (snap.valid)
             {
-                bool ok = false;
-                if (task.sport_type == kSportCartesian)
+                if (snap.active_task.status == hr::robot::ActiveTaskStatus::Failed)
                 {
-                    const auto &p = snap.pose->tcp_pose;
-                    ok = WithinCartesian(*snap.pose, task.cartesian_pos, uav.cartesian_tolerance);
-                    LINFO("FUN {} L {} 笛卡尔 期望[{}, {}, {}, {}, {}, {}] 实际[{}, {}, {}, {}, {}, {}] ok={}",
-                          __FUNCTION__, __LINE__,
-                          task.cartesian_pos.x, task.cartesian_pos.y, task.cartesian_pos.z,
-                          task.cartesian_pos.rx, task.cartesian_pos.ry, task.cartesian_pos.rz,
-                          p[0], p[1], p[2], p[3], p[4], p[5], ok);
-                }
-                else
-                {
-                    const auto &j = snap.pose->joint_positions;
-                    ok = WithinJoint(*snap.pose, task.joint_pos, uav.joint_tolerance);
-                    LINFO("FUN {} L {} 关节 期望[{}, {}, {}, {}, {}, {}] 实际[{}, {}, {}, {}, {}, {}] ok={}",
-                          __FUNCTION__, __LINE__,
-                          task.joint_pos.j1, task.joint_pos.j2, task.joint_pos.j3, task.joint_pos.j4,
-                          task.joint_pos.j5, task.joint_pos.j6,
-                          j[0], j[1], j[2], j[3], j[4], j[5], ok);
+                    LERROR("FUN {} WaitByTaskId robot task failed task_id={} err={} msg={}", __FUNCTION__,
+                           task.task_id, snap.active_task.robot_task_error, snap.active_task.message);
+                    return {snap.active_task.robot_task_error != 0 ? snap.active_task.robot_task_error : -1,
+                            "robot task failed"};
                 }
 
-                if (ok)
+                const bool task_stopped =
+                    snap.task_status.has_value() && *snap.task_status == "Task is stopped";
+                // 任务 Completed 且控制器已停，才比对点位
+                if (snap.active_task.status == hr::robot::ActiveTaskStatus::Completed && task_stopped)
                 {
-                    LINFO("FUN {} L {} 等待机械臂到位 OK task_id={}", __FUNCTION__, __LINE__, task.task_id);
-                    return {0, {}};
+                    if (!snap.pose.has_value())
+                    {
+                        LINFO("FUN {} L {} 等待机械臂到位 无有效位姿 valid={} has_pose={}", __FUNCTION__, __LINE__,
+                              snap.valid, snap.pose.has_value());
+                    }
+                    else
+                    {
+                        bool ok = false;
+                        if (task.sport_type == kSportCartesian)
+                        {
+                            const auto &p = snap.pose->tcp_pose;
+                            ok = WithinCartesian(*snap.pose, task.cartesian_pos, uav.cartesian_tolerance);
+                            LINFO("FUN {} L {} 笛卡尔 期望[{}, {}, {}, {}, {}, {}] 实际[{}, {}, {}, {}, {}, {}] ok={}",
+                                  __FUNCTION__, __LINE__,
+                                  task.cartesian_pos.x, task.cartesian_pos.y, task.cartesian_pos.z,
+                                  task.cartesian_pos.rx, task.cartesian_pos.ry, task.cartesian_pos.rz,
+                                  p[0], p[1], p[2], p[3], p[4], p[5], ok);
+                        }
+                        else
+                        {
+                            const auto &j = snap.pose->joint_positions;
+                            ok = WithinJoint(*snap.pose, task.joint_pos, uav.joint_tolerance);
+                            LINFO("FUN {} L {} 关节 期望[{}, {}, {}, {}, {}, {}] 实际[{}, {}, {}, {}, {}, {}] ok={}",
+                                  __FUNCTION__, __LINE__,
+                                  task.joint_pos.j1, task.joint_pos.j2, task.joint_pos.j3, task.joint_pos.j4,
+                                  task.joint_pos.j5, task.joint_pos.j6,
+                                  j[0], j[1], j[2], j[3], j[4], j[5], ok);
+                        }
+                        if (ok)
+                        {
+                            LINFO("FUN {} L {} 等待机械臂到位 OK task_id={}", __FUNCTION__, __LINE__, task.task_id);
+                            return {0, {}};
+                        }
+                    }
                 }
-            }
-            else
-            {
-                LINFO("FUN {} L {} 等待机械臂到位 无有效位姿 valid={} has_pose={}", __FUNCTION__, __LINE__,
-                      snap.valid, snap.pose.has_value());
             }
 
             if (std::chrono::steady_clock::now() >= deadline)
@@ -957,28 +963,12 @@ namespace hr::action
             auto snap = hr::robot::RobotStateCache::Instance().GetState();
             if (snap.valid)
             {
-                if (!IsBusy(snap.active_task))
+                // 与 ExecuteWithPath 门禁相同：无活跃任务、模式允许、程序已停。不合规就继续等，不清槽
+                const bool no_active = !snap.active_task.has_active && snap.active_task.message == "no active task";
+                const bool mode_ok = snap.robot_mode.has_value() && IsExecuteModeAllowed(*snap.robot_mode);
+                const bool status_ok = snap.task_status.has_value() && *snap.task_status == "Task is stopped";
+                if (no_active && mode_ok && status_ok)
                 {
-                    // 终端态则清掉，便于下次 Execute
-                    if (snap.active_task.has_active && IsTerminal(snap.active_task.status))
-                    {
-                        if (snap.active_task.status == hr::robot::ActiveTaskStatus::Failed)
-                        {
-                            // 失败时清除任务，并带回臂侧错误码
-                            LERROR("FUN {} robot task failed err={}", __FUNCTION__, snap.active_task.robot_task_error);
-                            bool cleared = false;
-                            hr::robot::RobotZmqClient::Instance().ClearActiveTask(cleared);
-                            return {snap.active_task.robot_task_error != 0 ? snap.active_task.robot_task_error : -1,
-                                    "robot task failed"};
-                        }
-                        // 正常结束时清除任务；清除失败只打警告
-                        bool cleared = false;
-                        auto [crc, cmsg] = hr::robot::RobotZmqClient::Instance().ClearActiveTask(cleared);
-                        if (crc != 0)
-                        {
-                            LWARN("FUN {} clear after idle: {} ({})", __FUNCTION__, cmsg, crc);
-                        }
-                    }
                     LINFO("FUN {} L {} WaitRobotTaskIdle OK", __FUNCTION__, __LINE__);
                     return {0, {}};
                 }
@@ -986,10 +976,17 @@ namespace hr::action
 
             if (std::chrono::steady_clock::now() >= deadline)
             {
-                LERROR("FUN {} WaitRobotTaskIdle timeout", __FUNCTION__);
+                auto snap = hr::robot::RobotStateCache::Instance().GetState();
+                const int mode_v = snap.robot_mode.has_value() ? static_cast<int>(*snap.robot_mode) : -999;
+                const char *mode_name =
+                    snap.robot_mode.has_value() ? hr::robot::RobotModeName(*snap.robot_mode) : "unset";
+                LERROR("FUN {} WaitRobotTaskIdle timeout valid={} has_active={} status={} msg={} mode={} ({}) "
+                       "task_status={}",
+                       __FUNCTION__, snap.valid, snap.active_task.has_active,
+                       static_cast<int>(snap.active_task.status), snap.active_task.message, mode_v, mode_name,
+                       snap.task_status.has_value() ? *snap.task_status : "unset");
                 return {hr::error::HR_TIMEOUT_CODE, "wait robot idle timeout"};
             }
-            // 缓存还没拉到第一帧时，会一直睡 50ms 再看
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
     }
@@ -1045,6 +1042,28 @@ namespace hr::action
         return {rc, msg};
     }
 
+    std::pair<int, std::string> ActionRobot::SetLeftPlanePoseMove(std::string param, uint64_t timeout)
+    {
+        if (param.empty())
+        {
+            LERROR("FUN {} empty param, expect cartesian [x,y,z,rx,ry,rz]", __FUNCTION__);
+            return {hr::error::HR_CMD_NOT_EXIST, "param expect cartesian array"};
+        }
+        LINFO("FUN {} L {} set v_move_left_plane_move value={}", __FUNCTION__, __LINE__, param);
+        return SetRobotVariable(std::string("v_move_left_plane_move=") + param, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::SetRightPlanePoseMove(std::string param, uint64_t timeout)
+    {
+        if (param.empty())
+        {
+            LERROR("FUN {} empty param, expect cartesian [x,y,z,rx,ry,rz]", __FUNCTION__);
+            return {hr::error::HR_CMD_NOT_EXIST, "param expect cartesian array"};
+        }
+        LINFO("FUN {} L {} set v_move_right_plane_move value={}", __FUNCTION__, __LINE__, param);
+        return SetRobotVariable(std::string("v_move_right_plane_move=") + param, timeout);
+    }
+
     std::pair<int, std::string> ActionRobot::ClearRobotActiveTask(std::string param, uint64_t timeout)
     {
         (void)param;
@@ -1054,6 +1073,15 @@ namespace hr::action
         {
             LERROR("FUN {} {}", __FUNCTION__, ready_msg);
             return {ready_rc, ready_msg};
+        }
+
+        auto snap = hr::robot::RobotStateCache::Instance().GetState();
+        if (snap.valid && (snap.active_task.status == hr::robot::ActiveTaskStatus::Pending ||
+                           snap.active_task.status == hr::robot::ActiveTaskStatus::Running))
+        {
+            LERROR("FUN {} refuse clear while task {} status={}", __FUNCTION__, snap.active_task.task_id,
+                   static_cast<int>(snap.active_task.status));
+            return {kTaskBusy, "cannot clear pending/running task"};
         }
 
         bool cleared = false;
