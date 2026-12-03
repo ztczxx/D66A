@@ -10,7 +10,36 @@ namespace hr::action
     class ActionRobot
     {
     public:
-        // 按 servo_config.yaml robot_tasks.task_id 执行（1→10）
+        // 读变量（task_path 的 t_→v_），与 servo_config.yaml 对应任务点位比对（1→27）
+        static std::pair<int, std::string> CheckRobotTask1(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask2(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask3(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask4(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask5(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask6(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask7(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask8(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask9(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask10(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask11(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask12(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask13(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask14(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask15(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask16(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask17(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask18(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask19(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask20(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask21(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask22(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask23(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask24(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask25(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask26(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask27(std::string param, uint64_t timeout);
+
+        // 按 servo_config.yaml robot_tasks.task_id 执行（1→27）
         static std::pair<int, std::string> ExecuteRobotTask1(std::string param, uint64_t timeout);
         static std::pair<int, std::string> ExecuteRobotTask2(std::string param, uint64_t timeout);
         static std::pair<int, std::string> ExecuteRobotTask3(std::string param, uint64_t timeout);
@@ -21,6 +50,23 @@ namespace hr::action
         static std::pair<int, std::string> ExecuteRobotTask8(std::string param, uint64_t timeout);
         static std::pair<int, std::string> ExecuteRobotTask9(std::string param, uint64_t timeout);
         static std::pair<int, std::string> ExecuteRobotTask10(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask11(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask12(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask13(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask14(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask15(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask16(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask17(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask18(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask19(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask20(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask21(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask22(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask23(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask24(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask25(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask26(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask27(std::string param, uint64_t timeout);
 
         // 等待到达配置点位（按 sport_type 选笛卡尔/关节目标与对应误差）
         static std::pair<int, std::string> WaitRobotTask1(std::string param, uint64_t timeout);
@@ -33,6 +79,23 @@ namespace hr::action
         static std::pair<int, std::string> WaitRobotTask8(std::string param, uint64_t timeout);
         static std::pair<int, std::string> WaitRobotTask9(std::string param, uint64_t timeout);
         static std::pair<int, std::string> WaitRobotTask10(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask11(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask12(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask13(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask14(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask15(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask16(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask17(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask18(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask19(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask20(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask21(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask22(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask23(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask24(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask25(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask26(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask27(std::string param, uint64_t timeout);
 
         // 等待活跃任务结束（COMPLETED/FAILED 或无活跃），并 ClearActiveTask
         static std::pair<int, std::string> WaitRobotTaskIdle(std::string param, uint64_t timeout);
@@ -50,6 +113,8 @@ namespace hr::action
         static std::pair<int, std::string> ExecuteByTaskId(int32_t task_id, uint64_t timeout);
         static std::pair<int, std::string> ExecuteWithPath(const std::string &task_key, const std::string &path,
                                                            uint64_t timeout);
+        static std::pair<int, std::string> CheckByTaskId(int32_t task_id, uint64_t timeout);
+        static std::pair<int, std::string> CheckDiArrayByTaskPath(const std::string &path);
         static std::pair<int, std::string> WaitByTaskId(int32_t task_id, uint64_t timeout);
     };
 }

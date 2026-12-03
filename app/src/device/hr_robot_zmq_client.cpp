@@ -278,7 +278,7 @@ namespace hr::robot
             }
             if (state_reply.has_robot_mode())
             {
-                out.robot_mode = state_reply.robot_mode();
+                out.robot_mode = ToRobotMode(state_reply.robot_mode());
             }
             if (state_reply.has_task_status())
             {

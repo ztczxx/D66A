@@ -7,8 +7,11 @@
 #include "hr_robot_zmq_client.hpp"
 #include "hr_servo_config_config.hpp"
 
+#include <array>
+#include <cctype>
 #include <chrono>
 #include <cmath>
+#include <sstream>
 #include <thread>
 #include <utility>
 
@@ -63,6 +66,84 @@ namespace hr::action
             return t.status == hr::robot::ActiveTaskStatus::Pending || t.status == hr::robot::ActiveTaskStatus::Running;
         }
 
+        // Execute 允许的机器人模式：下电 / 空闲 / 正在运行
+        bool IsExecuteModeAllowed(hr::robot::RobotMode mode)
+        {
+            return mode == hr::robot::RobotMode::PowerOff ||
+                   mode == hr::robot::RobotMode::Idle ||
+                   mode == hr::robot::RobotMode::Running;
+        }
+
+        constexpr double kDiArrayEps = 1e-8;
+
+        // task_path 里的 t_ 换成 v_，作为 GetVariableValue 的变量名
+        std::string TaskPathToVariableName(const std::string &task_path)
+        {
+            const auto pos = task_path.find("t_");
+            if (pos == std::string::npos)
+            {
+                return {};
+            }
+            std::string name = task_path;
+            name.replace(pos, 2, "v_");
+            return name;
+        }
+
+        bool ParseBracketArray6(const std::string &s, std::array<double, 6> &out)
+        {
+            const auto lb = s.find('[');
+            const auto rb = s.find(']');
+            if (lb == std::string::npos || rb == std::string::npos || rb <= lb)
+            {
+                return false;
+            }
+            std::stringstream ss(s.substr(lb + 1, rb - lb - 1));
+            std::string item;
+            size_t n = 0;
+            while (std::getline(ss, item, ','))
+            {
+                if (n >= 6)
+                {
+                    return false;
+                }
+                size_t l = 0;
+                while (l < item.size() && std::isspace(static_cast<unsigned char>(item[l])))
+                {
+                    ++l;
+                }
+                size_t r = item.size();
+                while (r > l && std::isspace(static_cast<unsigned char>(item[r - 1])))
+                {
+                    --r;
+                }
+                if (l >= r)
+                {
+                    return false;
+                }
+                try
+                {
+                    out[n++] = std::stod(item.substr(l, r - l));
+                }
+                catch (...)
+                {
+                    return false;
+                }
+            }
+            return n == 6;
+        }
+
+        bool ArraysEqual6(const std::array<double, 6> &a, const std::array<double, 6> &b)
+        {
+            for (size_t i = 0; i < 6; ++i)
+            {
+                if (std::fabs(a[i] - b[i]) > kDiArrayEps)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
         bool WithinCartesian(const hr::robot::RobotPose &pose,
                              const hr::config::ServoConfig::robot_pos_cartesian &target,
                              const hr::config::ServoConfig::robot_tolerance_cartesian &tol)
@@ -114,13 +195,32 @@ namespace hr::action
             return {ready_rc, ready_msg};
         }
 
-        // 有活跃任务在 Pending/Running 时直接报错，不再自动 Clear
+        // 无活跃任务、task_status 为 stopped、模式为下电/空闲/正在运行才下发；否则直接报错
         auto snap = hr::robot::RobotStateCache::Instance().GetState();
-        if (snap.valid && IsBusy(snap.active_task))
+        if (!snap.valid)
         {
-            LERROR("FUN {} robot task busy id={} status={}", __FUNCTION__, snap.active_task.task_id,
-                   static_cast<int>(snap.active_task.status));
+            LERROR("FUN {} robot state cache invalid", __FUNCTION__);
+            return {hr::error::HR_CMD_NOT_EXIST, "robot state cache invalid"};
+        }
+        if (snap.active_task.has_active || snap.active_task.message != "no active task")
+        {
+            LERROR("FUN {} robot has active task id={} status={} msg={}", __FUNCTION__,
+                   snap.active_task.task_id, static_cast<int>(snap.active_task.status),
+                   snap.active_task.message);
             return {kTaskBusy, "robot task busy"};
+        }
+        if (!snap.robot_mode.has_value() || !IsExecuteModeAllowed(*snap.robot_mode))
+        {
+            const int mode_v = snap.robot_mode.has_value() ? static_cast<int>(*snap.robot_mode) : -999;
+            const char *mode_name = snap.robot_mode.has_value() ? hr::robot::RobotModeName(*snap.robot_mode) : "unset";
+            LERROR("FUN {} robot_mode not allowed mode={} ({})", __FUNCTION__, mode_v, mode_name);
+            return {hr::error::HR_CMD_NOT_EXIST, "robot mode not allowed"};
+        }
+        if (!snap.task_status.has_value() || *snap.task_status != "Task is stopped")
+        {
+            LERROR("FUN {} task_status not allowed status={}", __FUNCTION__,
+                   snap.task_status.has_value() ? *snap.task_status : "unset");
+            return {hr::error::HR_CMD_NOT_EXIST, "robot task_status not allowed"};
         }
 
         // 任务号带毫秒时间戳，避免和上一次重名
@@ -133,6 +233,106 @@ namespace hr::action
         auto [rc, msg] = hr::robot::RobotZmqClient::Instance().ExecuteRobotTask(task_id, path);
         LINFO("FUN {} L {} ExecuteRobotTask done rc={} msg={}", __FUNCTION__, __LINE__, rc, msg);
         return {rc, msg};
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckByTaskId(int32_t task_id, uint64_t timeout)
+    {
+        (void)timeout;
+        auto servo_cfg = hr::config::ConfigFactory::GetServoConfig();
+        if (!servo_cfg)
+        {
+            LERROR("FUN {} servo_config missing", __FUNCTION__);
+            return {hr::error::HR_CMD_NOT_EXIST, "servo_config missing"};
+        }
+        const auto &robot_tasks = servo_cfg->GetUavConfig().robot_tasks;
+        auto it = robot_tasks.find(task_id);
+        if (it == robot_tasks.end())
+        {
+            LERROR("FUN {} task_id {} not in servo_config.robot_tasks", __FUNCTION__, task_id);
+            return {hr::error::HR_CMD_NOT_EXIST, "task_id missing"};
+        }
+        return CheckDiArrayByTaskPath(it->second.task_path);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckDiArrayByTaskPath(const std::string &path)
+    {
+        auto [ready_rc, ready_msg] = EnsureRobotClientReady();
+        if (ready_rc != 0)
+        {
+            LERROR("FUN {} {}", __FUNCTION__, ready_msg);
+            return {ready_rc, ready_msg};
+        }
+
+        auto servo_cfg = hr::config::ConfigFactory::GetServoConfig();
+        if (!servo_cfg)
+        {
+            LERROR("FUN {} servo_config missing", __FUNCTION__);
+            return {hr::error::HR_CMD_NOT_EXIST, "servo_config missing"};
+        }
+        const auto &uav = servo_cfg->GetUavConfig();
+        const hr::config::ServoConfig::RobotTask *task = nullptr;
+        for (const auto &kv : uav.robot_tasks)
+        {
+            if (kv.second.task_path == path)
+            {
+                task = &kv.second;
+                break;
+            }
+        }
+        if (task == nullptr)
+        {
+            LERROR("FUN {} task_path {} not in robot_tasks", __FUNCTION__, path);
+            return {hr::error::HR_CMD_NOT_EXIST, "task_path missing"};
+        }
+
+        const std::string var_name = TaskPathToVariableName(path);
+        if (var_name.empty())
+        {
+            LERROR("FUN {} task_path {} has no t_ to replace with v_", __FUNCTION__, path);
+            return {hr::error::HR_CMD_NOT_EXIST, "task_path missing t_"};
+        }
+
+        std::string di_raw;
+        auto [di_rc, di_msg] = hr::robot::RobotZmqClient::Instance().GetVariableValue(var_name, di_raw);
+        if (di_rc != 0)
+        {
+            LERROR("FUN {} GetVariableValue name={} failed: {} ({})", __FUNCTION__, var_name, di_msg, di_rc);
+            return {di_rc, di_msg};
+        }
+        std::array<double, 6> got{};
+        if (!ParseBracketArray6(di_raw, got))
+        {
+            LERROR("FUN {} parse {} failed raw={}", __FUNCTION__, var_name, di_raw);
+            return {hr::error::HR_CMD_NOT_EXIST, "parse variable array failed"};
+        }
+
+        std::array<double, 6> expect{};
+        if (task->sport_type == kSportCartesian)
+        {
+            expect = {task->cartesian_pos.x, task->cartesian_pos.y, task->cartesian_pos.z,
+                      task->cartesian_pos.rx, task->cartesian_pos.ry, task->cartesian_pos.rz};
+        }
+        else if (task->sport_type == kSportJoint)
+        {
+            expect = {task->joint_pos.j1, task->joint_pos.j2, task->joint_pos.j3,
+                      task->joint_pos.j4, task->joint_pos.j5, task->joint_pos.j6};
+        }
+        else
+        {
+            LERROR("FUN {} unsupported sport_type={}", __FUNCTION__, task->sport_type);
+            return {hr::error::HR_CMD_NOT_EXIST, "unsupported sport_type"};
+        }
+
+        LINFO("FUN {} L {} var={} yaml path={} expect[{}, {}, {}, {}, {}, {}] got[{}, {}, {}, {}, {}, {}]",
+              __FUNCTION__, __LINE__, var_name, path,
+              expect[0], expect[1], expect[2], expect[3], expect[4], expect[5],
+              got[0], got[1], got[2], got[3], got[4], got[5]);
+        if (!ArraysEqual6(got, expect))
+        {
+            LERROR("FUN {} variable array mismatch path={} var={}", __FUNCTION__, path, var_name);
+            return {hr::error::HR_CMD_NOT_EXIST, "variable array mismatch"};
+        }
+        return {0, {}};
     }
 
     std::pair<int, std::string> ActionRobot::ExecuteByTaskId(int32_t task_id, uint64_t timeout)
@@ -260,6 +460,66 @@ namespace hr::action
         }
     }
 
+    std::pair<int, std::string> ActionRobot::CheckRobotTask1(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(1, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask2(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(2, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask3(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(3, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask4(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(4, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask5(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(5, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask6(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(6, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask7(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(7, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask8(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(8, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask9(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(9, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask10(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(10, timeout);
+    }
+
     std::pair<int, std::string> ActionRobot::ExecuteRobotTask1(std::string param, uint64_t timeout)
     {
         (void)param;
@@ -378,6 +638,312 @@ namespace hr::action
     {
         (void)param;
         return WaitByTaskId(10, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask11(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(11, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask12(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(12, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask13(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(13, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask14(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(14, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask15(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(15, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask16(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(16, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask17(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(17, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask18(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(18, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask19(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(19, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask20(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(20, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask21(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(21, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask22(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(22, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask23(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(23, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask24(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(24, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask25(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(25, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask26(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(26, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask27(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(27, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask11(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(11, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask12(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(12, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask13(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(13, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask14(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(14, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask15(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(15, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask16(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(16, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask17(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(17, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask18(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(18, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask19(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(19, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask20(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(20, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask21(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(21, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask22(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(22, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask23(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(23, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask24(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(24, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask25(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(25, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask26(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(26, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask27(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(27, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask11(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(11, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask12(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(12, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask13(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(13, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask14(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(14, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask15(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(15, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask16(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(16, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask17(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(17, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask18(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(18, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask19(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(19, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask20(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(20, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask21(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(21, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask22(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(22, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask23(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(23, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask24(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(24, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask25(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(25, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask26(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(26, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask27(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(27, timeout);
     }
 
     std::pair<int, std::string> ActionRobot::WaitRobotTaskIdle(std::string param, uint64_t timeout)
