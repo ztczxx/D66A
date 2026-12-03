@@ -60,7 +60,7 @@ namespace hr::thread
         for (;;)
         {
             LINFO("WaitStopSignal");
-            state->WaitStopSignal();  // 等待停止信号
+            state->WaitStopSignal();  // 等停止信号
             state->ResetSignal();     // 清除停止信号值
             LINFO("停止信号处理中");
             // std::vector<hr::config::Serial> modbus_serials;

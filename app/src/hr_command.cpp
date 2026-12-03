@@ -116,7 +116,7 @@ namespace hr::command
                             result.msg = "servo run to position failed servo id:" + std::to_string(id);
                             return result;
                         }
-                        // 等待伺服到位置
+                        // 等伺服到位置
                         ret = hr::device::ServoUtil::WaitServoPosition(id, pos, 300, 5, 120000, signal);
                         if (ret != 0)
                         {
@@ -175,10 +175,10 @@ namespace hr::command
             angle_servo_futures.push_back(std::move(fut));
         }
         bool is_success = true;
-        // 等待伺服结果
+        // 等伺服结果
         for (auto &future : servo_futures)
         {
-            // 等待所有任务完成
+            // 等所有任务完成
             future.wait();
             auto result = future.get();
             state->AddServoRestoreResult(result);
@@ -188,10 +188,10 @@ namespace hr::command
             }
         }
 
-        // 等待角度伺服结果
+        // 等角度伺服结果
         for (auto &future : angle_servo_futures)
         {
-            // 等待所有任务完成
+            // 等所有任务完成
             future.wait();
             auto result = future.get();
             state->AddAngleServoRestoreResult(result);
@@ -390,10 +390,10 @@ namespace hr::command
     //         // 将每个任务包装为异步任务并启动，存储future对象到futures中
     //         futures.push_back(std::async(std::launch::async, subcmd_exec, subcmd));
     //     }
-    //     // 等待结果
+    //     // 等结果
     //     for (auto &future : futures)
     //     {
-    //         // 等待所有任务完成
+    //         // 等所有任务完成
     //         future.wait();
     //         auto val = future.get();
     //         results.push_back(val);
@@ -440,10 +440,10 @@ namespace hr::command
                                          ) //
             );
         }
-        // 等待结果
+        // 等结果
         for (auto &future : futures)
         {
-            // 等待所有任务完成
+            // 等所有任务完成
             future.wait();
             auto val = future.get();
             results.push_back(val);

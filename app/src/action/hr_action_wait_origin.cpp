@@ -19,179 +19,179 @@ LINFO("FUN {} L {} {}成功 值为{}", __FUNCTION__, __LINE__, (str), (ret)); \
 
 namespace hr::action {
 
-    // ========== 等待IO：顶盖单元 ==========
-    // 等待无人机A顶盖原点反馈
+    // ========== 等IO：顶盖单元 ==========
+    // 等左顶盖原点反馈
     std::pair<int, std::string> ActionSetPos::WaitTopCoverAOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("TopCoverAOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机A顶盖原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等左顶盖原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B顶盖原点反馈
+    // 等无人机B顶盖原点反馈
     std::pair<int, std::string> ActionSetPos::WaitTopCoverBOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("TopCoverBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机B顶盖原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机B顶盖原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待前后井字夹原点反馈
+    // 等前后井字夹原点反馈
     std::pair<int, std::string> ActionSetPos::WaitFrontRearClampOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("FrontRearClampOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待前后井字夹原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等前后井字夹原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待左井字夹原点反馈
+    // 等左井字夹原点反馈
     std::pair<int, std::string> ActionSetPos::WaitLeftClampOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("LeftClampOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待左井字夹原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等左井字夹原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待右井字夹原点反馈
+    // 等右井字夹原点反馈
     std::pair<int, std::string> ActionSetPos::WaitRightClampOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("RightClampOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待右井字夹原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等右井字夹原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
 
-    // ========== 等待IO：无人机A升降平台单元 ==========
-    // 等待无人机A升降平台原点反馈
+    // ========== 等IO：无人机A升降平台单元 ==========
+    // 等左升降平台原点反馈
     std::pair<int, std::string> ActionSetPos::WaitPlatformAOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("PlatformAOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机A升降平台原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等左升降平台原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机A收桨叶升降伺服原点反馈
+    // 等无人机A收桨叶升降伺服原点反馈
     std::pair<int, std::string> ActionSetPos::WaitRetractBladeLifterAOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("RetractBladeLifterAOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机A收桨叶升降伺服原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机A收桨叶升降伺服原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机A收桨叶旋转伺服原点反馈
+    // 等无人机A收桨叶旋转伺服原点反馈
     std::pair<int, std::string> ActionSetPos::WaitRetractBladeRotateAOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("RetractBladeRotateAOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机A收桨叶旋转伺服原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机A收桨叶旋转伺服原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机A前勾手原点反馈
-    std::pair<int, std::string> ActionSetPos::WaitLeftHookHandAOriginFeedback(std::string param, uint64_t timeout) const {
+    // 等无人机A前勾手原点反馈
+    std::pair<int, std::string> ActionSetPos::WaitALeftHookHandOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
-        int ret = hr::device::ControlBoardUtil::WaitDI("LeftHookHandAOriginFeedback", value, uav_config_.retry_count,
+        int ret = hr::device::ControlBoardUtil::WaitDI("FrontHookHandAOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机A前勾手原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机A前勾手原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机A后勾手原点反馈
-    std::pair<int, std::string> ActionSetPos::WaitRightHookHandAOriginFeedback(std::string param, uint64_t timeout) const {
+    // 等无人机A后勾手原点反馈
+    std::pair<int, std::string> ActionSetPos::WaitARightHookHandOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
-        int ret = hr::device::ControlBoardUtil::WaitDI("RightHookHandAOriginFeedback", value, uav_config_.retry_count,
+        int ret = hr::device::ControlBoardUtil::WaitDI("BackHookHandAOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机A后勾手原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机A后勾手原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
 
-    // ========== 等待IO：无人机B升降平台单元 ==========
-    // 等待无人机B升降平台原点反馈
+    // ========== 等IO：无人机B升降平台单元 ==========
+    // 等右升降平台原点反馈
     std::pair<int, std::string> ActionSetPos::WaitPlatformBOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("PlatformBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机B升降平台原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等右升降平台原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B收桨叶升降伺服原点反馈
+    // 等无人机B收桨叶升降伺服原点反馈
     std::pair<int, std::string> ActionSetPos::WaitRetractBladeLifterBOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("RetractBladeLifterBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机B收桨叶升降伺服原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机B收桨叶升降伺服原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B收桨叶旋转伺服原点反馈
+    // 等无人机B收桨叶旋转伺服原点反馈
     std::pair<int, std::string> ActionSetPos::WaitRetractBladeRotateBOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("RetractBladeRotateBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机B收桨叶旋转伺服原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机B收桨叶旋转伺服原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B前勾手原点反馈
+    // 等无人机B前勾手原点反馈
     std::pair<int, std::string> ActionSetPos::WaitLeftHookHandBOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
-        int ret = hr::device::ControlBoardUtil::WaitDI("LeftHookHandBOriginFeedback", value, uav_config_.retry_count,
+        int ret = hr::device::ControlBoardUtil::WaitDI("FrontHookHandBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机B前勾手原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机B前勾手原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B后勾手原点反馈
+    // 等无人机B后勾手原点反馈
     std::pair<int, std::string> ActionSetPos::WaitRightHookHandBOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
-        int ret = hr::device::ControlBoardUtil::WaitDI("RightHookHandBOriginFeedback", value, uav_config_.retry_count,
+        int ret = hr::device::ControlBoardUtil::WaitDI("BackHookHandBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机B后勾手原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等无人机B后勾手原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // ========== 等待IO：电池夹爪单元 ==========
-    // 等待电池夹爪原点反馈
+    // ========== 等IO：电池夹爪单元 ==========
+    // 等电池夹爪原点反馈
     std::pair<int, std::string> ActionSetPos::WaitBatteryGripperOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("MachineClampOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待电池夹爪原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等电池夹爪原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待电池夹爪内有电池反馈
+    // 等电池夹爪内有电池反馈
     std::pair<int, std::string> ActionSetPos::WaitBatteryGripperClampFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("MachineClampClampFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待电池夹爪内有电池反馈", ret);
+        PRINTF_WAIT_ORIGIN("等电池夹爪内有电池反馈", ret);
         return std::make_pair(ret, std::string());
     }
 

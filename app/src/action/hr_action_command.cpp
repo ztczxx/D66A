@@ -108,11 +108,11 @@ namespace hr::action {
             cmd_map["BRightRetractBladeRotateToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->BRightRetractBladeRotateToOrigin(param, timeout);
             };
-            cmd_map["ALeftUavLeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
-                return action_instance_ptr->ALeftUavLeftHookHandToOrigin(param, timeout);
+            cmd_map["ALeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ALeftHookHandToOrigin(param, timeout);
             };
-            cmd_map["ALeftUavRightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
-                return action_instance_ptr->ALeftUavRightHookHandToOrigin(param, timeout);
+            cmd_map["ARightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->ARightHookHandToOrigin(param, timeout);
             };
             cmd_map["BRightUavLeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->BRightUavLeftHookHandToOrigin(param, timeout);
@@ -242,7 +242,7 @@ namespace hr::action {
                 return action_instance_ptr->BatteryGripperformServoDisable(param, timeout);
             };
             // ========== Wait ==========
-            // 等待：顶盖机构原点
+            // 等：顶盖机构原点
             cmd_map["WaitALeftTopCoverToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitALeftTopCoverToOrigin(param, timeout);
             };
@@ -258,7 +258,7 @@ namespace hr::action {
             cmd_map["WaitRightClampToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitRightClampToOrigin(param, timeout);
             };
-            // 等待：左顶盖机构位置
+            // 等：左顶盖机构位置
             cmd_map["WaitALeftTopCoverClose"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitALeftTopCoverClose(param, timeout);
             };
@@ -280,7 +280,7 @@ namespace hr::action {
             cmd_map["WaitAUavRightClampRePush"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitAUavRightClampRePush(param, timeout);
             };
-            // 等待：右顶盖机构位置
+            // 等：右顶盖机构位置
             cmd_map["WaitBRightTopCoverClose"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightTopCoverClose(param, timeout);
             };
@@ -302,7 +302,7 @@ namespace hr::action {
             cmd_map["WaitBUavRightClampRePush"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBUavRightClampRePush(param, timeout);
             };
-            // 等待：升降机构原点
+            // 等：升降机构原点
             cmd_map["WaitALeftPlatformToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitALeftPlatformToOrigin(param, timeout);
             };
@@ -321,11 +321,11 @@ namespace hr::action {
             cmd_map["WaitBRightRetractBladeRotateToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightRetractBladeRotateToOrigin(param, timeout);
             };
-            cmd_map["WaitALeftUavLeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
-                return action_instance_ptr->WaitALeftUavLeftHookHandToOrigin(param, timeout);
+            cmd_map["WaitALeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftHookHandToOrigin(param, timeout);
             };
-            cmd_map["WaitALeftUavRightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
-                return action_instance_ptr->WaitALeftUavRightHookHandToOrigin(param, timeout);
+            cmd_map["WaitARightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitARightHookHandToOrigin(param, timeout);
             };
             cmd_map["WaitBRightUavLeftHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightUavLeftHookHandToOrigin(param, timeout);
@@ -333,7 +333,7 @@ namespace hr::action {
             cmd_map["WaitBRightUavRightHookHandToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightUavRightHookHandToOrigin(param, timeout);
             };
-            // 等待：左升降机构位置
+            // 等：左升降机构位置
             cmd_map["WaitALeftPlatformToTop"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitALeftPlatformToTop(param, timeout);
             };
@@ -364,7 +364,7 @@ namespace hr::action {
             cmd_map["WaitALeftUavRightHookHandAction"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitALeftUavRightHookHandAction(param, timeout);
             };
-            // 等待：右升降机构位置
+            // 等：右升降机构位置
             cmd_map["WaitBRightPlatformToTop"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightPlatformToTop(param, timeout);
             };
@@ -395,7 +395,7 @@ namespace hr::action {
             cmd_map["WaitBRightUavRightHookHandAction"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightUavRightHookHandAction(param, timeout);
             };
-            // 等待：电池夹爪位置
+            // 等：电池夹爪位置
             cmd_map["WaitBatteryGripperToOrigin"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBatteryGripperToOrigin(param, timeout);
             };
@@ -405,8 +405,8 @@ namespace hr::action {
             cmd_map["WaitBatteryGripperClamp"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBatteryGripperClamp(param, timeout);
             };
-            // ========== 等待IO状态 ==========
-            // 等待IO：顶盖单元
+            // ========== 等IO状态 ==========
+            // 等IO：顶盖单元
             cmd_map["WaitTopCoverAOriginFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitTopCoverAOriginFeedback(param, timeout);
             };
@@ -422,7 +422,7 @@ namespace hr::action {
             cmd_map["WaitRightClampOriginFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitRightClampOriginFeedback(param, timeout);
             };
-            // 等待IO：无人机A升降平台单元
+            // 等IO：无人机A升降平台单元
             cmd_map["WaitPlatformAOriginFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitPlatformAOriginFeedback(param, timeout);
             };
@@ -432,13 +432,13 @@ namespace hr::action {
             cmd_map["WaitRetractBladeRotateAOriginFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitRetractBladeRotateAOriginFeedback(param, timeout);
             };
-            cmd_map["WaitLeftHookHandAOriginFeedback"] = [](std::string param, uint64_t timeout) {
-                return action_instance_ptr->WaitLeftHookHandAOriginFeedback(param, timeout);
+            cmd_map["WaitALeftHookHandOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftHookHandOriginFeedback(param, timeout);
             };
-            cmd_map["WaitRightHookHandAOriginFeedback"] = [](std::string param, uint64_t timeout) {
-                return action_instance_ptr->WaitRightHookHandAOriginFeedback(param, timeout);
+            cmd_map["WaitARightHookHandOriginFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitARightHookHandOriginFeedback(param, timeout);
             };
-            // 等待IO：无人机B升降平台单元
+            // 等IO：无人机B升降平台单元
             cmd_map["WaitPlatformBOriginFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitPlatformBOriginFeedback(param, timeout);
             };
@@ -454,7 +454,7 @@ namespace hr::action {
             cmd_map["WaitRightHookHandBOriginFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitRightHookHandBOriginFeedback(param, timeout);
             };
-            // 等待IO：电池夹爪单元
+            // 等IO：电池夹爪单元
             cmd_map["WaitBatteryGripperOriginFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBatteryGripperOriginFeedback(param, timeout);
             };

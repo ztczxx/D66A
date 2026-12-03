@@ -18,7 +18,7 @@ namespace hr::action
     static bool y_in_handle_lifting = false;
     // 延时
     std::pair<int, std::string> ActionSetPos::SleepMs(std::string param, uint64_t timeout) {
-        LINFO("FUN {} L {} 延时等待 {}ms", __FUNCTION__, __LINE__, timeout);
+        LINFO("FUN {} L {} 延时等 {}ms", __FUNCTION__, __LINE__, timeout);
         usleep(timeout * 1000);
         return {0, "true"};
     }
@@ -473,7 +473,7 @@ namespace hr::action
     }
 
     // 前勾手回原点
-    std::pair<int, std::string> ActionSetPos::ALeftUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const {
+    std::pair<int, std::string> ActionSetPos::ALeftHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_left_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.a_left_hook_hand_origin_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
@@ -491,7 +491,7 @@ namespace hr::action
     }
 
     // 无人机A后勾手回原点
-    std::pair<int, std::string> ActionSetPos::ALeftUavRightHookHandToOrigin(std::string param, uint64_t timeout) const {
+    std::pair<int, std::string> ActionSetPos::ARightHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_right_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.a_right_hook_hand_origin_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
@@ -956,12 +956,12 @@ namespace hr::action
     }
 
     // ========== 伺服失能 ==========
-    // 无人机A顶盖伺服失能
+    // 左顶盖伺服失能
     std::pair<int, std::string> ActionSetPos::ACoverformServoDisable(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.acover_id;
-        LINFO("FUN {} L {} 无人机A顶盖伺服失能", __FUNCTION__, __LINE__);
+        LINFO("FUN {} L {} 左顶盖伺服失能", __FUNCTION__, __LINE__);
         int ret = hr::device::ServoUtil::ServoDisable(id, uav_config_.retry_count, timeout, signal);
-        LINFO("FUN {} L {} 无人机A顶盖伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 左顶盖伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
