@@ -213,46 +213,46 @@ namespace hr
             value = IsPosition(uav_config.lifter_b.retract_blade_rotate_first_pos, position, uav_config.b_retract_blade_lifter_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);    
         }
-        else if (servo_id == uav_config.a_left_hook_hand_id) // 无人机A左勾手
+        else if (servo_id == uav_config.a_left_hook_hand_id) // 无人机A前勾手
         {
             // 原点
             key = "servo_pos:a_left_hook_hand_origin";
             value = IsPosition(uav_config.lifter_origin.a_left_hook_hand_origin_pos, position, uav_config.a_left_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
-            // 无人机A左勾手位置
+            // 无人机A前勾手位置
             key = "servo_pos:a_left_hook_hand_pos";
             value = IsPosition(uav_config.lifter_a.left_hook_hand_pos, position, uav_config.a_left_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
         }
-        else if (servo_id == uav_config.a_right_hook_hand_id) // 无人机A右勾手
+        else if (servo_id == uav_config.a_right_hook_hand_id) // 无人机A后勾手
         {
             // 原点
             key = "servo_pos:a_right_hook_hand_origin";
             value = IsPosition(uav_config.lifter_origin.a_right_hook_hand_origin_pos, position, uav_config.a_right_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
-            // 无人机A右勾手位置
+            // 无人机A后勾手位置
             key = "servo_pos:a_right_hook_hand_pos";
             value = IsPosition(uav_config.lifter_a.right_hook_hand_pos, position, uav_config.a_right_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
         }
-        else if (servo_id == uav_config.b_left_hook_hand_id) // 无人机B左勾手
+        else if (servo_id == uav_config.b_left_hook_hand_id) // 无人机B前勾手
         {
             // 原点
             key = "servo_pos:b_left_hook_hand_origin";
             value = IsPosition(uav_config.lifter_origin.b_left_hook_hand_origin_pos, position, uav_config.b_left_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
-            // 无人机B左勾手位置
+            // 无人机B前勾手位置
             key = "servo_pos:b_left_hook_hand_pos";
             value = IsPosition(uav_config.lifter_b.left_hook_hand_pos, position, uav_config.b_left_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
         }
-        else if (servo_id == uav_config.b_right_hook_hand_id) // 无人机B右勾手
+        else if (servo_id == uav_config.b_right_hook_hand_id) // 无人机B后勾手
         {
             // 原点
             key = "servo_pos:b_right_hook_hand_origin";
             value = IsPosition(uav_config.lifter_origin.b_right_hook_hand_origin_pos, position, uav_config.b_right_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
-            // 无人机B右勾手位置
+            // 无人机B后勾手位置
             key = "servo_pos:b_right_hook_hand_pos";
             value = IsPosition(uav_config.lifter_b.right_hook_hand_pos, position, uav_config.b_right_hook_hand_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);

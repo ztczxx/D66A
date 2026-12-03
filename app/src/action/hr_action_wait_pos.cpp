@@ -437,71 +437,71 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 等待左勾手回原点
+    // 等待前勾手回原点
     std::pair<int, std::string> ActionSetPos::WaitALeftUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_left_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.a_left_hook_hand_origin_pos;
         uint16_t tolerance = uav_config_.a_left_hook_hand_tolerance;
         LINFO("id {} position {} tolerance {}", id, position, tolerance);
-        LINFO("FUN {} L {} 等待左勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 等待前勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::WaitServoPosition(id,
                                                            position,
                                                            tolerance,
                                                            uav_config_.retry_count,
                                                            timeout,
                                                            signal);
-        LINFO("FUN {} L {} 等待左勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 等待前勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机A右勾手回原点
+    // 等待无人机A后勾手回原点
     std::pair<int, std::string> ActionSetPos::WaitALeftUavRightHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_right_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.a_right_hook_hand_origin_pos;
         uint16_t tolerance = uav_config_.a_right_hook_hand_tolerance;
         LINFO("id {} position {} tolerance {}", id, position, tolerance);
-        LINFO("FUN {} L {} 等待无人机A右勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 等待无人机A后勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::WaitServoPosition(id,
                                                            position,
                                                            tolerance,
                                                            uav_config_.retry_count,
                                                            timeout,
                                                            signal);
-        LINFO("FUN {} L {} 等待无人机A右勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 等待无人机A后勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待右勾手回原点
+    // 等待后勾手回原点
     std::pair<int, std::string> ActionSetPos::WaitBRightUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_left_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.b_left_hook_hand_origin_pos;
         uint16_t tolerance = uav_config_.b_left_hook_hand_tolerance;
         LINFO("id {} position {} tolerance {}", id, position, tolerance);
-        LINFO("FUN {} L {} 等待右勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 等待后勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::WaitServoPosition(id,
                                                            position,
                                                            tolerance,
                                                            uav_config_.retry_count,
                                                            timeout,
                                                            signal);
-        LINFO("FUN {} L {} 等待右勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 等待后勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B右勾手回原点
+    // 等待无人机B后勾手回原点
     std::pair<int, std::string> ActionSetPos::WaitBRightUavRightHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_right_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.b_right_hook_hand_origin_pos;
         uint16_t tolerance = uav_config_.b_right_hook_hand_tolerance;
         LINFO("id {} position {} tolerance {}", id, position, tolerance);
-        LINFO("FUN {} L {} 等待无人机B右勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 等待无人机B后勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::WaitServoPosition(id,
                                                            position,
                                                            tolerance,
                                                            uav_config_.retry_count,
                                                            timeout,
                                                            signal);
-        LINFO("FUN {} L {} 等待无人机B右勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 等待无人机B后勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
@@ -641,37 +641,37 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 等待左勾手勾住
+    // 等待前勾手勾住
     std::pair<int, std::string> ActionSetPos::WaitALeftUavLeftHookHandAction(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_left_hook_hand_id;
         int32_t position = uav_config_.lifter_a.left_hook_hand_pos;
         uint16_t tolerance = uav_config_.a_left_hook_hand_tolerance;
         LINFO("id {} position {} tolerance {}", id, position, tolerance);
-        LINFO("FUN {} L {} 等待左勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 等待前勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::WaitServoPosition(id,
                                                            position,
                                                            tolerance,
                                                            uav_config_.retry_count,
                                                            timeout,
                                                            signal);
-        LINFO("FUN {} L {} 等待左勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 等待前勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机A右勾手勾住
+    // 等待无人机A后勾手勾住
     std::pair<int, std::string> ActionSetPos::WaitALeftUavRightHookHandAction(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_right_hook_hand_id;
         int32_t position = uav_config_.lifter_a.right_hook_hand_pos;
         uint16_t tolerance = uav_config_.a_right_hook_hand_tolerance;
         LINFO("id {} position {} tolerance {}", id, position, tolerance);
-        LINFO("FUN {} L {} 等待无人机A右勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 等待无人机A后勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::WaitServoPosition(id,
                                                            position,
                                                            tolerance,
                                                            uav_config_.retry_count,
                                                            timeout,
                                                            signal);
-        LINFO("FUN {} L {} 等待无人机A右勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 等待无人机A后勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
@@ -811,37 +811,37 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 等待右勾手勾住
+    // 等待后勾手勾住
     std::pair<int, std::string> ActionSetPos::WaitBRightUavLeftHookHandAction(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_left_hook_hand_id;
         int32_t position = uav_config_.lifter_b.left_hook_hand_pos;
         uint16_t tolerance = uav_config_.b_left_hook_hand_tolerance;
         LINFO("id {} position {} tolerance {}", id, position, tolerance);
-        LINFO("FUN {} L {} 等待右勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 等待后勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::WaitServoPosition(id,
                                                            position,
                                                            tolerance,
                                                            uav_config_.retry_count,
                                                            timeout,
                                                            signal);
-        LINFO("FUN {} L {} 等待右勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 等待后勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B右勾手勾住
+    // 等待无人机B后勾手勾住
     std::pair<int, std::string> ActionSetPos::WaitBRightUavRightHookHandAction(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_right_hook_hand_id;
         int32_t position = uav_config_.lifter_b.right_hook_hand_pos;
         uint16_t tolerance = uav_config_.b_right_hook_hand_tolerance;
         LINFO("id {} position {} tolerance {}", id, position, tolerance);
-        LINFO("FUN {} L {} 等待无人机B右勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 等待无人机B后勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::WaitServoPosition(id,
                                                            position,
                                                            tolerance,
                                                            uav_config_.retry_count,
                                                            timeout,
                                                            signal);
-        LINFO("FUN {} L {} 等待无人机B右勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 等待无人机B后勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 

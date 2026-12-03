@@ -102,23 +102,23 @@ namespace hr::action {
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机A左勾手原点反馈
+    // 等待无人机A前勾手原点反馈
     std::pair<int, std::string> ActionSetPos::WaitLeftHookHandAOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("LeftHookHandAOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机A左勾手原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等待无人机A前勾手原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机A右勾手原点反馈
+    // 等待无人机A后勾手原点反馈
     std::pair<int, std::string> ActionSetPos::WaitRightHookHandAOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("RightHookHandAOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机A右勾手原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等待无人机A后勾手原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
@@ -154,23 +154,23 @@ namespace hr::action {
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B左勾手原点反馈
+    // 等待无人机B前勾手原点反馈
     std::pair<int, std::string> ActionSetPos::WaitLeftHookHandBOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("LeftHookHandBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机B左勾手原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等待无人机B前勾手原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 等待无人机B右勾手原点反馈
+    // 等待无人机B后勾手原点反馈
     std::pair<int, std::string> ActionSetPos::WaitRightHookHandBOriginFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("RightHookHandBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待无人机B右勾手原点反馈", ret);
+        PRINTF_WAIT_ORIGIN("等待无人机B后勾手原点反馈", ret);
         return std::make_pair(ret, std::string());
     }
 
@@ -185,13 +185,13 @@ namespace hr::action {
         return std::make_pair(ret, std::string());
     }
 
-    // 等待电池夹爪夹紧反馈
+    // 等待电池夹爪内有电池反馈
     std::pair<int, std::string> ActionSetPos::WaitBatteryGripperClampFeedback(std::string param, uint64_t timeout) const {
         bool value = false; // 期望io
         // io默认高电位
         int ret = hr::device::ControlBoardUtil::WaitDI("MachineClampClampFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
-        PRINTF_WAIT_ORIGIN("等待电池夹爪夹紧反馈", ret);
+        PRINTF_WAIT_ORIGIN("等待电池夹爪内有电池反馈", ret);
         return std::make_pair(ret, std::string());
     }
 

@@ -40,10 +40,10 @@ namespace hr::config {
             int32_t right_platform_origin_pos; // 右升降平台原点位置
             int32_t right_retract_blade_lifter_origin_pos; // 右收桨叶升降伺服原点位置
             int32_t right_retract_blade_rotate_origin_pos; // 右收桨叶旋转伺服原点位置
-            int32_t a_left_hook_hand_origin_pos; // 无人机A左勾手原点位置
-            int32_t a_right_hook_hand_origin_pos; // 无人机A右勾手原点位置
-            int32_t b_left_hook_hand_origin_pos; // 无人机B左勾手原点位置
-            int32_t b_right_hook_hand_origin_pos; // 无人机B右勾手原点位置    
+            int32_t a_left_hook_hand_origin_pos; // 无人机A前勾手原点位置
+            int32_t a_right_hook_hand_origin_pos; // 无人机A后勾手原点位置
+            int32_t b_left_hook_hand_origin_pos; // 无人机B前勾手原点位置
+            int32_t b_right_hook_hand_origin_pos; // 无人机B后勾手原点位置
         }; // 升降相关
         struct LifterServoPos {
             int32_t platform_top_pos; // 平台到收桨叶位置
@@ -54,8 +54,8 @@ namespace hr::config {
             int32_t retract_blade_rotate_middle_pos; // 收桨叶旋转伺服旋转中间位置
             int32_t retract_blade_lifter_first_pos; // 收桨叶升降伺服首次升起位置
             int32_t retract_blade_rotate_first_pos; // 收桨叶旋转伺服首次旋转位置
-            int32_t left_hook_hand_pos; // 左勾手位置
-            int32_t right_hook_hand_pos; // 右勾手位置
+            int32_t left_hook_hand_pos; // 前勾手位置
+            int32_t right_hook_hand_pos; // 后勾手位置
         }; // 升降相关
 
         struct BatteryGripperPos {
@@ -135,13 +135,13 @@ namespace hr::config {
             uint16_t aliftcolumn_id; // 6 / 0x06 无人机A平台升降
             uint16_t a_retract_blade_lifter_id; // 7 / 0x07 无人机A拨桨升降
             uint16_t a_retract_blade_rotate_id; // 8 / 0x08 无人机A拨桨旋转
-            uint16_t a_left_hook_hand_id; // 9 / 0x09 无人机A左勾手
-            uint16_t a_right_hook_hand_id; // 10 / 0x0A 无人机A右勾手
+            uint16_t a_left_hook_hand_id; // 9 / 0x09 无人机A前勾手
+            uint16_t a_right_hook_hand_id; // 10 / 0x0A 无人机A后勾手
             uint16_t bliftcolumn_id; // 11 / 0x0B 无人机B平台升降
             uint16_t b_retract_blade_lifter_id; // 12 / 0x0C 无人机B拨桨升降
             uint16_t b_retract_blade_rotate_id; // 13 / 0x0D 无人机B拨桨旋转
-            uint16_t b_left_hook_hand_id; // 14 / 0x0E 无人机B左勾手
-            uint16_t b_right_hook_hand_id; // 15 / 0x0F 无人机B右勾手
+            uint16_t b_left_hook_hand_id; // 14 / 0x0E 无人机B前勾手
+            uint16_t b_right_hook_hand_id; // 15 / 0x0F 无人机B后勾手
             uint16_t battery_gripper_id; // 16 / 0x10 电池夹爪
             // 伺服误差范围（声明顺序与伺服ID相同）
             uint16_t acover_tolerance; // 1 无人机A顶盖
@@ -152,13 +152,13 @@ namespace hr::config {
             uint16_t aliftcolumn_tolerance; // 6 无人机A平台升降
             uint16_t a_retract_blade_lifter_tolerance; // 7 无人机A拨桨升降
             uint16_t a_retract_blade_rotate_tolerance; // 8 无人机A拨桨旋转
-            uint16_t a_left_hook_hand_tolerance; // 9 无人机A左勾手
-            uint16_t a_right_hook_hand_tolerance; // 10 无人机A右勾手
+            uint16_t a_left_hook_hand_tolerance; // 9 无人机A前勾手
+            uint16_t a_right_hook_hand_tolerance; // 10 无人机A后勾手
             uint16_t bliftcolumn_tolerance; // 11 无人机B平台升降
             uint16_t b_retract_blade_lifter_tolerance; // 12 无人机B拨桨升降
             uint16_t b_retract_blade_rotate_tolerance; // 13 无人机B拨桨旋转
-            uint16_t b_left_hook_hand_tolerance; // 14 无人机B左勾手
-            uint16_t b_right_hook_hand_tolerance; // 15 无人机B右勾手
+            uint16_t b_left_hook_hand_tolerance; // 14 无人机B前勾手
+            uint16_t b_right_hook_hand_tolerance; // 15 无人机B后勾手
             uint16_t battery_gripper_tolerance; // 16 电池夹爪位置误差
             uint16_t battery_gripper_torque_tolerance; // 16 电池夹爪力矩误差（夹紧判定用，≈±%）
             robot_tolerance_cartesian cartesian_tolerance; // 笛卡尔模式误差范围

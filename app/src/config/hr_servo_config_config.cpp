@@ -72,13 +72,13 @@ namespace hr::config
             right_retract_blade_rotate_origin_pos : lifter_origin["right_retract_blade_rotate_origin_pos"].as<int32_t>(),
             // 右收桨叶旋转伺服原点位置
             a_left_hook_hand_origin_pos : lifter_origin["a_left_hook_hand_origin_pos"].as<int32_t>(),
-            // 无人机A左勾手原点位置
+            // 无人机A前勾手原点位置
             a_right_hook_hand_origin_pos : lifter_origin["a_right_hook_hand_origin_pos"].as<int32_t>(),
-            // 无人机A右勾手原点位置
+            // 无人机A后勾手原点位置
             b_left_hook_hand_origin_pos : lifter_origin["b_left_hook_hand_origin_pos"].as<int32_t>(),
-            // 无人机B左勾手原点位置
+            // 无人机B前勾手原点位置
             b_right_hook_hand_origin_pos : lifter_origin["b_right_hook_hand_origin_pos"].as<int32_t>(),
-            // 无人机B右勾手原点位置
+            // 无人机B后勾手原点位置
         };
 
         const YAML::Node &lifter_a = node["lifter_a"];
@@ -100,9 +100,9 @@ namespace hr::config
             retract_blade_rotate_first_pos : lifter_a["retract_blade_rotate_first_pos"].as<int32_t>(),
             // 收桨叶旋转伺服首次旋转位置
             left_hook_hand_pos : lifter_a["left_hook_hand_pos"].as<int32_t>(),
-            // 左勾手位置
+            // 前勾手位置
             right_hook_hand_pos : lifter_a["right_hook_hand_pos"].as<int32_t>(),
-            // 右勾手位置
+            // 后勾手位置
         };
 
         const YAML::Node &lifter_b = node["lifter_b"];
@@ -124,9 +124,9 @@ namespace hr::config
             retract_blade_rotate_first_pos : lifter_b["retract_blade_rotate_first_pos"].as<int32_t>(),
             // 收桨叶旋转伺服首次旋转位置
             left_hook_hand_pos : lifter_b["left_hook_hand_pos"].as<int32_t>(),
-            // 左勾手位置
+            // 前勾手位置
             right_hook_hand_pos : lifter_b["right_hook_hand_pos"].as<int32_t>(),
-            // 右勾手位置
+            // 后勾手位置
         };
 
         const YAML::Node &battery_gripper = node["battery_gripper"];
@@ -197,13 +197,13 @@ namespace hr::config
             uav_config_.aliftcolumn_id = servo_id["aliftcolumn_id"].as<uint16_t>(); // 6 / 0x06 无人机A平台升降
             uav_config_.a_retract_blade_lifter_id = servo_id["a_retract_blade_lifter_id"].as<uint16_t>(); // 7 / 0x07 无人机A拨桨升降
             uav_config_.a_retract_blade_rotate_id = servo_id["a_retract_blade_rotate_id"].as<uint16_t>(); // 8 / 0x08 无人机A拨桨旋转
-            uav_config_.a_left_hook_hand_id = servo_id["a_left_hook_hand_id"].as<uint16_t>(); // 9 / 0x09 无人机A左勾手
-            uav_config_.a_right_hook_hand_id = servo_id["a_right_hook_hand_id"].as<uint16_t>(); // 10 / 0x0A 无人机A右勾手
+            uav_config_.a_left_hook_hand_id = servo_id["a_left_hook_hand_id"].as<uint16_t>(); // 9 / 0x09 无人机A前勾手
+            uav_config_.a_right_hook_hand_id = servo_id["a_right_hook_hand_id"].as<uint16_t>(); // 10 / 0x0A 无人机A后勾手
             uav_config_.bliftcolumn_id = servo_id["bliftcolumn_id"].as<uint16_t>(); // 11 / 0x0B 无人机B平台升降
             uav_config_.b_retract_blade_lifter_id = servo_id["b_retract_blade_lifter_id"].as<uint16_t>(); // 12 / 0x0C 无人机B拨桨升降
             uav_config_.b_retract_blade_rotate_id = servo_id["b_retract_blade_rotate_id"].as<uint16_t>(); // 13 / 0x0D 无人机B拨桨旋转
-            uav_config_.b_left_hook_hand_id = servo_id["b_left_hook_hand_id"].as<uint16_t>(); // 14 / 0x0E 无人机B左勾手
-            uav_config_.b_right_hook_hand_id = servo_id["b_right_hook_hand_id"].as<uint16_t>(); // 15 / 0x0F 无人机B右勾手
+            uav_config_.b_left_hook_hand_id = servo_id["b_left_hook_hand_id"].as<uint16_t>(); // 14 / 0x0E 无人机B前勾手
+            uav_config_.b_right_hook_hand_id = servo_id["b_right_hook_hand_id"].as<uint16_t>(); // 15 / 0x0F 无人机B后勾手
             uav_config_.battery_gripper_id = servo_id["battery_gripper_id"].as<uint16_t>(); // 16 / 0x10 电池夹爪
         }
 
@@ -219,13 +219,13 @@ namespace hr::config
             uav_config_.aliftcolumn_tolerance = tolerance["aliftcolumn_tolerance"].as<int32_t>(); // 6 无人机A平台升降
             uav_config_.a_retract_blade_lifter_tolerance = tolerance["a_retract_blade_lifter_tolerance"].as<int32_t>(); // 7 无人机A拨桨升降
             uav_config_.a_retract_blade_rotate_tolerance = tolerance["a_retract_blade_rotate_tolerance"].as<int32_t>(); // 8 无人机A拨桨旋转
-            uav_config_.a_left_hook_hand_tolerance = tolerance["a_left_hook_hand_tolerance"].as<int32_t>(); // 9 无人机A左勾手
-            uav_config_.a_right_hook_hand_tolerance = tolerance["a_right_hook_hand_tolerance"].as<int32_t>(); // 10 无人机A右勾手
+            uav_config_.a_left_hook_hand_tolerance = tolerance["a_left_hook_hand_tolerance"].as<int32_t>(); // 9 无人机A前勾手
+            uav_config_.a_right_hook_hand_tolerance = tolerance["a_right_hook_hand_tolerance"].as<int32_t>(); // 10 无人机A后勾手
             uav_config_.bliftcolumn_tolerance = tolerance["bliftcolumn_tolerance"].as<int32_t>(); // 11 无人机B平台升降
             uav_config_.b_retract_blade_lifter_tolerance = tolerance["b_retract_blade_lifter_tolerance"].as<int32_t>(); // 12 无人机B拨桨升降
             uav_config_.b_retract_blade_rotate_tolerance = tolerance["b_retract_blade_rotate_tolerance"].as<int32_t>(); // 13 无人机B拨桨旋转
-            uav_config_.b_left_hook_hand_tolerance = tolerance["b_left_hook_hand_tolerance"].as<int32_t>(); // 14 无人机B左勾手
-            uav_config_.b_right_hook_hand_tolerance = tolerance["b_right_hook_hand_tolerance"].as<int32_t>(); // 15 无人机B右勾手
+            uav_config_.b_left_hook_hand_tolerance = tolerance["b_left_hook_hand_tolerance"].as<int32_t>(); // 14 无人机B前勾手
+            uav_config_.b_right_hook_hand_tolerance = tolerance["b_right_hook_hand_tolerance"].as<int32_t>(); // 15 无人机B后勾手
             uav_config_.battery_gripper_tolerance = tolerance["battery_gripper_tolerance"].as<int32_t>(); // 16 电池夹爪位置误差
             uav_config_.battery_gripper_torque_tolerance = tolerance["battery_gripper_torque_tolerance"].as<int32_t>(); // 16 电池夹爪力矩误差
         }

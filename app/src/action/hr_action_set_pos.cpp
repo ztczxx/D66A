@@ -472,13 +472,13 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 左勾手回原点
+    // 前勾手回原点
     std::pair<int, std::string> ActionSetPos::ALeftUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_left_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.a_left_hook_hand_origin_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
         uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
-        LINFO("FUN {} L {} 左勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 前勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::ServoRunToPosition(id,
                                                             position,
                                                             speed,
@@ -486,17 +486,17 @@ namespace hr::action
                                                             uav_config_.retry_count,
                                                             timeout,
                                                             signal);
-        LINFO("FUN {} L {} 左勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 前勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机A右勾手回原点
+    // 无人机A后勾手回原点
     std::pair<int, std::string> ActionSetPos::ALeftUavRightHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_right_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.a_right_hook_hand_origin_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
         uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
-        LINFO("FUN {} L {} 无人机A右勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 无人机A后勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::ServoRunToPosition(id,
                                                             position,
                                                             speed,
@@ -504,17 +504,17 @@ namespace hr::action
                                                             uav_config_.retry_count,
                                                             timeout,
                                                             signal);
-        LINFO("FUN {} L {} 无人机A右勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 无人机A后勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 右勾手回原点
+    // 后勾手回原点
     std::pair<int, std::string> ActionSetPos::BRightUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_left_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.b_left_hook_hand_origin_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
         uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
-        LINFO("FUN {} L {} 右勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 后勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::ServoRunToPosition(id,
                                                             position,
                                                             speed,
@@ -522,17 +522,17 @@ namespace hr::action
                                                             uav_config_.retry_count,
                                                             timeout,
                                                             signal);
-        LINFO("FUN {} L {} 右勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 后勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机B右勾手回原点
+    // 无人机B后勾手回原点
     std::pair<int, std::string> ActionSetPos::BRightUavRightHookHandToOrigin(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_right_hook_hand_id;
         int32_t position = uav_config_.lifter_origin.b_right_hook_hand_origin_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
         uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
-        LINFO("FUN {} L {} 无人机B右勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 无人机B后勾手回原点 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::ServoRunToPosition(id,
                                                             position,
                                                             speed,
@@ -540,7 +540,7 @@ namespace hr::action
                                                             uav_config_.retry_count,
                                                             timeout,
                                                             signal);
-        LINFO("FUN {} L {} 无人机B右勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 无人机B后勾手回原点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
@@ -688,13 +688,13 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 左勾手勾住
+    // 前勾手勾住
     std::pair<int, std::string> ActionSetPos::ALeftUavLeftHookHandAction(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_left_hook_hand_id;
         int32_t position = uav_config_.lifter_a.left_hook_hand_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
         uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
-        LINFO("FUN {} L {} 左勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 前勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::ServoRunToPosition(id,
                                                             position,
                                                             speed,
@@ -702,17 +702,17 @@ namespace hr::action
                                                             uav_config_.retry_count,
                                                             timeout,
                                                             signal);
-        LINFO("FUN {} L {} 左勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 前勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机A右勾手勾住
+    // 无人机A后勾手勾住
     std::pair<int, std::string> ActionSetPos::ALeftUavRightHookHandAction(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_right_hook_hand_id;
         int32_t position = uav_config_.lifter_a.right_hook_hand_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
         uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
-        LINFO("FUN {} L {} 无人机A右勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 无人机A后勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::ServoRunToPosition(id,
                                                             position,
                                                             speed,
@@ -720,7 +720,7 @@ namespace hr::action
                                                             uav_config_.retry_count,
                                                             timeout,
                                                             signal);
-        LINFO("FUN {} L {} 无人机A右勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 无人机A后勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
@@ -868,13 +868,13 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 右勾手勾住
+    // 后勾手勾住
     std::pair<int, std::string> ActionSetPos::BRightUavLeftHookHandAction(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_left_hook_hand_id;
         int32_t position = uav_config_.lifter_b.left_hook_hand_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
         uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
-        LINFO("FUN {} L {} 右勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 后勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::ServoRunToPosition(id,
                                                             position,
                                                             speed,
@@ -882,17 +882,17 @@ namespace hr::action
                                                             uav_config_.retry_count,
                                                             timeout,
                                                             signal);
-        LINFO("FUN {} L {} 右勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 后勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机B右勾手勾住
+    // 无人机B后勾手勾住
     std::pair<int, std::string> ActionSetPos::BRightUavRightHookHandAction(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_right_hook_hand_id;
         int32_t position = uav_config_.lifter_b.right_hook_hand_pos;
         uint16_t speed = uav_config_.go_to_speed.at(id).speed;
         uint16_t acc_time = uav_config_.go_to_speed.at(id).acc_time;
-        LINFO("FUN {} L {} 无人机B右勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
+        LINFO("FUN {} L {} 无人机B后勾手勾住 位置{}", __FUNCTION__, __LINE__, position);
         int ret = hr::device::ServoUtil::ServoRunToPosition(id,
                                                             position,
                                                             speed,
@@ -900,7 +900,7 @@ namespace hr::action
                                                             uav_config_.retry_count,
                                                             timeout,
                                                             signal);
-        LINFO("FUN {} L {} 无人机B右勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 无人机B后勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
@@ -1028,21 +1028,21 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机A左勾手伺服失能
+    // 无人机A前勾手伺服失能
     std::pair<int, std::string> ActionSetPos::ALeftHookHandformServoDisable(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_left_hook_hand_id;
-        LINFO("FUN {} L {} 无人机A左勾手伺服失能", __FUNCTION__, __LINE__);
+        LINFO("FUN {} L {} 无人机A前勾手伺服失能", __FUNCTION__, __LINE__);
         int ret = hr::device::ServoUtil::ServoDisable(id, uav_config_.retry_count, timeout, signal);
-        LINFO("FUN {} L {} 无人机A左勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 无人机A前勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机A右勾手伺服失能
+    // 无人机A后勾手伺服失能
     std::pair<int, std::string> ActionSetPos::ARightHookHandformServoDisable(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.a_right_hook_hand_id;
-        LINFO("FUN {} L {} 无人机A右勾手伺服失能", __FUNCTION__, __LINE__);
+        LINFO("FUN {} L {} 无人机A后勾手伺服失能", __FUNCTION__, __LINE__);
         int ret = hr::device::ServoUtil::ServoDisable(id, uav_config_.retry_count, timeout, signal);
-        LINFO("FUN {} L {} 无人机A右勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 无人机A后勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
@@ -1073,21 +1073,21 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机B左勾手伺服失能
+    // 无人机B前勾手伺服失能
     std::pair<int, std::string> ActionSetPos::BLeftHookHandformServoDisable(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_left_hook_hand_id;
-        LINFO("FUN {} L {} 无人机B左勾手伺服失能", __FUNCTION__, __LINE__);
+        LINFO("FUN {} L {} 无人机B前勾手伺服失能", __FUNCTION__, __LINE__);
         int ret = hr::device::ServoUtil::ServoDisable(id, uav_config_.retry_count, timeout, signal);
-        LINFO("FUN {} L {} 无人机B左勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 无人机B前勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机B右勾手伺服失能
+    // 无人机B后勾手伺服失能
     std::pair<int, std::string> ActionSetPos::BRightHookHandformServoDisable(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.b_right_hook_hand_id;
-        LINFO("FUN {} L {} 无人机B右勾手伺服失能", __FUNCTION__, __LINE__);
+        LINFO("FUN {} L {} 无人机B后勾手伺服失能", __FUNCTION__, __LINE__);
         int ret = hr::device::ServoUtil::ServoDisable(id, uav_config_.retry_count, timeout, signal);
-        LINFO("FUN {} L {} 无人机B右勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 无人机B后勾手伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 

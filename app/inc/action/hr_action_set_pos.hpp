@@ -101,16 +101,16 @@ namespace hr::action
         // 右收桨叶旋转回原点
         std::pair<int, std::string> BRightRetractBladeRotateToOrigin(std::string param, uint64_t timeout) const;
 
-        // 无人机A左勾手回原点
+        // 无人机A前勾手回原点
         std::pair<int, std::string> ALeftUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const;
 
-        // 无人机A右勾手回原点
+        // 无人机A后勾手回原点
         std::pair<int, std::string> ALeftUavRightHookHandToOrigin(std::string param, uint64_t timeout) const;
 
-        // 无人机B左勾手回原点
+        // 无人机B前勾手回原点
         std::pair<int, std::string> BRightUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const;
 
-        // 无人机B右勾手回原点
+        // 无人机B后勾手回原点
         std::pair<int, std::string> BRightUavRightHookHandToOrigin(std::string param, uint64_t timeout) const;
 
         // ========== 左升降机构位置 ==========
@@ -138,10 +138,10 @@ namespace hr::action
         // 左收桨叶旋转首次旋转位置
         std::pair<int, std::string> ALeftRetractBladeRotateToFirstRotating(std::string param, uint64_t timeout) const;
 
-        // 无人机A左勾手勾住
+        // 无人机A前勾手勾住
         std::pair<int, std::string> ALeftUavLeftHookHandAction(std::string param, uint64_t timeout) const;
 
-        // 无人机A右勾手勾住
+        // 无人机A后勾手勾住
         std::pair<int, std::string> ALeftUavRightHookHandAction(std::string param, uint64_t timeout) const;
 
         // ========== 右升降机构位置 ==========
@@ -169,10 +169,10 @@ namespace hr::action
         // 右收桨叶旋转首次旋转位置
         std::pair<int, std::string> BRightRetractBladeRotateToFirstRotating(std::string param, uint64_t timeout) const;
 
-        // 无人机B左勾手勾住
+        // 无人机B前勾手勾住
         std::pair<int, std::string> BRightUavLeftHookHandAction(std::string param, uint64_t timeout) const;
 
-        // 无人机B右勾手勾住
+        // 无人机B后勾手勾住
         std::pair<int, std::string> BRightUavRightHookHandAction(std::string param, uint64_t timeout) const;
 
         // ========== 电池夹爪位置 ==========
@@ -213,10 +213,10 @@ namespace hr::action
         // 无人机A拨桨旋转伺服失能
         std::pair<int, std::string> ARetractBladeRotateformServoDisable(std::string param, uint64_t timeout) const;
 
-        // 无人机A左勾手伺服失能
+        // 无人机A前勾手伺服失能
         std::pair<int, std::string> ALeftHookHandformServoDisable(std::string param, uint64_t timeout) const;
 
-        // 无人机A右勾手伺服失能
+        // 无人机A后勾手伺服失能
         std::pair<int, std::string> ARightHookHandformServoDisable(std::string param, uint64_t timeout) const;
 
         // 无人机B平台升降伺服失能
@@ -228,10 +228,10 @@ namespace hr::action
         // 无人机B拨桨旋转伺服失能
         std::pair<int, std::string> BRetractBladeRotateformServoDisable(std::string param, uint64_t timeout) const;
 
-        // 无人机B左勾手伺服失能
+        // 无人机B前勾手伺服失能
         std::pair<int, std::string> BLeftHookHandformServoDisable(std::string param, uint64_t timeout) const;
 
-        // 无人机B右勾手伺服失能
+        // 无人机B后勾手伺服失能
         std::pair<int, std::string> BRightHookHandformServoDisable(std::string param, uint64_t timeout) const;
 
         // 电池夹爪伺服失能（失能后抱闸自动抱紧）
@@ -318,16 +318,16 @@ namespace hr::action
         // 等待右收桨叶旋转回原点
         std::pair<int, std::string> WaitBRightRetractBladeRotateToOrigin(std::string param, uint64_t timeout) const;
 
-        // 等待无人机A左勾手回原点
+        // 等待无人机A前勾手回原点
         std::pair<int, std::string> WaitALeftUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const;
 
-        // 等待无人机A右勾手回原点
+        // 等待无人机A后勾手回原点
         std::pair<int, std::string> WaitALeftUavRightHookHandToOrigin(std::string param, uint64_t timeout) const;
 
-        // 等待无人机B左勾手回原点
+        // 等待无人机B前勾手回原点
         std::pair<int, std::string> WaitBRightUavLeftHookHandToOrigin(std::string param, uint64_t timeout) const;
 
-        // 等待无人机B右勾手回原点
+        // 等待无人机B后勾手回原点
         std::pair<int, std::string> WaitBRightUavRightHookHandToOrigin(std::string param, uint64_t timeout) const;
 
         // ========== 等待：左升降机构位置 ==========
@@ -355,10 +355,10 @@ namespace hr::action
         // 等待左收桨叶旋转首次旋转位置
         std::pair<int, std::string> WaitALeftRetractBladeRotateToFirstRotating(std::string param, uint64_t timeout) const;
 
-        // 等待无人机A左勾手勾住
+        // 等待无人机A前勾手勾住
         std::pair<int, std::string> WaitALeftUavLeftHookHandAction(std::string param, uint64_t timeout) const;
 
-        // 等待无人机A右勾手勾住
+        // 等待无人机A后勾手勾住
         std::pair<int, std::string> WaitALeftUavRightHookHandAction(std::string param, uint64_t timeout) const;
 
         // ========== 等待：右升降机构位置 ==========
@@ -386,10 +386,10 @@ namespace hr::action
         // 等待右收桨叶旋转首次旋转位置
         std::pair<int, std::string> WaitBRightRetractBladeRotateToFirstRotating(std::string param, uint64_t timeout) const;
 
-        // 等待无人机B左勾手勾住
+        // 等待无人机B前勾手勾住
         std::pair<int, std::string> WaitBRightUavLeftHookHandAction(std::string param, uint64_t timeout) const;
 
-        // 等待无人机B右勾手勾住
+        // 等待无人机B后勾手勾住
         std::pair<int, std::string> WaitBRightUavRightHookHandAction(std::string param, uint64_t timeout) const;
 
         // ========== 等待：电池夹爪位置 ==========
@@ -429,10 +429,10 @@ namespace hr::action
         // 等待无人机A收桨叶旋转伺服原点反馈
         std::pair<int, std::string> WaitRetractBladeRotateAOriginFeedback(std::string param, uint64_t timeout) const;
 
-        // 等待无人机A左勾手原点反馈
+        // 等待无人机A前勾手原点反馈
         std::pair<int, std::string> WaitLeftHookHandAOriginFeedback(std::string param, uint64_t timeout) const;
 
-        // 等待无人机A右勾手原点反馈
+        // 等待无人机A后勾手原点反馈
         std::pair<int, std::string> WaitRightHookHandAOriginFeedback(std::string param, uint64_t timeout) const;
 
         // ========== 等待IO：无人机B升降平台单元 ==========
@@ -445,17 +445,17 @@ namespace hr::action
         // 等待无人机B收桨叶旋转伺服原点反馈
         std::pair<int, std::string> WaitRetractBladeRotateBOriginFeedback(std::string param, uint64_t timeout) const;
 
-        // 等待无人机B左勾手原点反馈
+        // 等待无人机B前勾手原点反馈
         std::pair<int, std::string> WaitLeftHookHandBOriginFeedback(std::string param, uint64_t timeout) const;
 
-        // 等待无人机B右勾手原点反馈
+        // 等待无人机B后勾手原点反馈
         std::pair<int, std::string> WaitRightHookHandBOriginFeedback(std::string param, uint64_t timeout) const;
 
         // ========== 等待IO：电池夹爪单元 ==========
         // 等待电池夹爪原点反馈
         std::pair<int, std::string> WaitBatteryGripperOriginFeedback(std::string param, uint64_t timeout) const;
 
-        // 等待电池夹爪夹紧反馈
+        // 等待电池夹爪内有电池反馈
         std::pair<int, std::string> WaitBatteryGripperClampFeedback(std::string param, uint64_t timeout) const;
 
     };
