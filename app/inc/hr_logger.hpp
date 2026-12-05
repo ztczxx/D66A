@@ -86,12 +86,44 @@ namespace hr::logger
         hr::logger::Logger::GetLogger("modbus_log")->trace(__VA_ARGS__); \
     }
 
+#define RLOG_INF(...)                                                       \
+    {                                                                       \
+        hr::logger::Logger::GetLogger("robot_log")->info(__VA_ARGS__);     \
+    }
+#define RLOG_DBG(...)                                                        \
+    {                                                                        \
+        hr::logger::Logger::GetLogger("robot_log")->debug(__VA_ARGS__);     \
+    }
+#define RLOG_WRN(...)                                                       \
+    {                                                                       \
+        hr::logger::Logger::GetLogger("robot_log")->warn(__VA_ARGS__);     \
+    }
+#define RLOG_ERR(...)                                                        \
+    {                                                                        \
+        hr::logger::Logger::GetLogger("robot_log")->error(__VA_ARGS__);     \
+    }
+#define RLOG_CRIT(...)                                                          \
+    {                                                                           \
+        hr::logger::Logger::GetLogger("robot_log")->critical(__VA_ARGS__);     \
+    }
+#define RLOG_TRACE(...)                                                      \
+    {                                                                        \
+        hr::logger::Logger::GetLogger("robot_log")->trace(__VA_ARGS__);     \
+    }
+
 #define LINFO(...) CLOG_INF(__VA_ARGS__) FLOG_INF(__VA_ARGS__)
 #define LDEBUG(...) CLOG_DBG(__VA_ARGS__) FLOG_DBG(__VA_ARGS__)
 #define LWARN(...) CLOG_WRN(__VA_ARGS__) FLOG_WRN(__VA_ARGS__)
 #define LERROR(...) CLOG_ERR(__VA_ARGS__) FLOG_ERR(__VA_ARGS__)
 #define LCRIT(...) CLOG_CRIT(__VA_ARGS__) FLOG_CRIT(__VA_ARGS__)
 #define LTRACE(...) CLOG_TRACE(__VA_ARGS__) FLOG_TRACE(__VA_ARGS__)
+
+#define LRINFO(...) CLOG_INF(__VA_ARGS__) FLOG_INF(__VA_ARGS__) RLOG_INF(__VA_ARGS__)
+#define LRDEBUG(...) CLOG_DBG(__VA_ARGS__) FLOG_DBG(__VA_ARGS__) RLOG_DBG(__VA_ARGS__)
+#define LRWARN(...) CLOG_WRN(__VA_ARGS__) FLOG_WRN(__VA_ARGS__) RLOG_WRN(__VA_ARGS__)
+#define LRERROR(...) CLOG_ERR(__VA_ARGS__) FLOG_ERR(__VA_ARGS__) RLOG_ERR(__VA_ARGS__)
+#define LRCRIT(...) CLOG_CRIT(__VA_ARGS__) FLOG_CRIT(__VA_ARGS__) RLOG_CRIT(__VA_ARGS__)
+#define LRTRACE(...) CLOG_TRACE(__VA_ARGS__) FLOG_TRACE(__VA_ARGS__) RLOG_TRACE(__VA_ARGS__)
 
     namespace fs = std::filesystem;
 

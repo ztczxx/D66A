@@ -2,7 +2,7 @@
 
 #include "hr_config.hpp"
 #include "hr_error.hpp"
-#include "hr_logger.hpp"
+#include "hr_robot_logger.hpp"
 #include "hr_robot_state_cache.hpp"
 #include "hr_robot_zmq_client.hpp"
 #include "hr_servo_config_config.hpp"

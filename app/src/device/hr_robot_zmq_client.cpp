@@ -1,6 +1,6 @@
 #include "hr_robot_zmq_client.hpp"
 
-#include "hr_logger.hpp"
+#include "hr_robot_logger.hpp"
 #include "hr_error.hpp"
 
 #include <elibot_message/codec.hpp>
