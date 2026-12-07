@@ -148,6 +148,7 @@ namespace hr::config
             uav_config_.robot_tasks.emplace(item["task_id"].as<int32_t>(), RobotTask{
                 task_id : item["task_id"].as<int32_t>(),
                 task_path : item["task_path"].as<std::string>(),
+                variable_path : item["variable_path"].as<std::string>(),
                 sport_type : item["sport_type"].as<int32_t>(),
                 cartesian_pos : robot_pos_cartesian{
                     x : cart["x"].as<double>(),

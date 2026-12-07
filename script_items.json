@@ -1,0 +1,161 @@
+{
+  "script_items": {
+    "easy_commands": [
+      {
+        "name": "CmdToOpenDoor",
+        "description": "开两侧顶盖门",
+        "cmd_name": "CmdToOpenDoor",
+        "params": []
+      },
+      {
+        "name": "CmdToCloseDoor",
+        "description": "关两侧顶盖门",
+        "cmd_name": "CmdToCloseDoor",
+        "params": []
+      },
+      {
+        "name": "CmdToCloseDoorA",
+        "description": "一键关门(无飞机A)",
+        "cmd_name": "CmdToCloseDoorA",
+        "params": []
+      },
+      {
+        "name": "CmdToCloseDoorB",
+        "description": "一键关门(无飞机B)",
+        "cmd_name": "CmdToCloseDoorB",
+        "params": []
+      },
+      {
+        "name": "CmdToMayBeWaitUAV_A",
+        "description": "一键接机(无人机A)",
+        "cmd_name": "CmdToMayBeWaitUAV_A",
+        "params": []
+      },
+      {
+        "name": "CmdToWaitUAVFirst_A",
+        "description": "放飞无人机A_1",
+        "cmd_name": "CmdToWaitUAV_A_First",
+        "params": []
+      },
+      {
+        "name": "CmdToWaitUAVSecond_A",
+        "description": "放飞无人机A_2",
+        "cmd_name": "CmdToWaitUAV_A_Second",
+        "params": []
+      },
+      {
+        "name": "CmdToMayBeWaitUAV_B",
+        "description": "一键接机(无人机B)",
+        "cmd_name": "CmdToMayBeWaitUAV_B",
+        "params": []
+      },
+      {
+        "name": "CmdToWaitUAVFirst_B",
+        "description": "放飞无人机B_1",
+        "cmd_name": "CmdToWaitUAV_B_First",
+        "params": []
+      },
+      {
+        "name": "CmdToWaitUAVSecond_B",
+        "description": "放飞无人机B_2",
+        "cmd_name": "CmdToWaitUAV_B_Second",
+        "params": []
+      },
+      {
+        "name": "CmdToRoom_First_A",
+        "description": "一键回收第一步(无人机A)",
+        "cmd_name": "CmdToRoom_A_First",
+        "params": []
+      },
+      {
+        "name": "CmdToRoom_Second_A",
+        "description": "一键回收第二步(无人机A)",
+        "cmd_name": "CmdToRoom_A_Second",
+        "params": []
+      },
+      {
+        "name": "CmdToRoom_First_B",
+        "description": "一键回收第一步(无人机B)",
+        "cmd_name": "CmdToRoom_B_First",
+        "params": []
+      },
+      {
+        "name": "CmdToRoom_Second_B",
+        "description": "一键回收第二步(无人机B)",
+        "cmd_name": "CmdToRoom_B_Second",
+        "params": []
+      },
+      {
+        "name": "restore",
+        "description": "恢复",
+        "cmd_name": "restore",
+        "params": []
+      },
+      {
+        "name": "resume_run",
+        "description": "继续",
+        "cmd_name": "resume_run",
+        "params": []
+      },
+      {
+        "name": "CmdToGetRightSlotBBatteryAndPowerOn",
+        "description": "右侧槽位B取电池放入飞机并开机",
+        "cmd_name": "CmdToGetRightSlotBBatteryAndPowerOn",
+        "params": []
+      },
+      {
+        "name": "CmdToPowerOffRightAndGetBattery",
+        "description": "右侧关机并取回电池",
+        "cmd_name": "CmdToPowerOffRightAndGetBattery",
+        "params": []
+      }
+    ],
+    "other": [
+      {
+      	"name": "CmdToBatteryGripperClampBattery",
+      	"cmd_name": "CmdToBatteryGripperClampBattery",
+      	"description": "电池夹爪夹电池动作串",
+      	"params": [],
+      	"new_line": false,
+      	"max_buttons_per_row": 5
+      },
+      {
+      	"name": "StepBatteryGripperToOrigin",
+      	"cmd_name": "StepBatteryGripperToOrigin",
+      	"description": "电池夹爪回原点",
+      	"params": [],
+      	"new_line": false,
+      	"max_buttons_per_row": 5
+      },
+      {
+        "name": "SCR_TEST_CMD",
+        "description": "用于测试",
+        "cmd_name": "SCR",
+        "params": [
+          "TEST",
+          "CMD"
+        ]
+      },
+      {
+        "name": "DEBUG",
+        "description": "调试模式",
+        "cmd_name": "DEBUG",
+        "params": []
+      },
+      {
+        "name": "WORK",
+        "description": "工作模式",
+        "cmd_name": "WORK",
+        "params": []
+      }
+    ]
+  },
+  "easy_commands": [
+    {
+      "name": "WORK",
+      "description": "工作模式",
+      "cmd_name": "WORK",
+      "params": []
+    }
+  ]
+}

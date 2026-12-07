@@ -101,6 +101,7 @@ namespace hr::config {
         struct RobotTask {
             int32_t task_id; // 任务id
             std::string task_path; // 任务路径
+            std::string variable_path; // 变量名路径（Check 用，不再从 task_path 推导）
             int32_t sport_type; // 运动类型
             robot_pos_cartesian cartesian_pos; // 笛卡尔模式位置
             robot_pos_joint joint_pos; // 关节模式位置
