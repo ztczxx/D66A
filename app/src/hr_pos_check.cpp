@@ -1,5 +1,8 @@
 #include "hr_pos_check.hpp"
 
+#include <cmath>
+#include <cstdlib>
+
 namespace hr
 {
     bool PosCheck::IsPosition(uint32_t target_pos, int32_t current_pos, uint16_t tolerance)
@@ -10,6 +13,36 @@ namespace hr
         }
         return false;
     }
+
+    bool PosCheck::IsCartesianPosition(const hr::robot::RobotPose &pose,
+                                       const hr::config::ServoConfig::robot_pos_cartesian &target,
+                                       const hr::config::ServoConfig::robot_tolerance_cartesian &tol)
+    {
+        const auto &p = pose.tcp_pose;
+        return std::fabs(p[0] - target.x) <= tol.x_tolerance &&
+               std::fabs(p[1] - target.y) <= tol.y_tolerance &&
+               std::fabs(p[2] - target.z) <= tol.z_tolerance &&
+               std::fabs(p[3] - target.rx) <= tol.rx_tolerance &&
+               std::fabs(p[4] - target.ry) <= tol.ry_tolerance &&
+               std::fabs(p[5] - target.rz) <= tol.rz_tolerance;
+    }
+
+    bool PosCheck::FindCartesianTarget(const hr::config::ServoConfig::UavConfig &uav,
+                                       const std::string &variable_path,
+                                       hr::config::ServoConfig::robot_pos_cartesian &out)
+    {
+        for (const auto &[task_id, task] : uav.robot_tasks)
+        {
+            (void)task_id;
+            if (task.variable_path == variable_path && task.sport_type == 0)
+            {
+                out = task.cartesian_pos;
+                return true;
+            }
+        }
+        return false;
+    }
+
     void PosCheck::CheckPos(uint16_t servo_id, int32_t position, int64_t timeout_ms)
     {
         auto config = hr::config::ConfigFactory::GetServoConfig();
@@ -266,6 +299,31 @@ namespace hr
             // 电池附近位
             key = "servo_pos:battery_gripper_near";
             value = IsPosition(uav_config.battery_gripper.near_pos, position, uav_config.battery_gripper_tolerance) ? "1" : "0";
+            cache->Set(key, value, timeout_ms);
+        }
+        else if (servo_id == uav_config.robot_arm_id) // 机械臂（忽略一维 position，改读 RobotStateCache TCP）
+        {
+            (void)position;
+            hr::config::ServoConfig::robot_pos_cartesian target{};
+            const auto snap = hr::robot::RobotStateCache::Instance().GetState();
+            const bool has_pose = snap.valid && snap.pose.has_value();
+
+            key = "servo_pos:v_pick_up_left_slot_b";
+            value = "0";
+            if (has_pose && FindCartesianTarget(uav_config, "v_pick_up_left_slot_b", target) &&
+                IsCartesianPosition(*snap.pose, target, uav_config.cartesian_tolerance))
+            {
+                value = "1";
+            }
+            cache->Set(key, value, timeout_ms);
+
+            key = "servo_pos:v_pick_up_right_slot_b";
+            value = "0";
+            if (has_pose && FindCartesianTarget(uav_config, "v_pick_up_right_slot_b", target) &&
+                IsCartesianPosition(*snap.pose, target, uav_config.cartesian_tolerance))
+            {
+                value = "1";
+            }
             cache->Set(key, value, timeout_ms);
         }
     }

@@ -613,6 +613,15 @@ namespace hr::action {
             cmd_map["CheckRobotTask47"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::CheckRobotTask47(param, timeout);
             };
+            cmd_map["CheckRobotTask48"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::CheckRobotTask48(param, timeout);
+            };
+            cmd_map["CheckRobotTask49"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::CheckRobotTask49(param, timeout);
+            };
+            cmd_map["CheckRobotTask50"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::CheckRobotTask50(param, timeout);
+            };
             cmd_map["ExecuteRobotTask1"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::ExecuteRobotTask1(param, timeout);
             };
@@ -754,6 +763,15 @@ namespace hr::action {
             cmd_map["ExecuteRobotTask47"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::ExecuteRobotTask47(param, timeout);
             };
+            cmd_map["ExecuteRobotTask48"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask48(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask49"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask49(param, timeout);
+            };
+            cmd_map["ExecuteRobotTask50"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::ExecuteRobotTask50(param, timeout);
+            };
             cmd_map["WaitRobotTask1"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::WaitRobotTask1(param, timeout);
             };
@@ -894,6 +912,15 @@ namespace hr::action {
             };
             cmd_map["WaitRobotTask47"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::WaitRobotTask47(param, timeout);
+            };
+            cmd_map["WaitRobotTask48"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask48(param, timeout);
+            };
+            cmd_map["WaitRobotTask49"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask49(param, timeout);
+            };
+            cmd_map["WaitRobotTask50"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRobotTask50(param, timeout);
             };
             cmd_map["WaitRobotTaskIdle"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::WaitRobotTaskIdle(param, timeout);

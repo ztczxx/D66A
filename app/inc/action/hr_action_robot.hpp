@@ -10,7 +10,7 @@ namespace hr::action
     class ActionRobot
     {
     public:
-        // 读变量（servo_config.yaml robot_tasks.variable_path），与对应任务点位比对（1→47）
+        // 读变量（servo_config.yaml robot_tasks.variable_path），与对应任务点位比对（1→50）
         static std::pair<int, std::string> CheckRobotTask1(std::string param, uint64_t timeout);
         static std::pair<int, std::string> CheckRobotTask2(std::string param, uint64_t timeout);
         static std::pair<int, std::string> CheckRobotTask3(std::string param, uint64_t timeout);
@@ -58,8 +58,11 @@ namespace hr::action
         static std::pair<int, std::string> CheckRobotTask45(std::string param, uint64_t timeout);
         static std::pair<int, std::string> CheckRobotTask46(std::string param, uint64_t timeout);
         static std::pair<int, std::string> CheckRobotTask47(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask48(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask49(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckRobotTask50(std::string param, uint64_t timeout);
 
-        // 按 servo_config.yaml robot_tasks.task_id 执行（1→47）
+        // 按 servo_config.yaml robot_tasks.task_id 执行（1→50）
         static std::pair<int, std::string> ExecuteRobotTask1(std::string param, uint64_t timeout);
         static std::pair<int, std::string> ExecuteRobotTask2(std::string param, uint64_t timeout);
         static std::pair<int, std::string> ExecuteRobotTask3(std::string param, uint64_t timeout);
@@ -107,6 +110,9 @@ namespace hr::action
         static std::pair<int, std::string> ExecuteRobotTask45(std::string param, uint64_t timeout);
         static std::pair<int, std::string> ExecuteRobotTask46(std::string param, uint64_t timeout);
         static std::pair<int, std::string> ExecuteRobotTask47(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask48(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask49(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> ExecuteRobotTask50(std::string param, uint64_t timeout);
 
         // 等待到达配置点位（按 sport_type 选笛卡尔/关节目标与对应误差）
         static std::pair<int, std::string> WaitRobotTask1(std::string param, uint64_t timeout);
@@ -156,6 +162,9 @@ namespace hr::action
         static std::pair<int, std::string> WaitRobotTask45(std::string param, uint64_t timeout);
         static std::pair<int, std::string> WaitRobotTask46(std::string param, uint64_t timeout);
         static std::pair<int, std::string> WaitRobotTask47(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask48(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask49(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRobotTask50(std::string param, uint64_t timeout);
 
         // 等到可再 Execute：无活跃任务、模式允许、task_status 为 Task is stopped；不清槽
         static std::pair<int, std::string> WaitRobotTaskIdle(std::string param, uint64_t timeout);
