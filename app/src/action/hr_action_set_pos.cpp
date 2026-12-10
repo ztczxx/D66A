@@ -965,12 +965,12 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
-    // 无人机B顶盖伺服失能
+    // 右顶盖伺服失能
     std::pair<int, std::string> ActionSetPos::BCoverformServoDisable(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.bcover_id;
-        LINFO("FUN {} L {} 无人机B顶盖伺服失能", __FUNCTION__, __LINE__);
+        LINFO("FUN {} L {} 右顶盖伺服失能", __FUNCTION__, __LINE__);
         int ret = hr::device::ServoUtil::ServoDisable(id, uav_config_.retry_count, timeout, signal);
-        LINFO("FUN {} L {} 无人机B顶盖伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        LINFO("FUN {} L {} 右顶盖伺服失能 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
 

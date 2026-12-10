@@ -271,6 +271,9 @@ namespace hr::action {
             cmd_map["WaitALeftUavLeftClamp"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitALeftUavLeftClamp(param, timeout);
             };
+            cmd_map["WaitALeftClampIsInGripStrokeRange"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitALeftClampIsInGripStrokeRange(param, timeout);
+            };
             cmd_map["WaitALeftUavRightClamp"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitALeftUavRightClamp(param, timeout);
             };
@@ -295,6 +298,9 @@ namespace hr::action {
             };
             cmd_map["WaitBRightUavRightClamp"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightUavRightClamp(param, timeout);
+            };
+            cmd_map["WaitBRightClampIsInGripStrokeRange"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBRightClampIsInGripStrokeRange(param, timeout);
             };
             cmd_map["WaitBUavLeftClampRePush"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBUavLeftClampRePush(param, timeout);
@@ -460,6 +466,9 @@ namespace hr::action {
             };
             cmd_map["WaitBatteryGripperClampFeedback"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBatteryGripperClampFeedback(param, timeout);
+            };
+            cmd_map["WaitBatteryGripperNoClampFeedback"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBatteryGripperNoClampFeedback(param, timeout);
             };
 
             // 机械臂（经本地 elibot_control ZMQ；路径来自 servo_config.yaml robot_tasks）

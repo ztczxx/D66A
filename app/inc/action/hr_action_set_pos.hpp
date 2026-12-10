@@ -192,7 +192,7 @@ namespace hr::action
         // 左顶盖伺服失能
         std::pair<int, std::string> ACoverformServoDisable(std::string param, uint64_t timeout) const;
 
-        // 无人机B顶盖伺服失能
+        // 右顶盖伺服失能
         std::pair<int, std::string> BCoverformServoDisable(std::string param, uint64_t timeout) const;
 
         // 前后夹伺服失能
@@ -268,6 +268,9 @@ namespace hr::action
         // 等左飞机左井字夹夹持
         std::pair<int, std::string> WaitALeftUavLeftClamp(std::string param, uint64_t timeout) const;
 
+        // 等左飞机左井字夹在正常夹持行程范围内
+        std::pair<int, std::string> WaitALeftClampIsInGripStrokeRange(std::string param, uint64_t timeout) const;
+
         // 等左飞机右井字夹夹持
         std::pair<int, std::string> WaitALeftUavRightClamp(std::string param, uint64_t timeout) const;
 
@@ -292,6 +295,9 @@ namespace hr::action
 
         // 等右飞机右井字夹夹持
         std::pair<int, std::string> WaitBRightUavRightClamp(std::string param, uint64_t timeout) const;
+
+        // 等右飞机右井字夹在正常夹持行程范围内
+        std::pair<int, std::string> WaitBRightClampIsInGripStrokeRange(std::string param, uint64_t timeout) const;
 
         // 等右飞机左井字夹复推
         std::pair<int, std::string> WaitBUavLeftClampRePush(std::string param, uint64_t timeout) const;
@@ -407,7 +413,7 @@ namespace hr::action
         // 等左顶盖原点反馈
         std::pair<int, std::string> WaitTopCoverAOriginFeedback(std::string param, uint64_t timeout) const;
 
-        // 等无人机B顶盖原点反馈
+        // 等右顶盖原点反馈
         std::pair<int, std::string> WaitTopCoverBOriginFeedback(std::string param, uint64_t timeout) const;
 
         // 等前后井字夹原点反馈
@@ -457,6 +463,9 @@ namespace hr::action
 
         // 等电池夹爪内有电池反馈
         std::pair<int, std::string> WaitBatteryGripperClampFeedback(std::string param, uint64_t timeout) const;
+
+        // 等电池夹爪内无电池反馈
+        std::pair<int, std::string> WaitBatteryGripperNoClampFeedback(std::string param, uint64_t timeout) const;
 
     };
 }

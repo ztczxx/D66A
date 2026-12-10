@@ -165,6 +165,29 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
+    // 等左飞机左井字夹在正常夹持行程范围内
+    std::pair<int, std::string> ActionSetPos::WaitALeftClampIsInGripStrokeRange(std::string param, uint64_t timeout) const {
+        int32_t real_pos;
+        uint16_t id = uav_config_.leftclamp_id;
+        int32_t clamp_pos = uav_config_.top_left.left_clamp_pos;
+        int32_t open_pos = uav_config_.top_origin.left_clamp_origin_pos;
+        uint16_t tolerance = uav_config_.leftclamp_tolerance;
+        int ret = hr::device::ServoUtil::GetRealtimePosition(id, real_pos, uav_config_.retry_count, timeout, signal);
+        if (ret != 0) {
+            LINFO("FUN {} L {} 左井字夹位置获取失败 ret{}", __FUNCTION__, __LINE__, ret);
+            return std::make_pair(ret, std::string());
+        }
+        LINFO("id {}  real_pos {} open_pos {} clamp_pos {} tolerance {}", id, real_pos, open_pos, clamp_pos, tolerance);
+        if (abs(real_pos - clamp_pos) <= tolerance || (clamp_pos - real_pos) >= 0) {
+            LINFO("FUN {} L {} 左飞机左井字夹在正常夹持行程范围内", __FUNCTION__, __LINE__);
+            return std::make_pair(0, std::string());
+        } else {
+            LINFO("FUN {} L {} 左飞机左井字夹在正常夹持行程范围外，在有飞机时影响左飞机右井字夹夹持 ", __FUNCTION__, __LINE__);
+            return std::make_pair(hr::error::HR_OUT_POSITION_CODE, std::string());
+        }
+        return std::make_pair(hr::error::HR_OUT_POSITION_CODE, std::string());
+    }
+
     // 等左飞机右井字夹夹持
     std::pair<int, std::string> ActionSetPos::WaitALeftUavRightClamp(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.rightclamp_id;
@@ -299,6 +322,29 @@ namespace hr::action
                                                            signal);
         LINFO("FUN {} L {} 等右飞机右井字夹夹持 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
+    }
+
+    // 等右飞机右井字夹在正常夹持行程范围内
+    std::pair<int, std::string> ActionSetPos::WaitBRightClampIsInGripStrokeRange(std::string param, uint64_t timeout) const {
+        int32_t real_pos;
+        uint16_t id = uav_config_.rightclamp_id;
+        int32_t clamp_pos = uav_config_.top_right.right_clamp_pos;
+        int32_t open_pos = uav_config_.top_origin.right_clamp_origin_pos;
+        uint16_t tolerance = uav_config_.rightclamp_tolerance;
+        int ret = hr::device::ServoUtil::GetRealtimePosition(id, real_pos, uav_config_.retry_count, timeout, signal);
+        if (ret != 0) {
+            LINFO("FUN {} L {} 右井字夹位置获取失败 ret{}", __FUNCTION__, __LINE__, ret);
+            return std::make_pair(ret, std::string());
+        }
+        LINFO("id {}  real_pos {} open_pos {} clamp_pos {} tolerance {}", id, real_pos, open_pos, clamp_pos, tolerance);
+        if (abs(real_pos - clamp_pos) <= tolerance || (clamp_pos - real_pos) >= 0) {
+            LINFO("FUN {} L {} 右飞机右井字夹在正常夹持行程范围内", __FUNCTION__, __LINE__);
+            return std::make_pair(0, std::string());
+        } else {
+            LINFO("FUN {} L {} 右飞机右井字夹在正常夹持行程范围外，在有飞机时影响右飞机左井字夹夹持 ", __FUNCTION__, __LINE__);
+            return std::make_pair(hr::error::HR_OUT_POSITION_CODE, std::string());
+        }
+        return std::make_pair(hr::error::HR_OUT_POSITION_CODE, std::string());
     }
 
     // 等右飞机左井字夹复推
