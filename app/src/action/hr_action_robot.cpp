@@ -1083,6 +1083,222 @@ namespace hr::action
         return WaitByTaskId(35, timeout);
     }
 
+    std::pair<int, std::string> ActionRobot::CheckRobotTask36(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(36, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask36(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(36, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask36(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(36, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask37(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(37, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask37(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(37, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask37(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(37, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask38(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(38, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask38(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(38, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask38(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(38, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask39(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(39, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask39(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(39, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask39(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(39, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask40(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(40, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask40(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(40, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask40(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(40, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask41(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(41, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask41(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(41, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask41(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(41, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask42(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(42, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask42(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(42, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask42(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(42, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask43(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(43, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask43(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(43, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask43(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(43, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask44(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(44, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask44(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(44, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask44(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(44, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask45(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(45, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask45(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(45, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask45(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(45, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask46(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(46, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask46(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(46, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask46(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(46, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckRobotTask47(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return CheckByTaskId(47, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::ExecuteRobotTask47(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return ExecuteByTaskId(47, timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRobotTask47(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitByTaskId(47, timeout);
+    }
+
     std::pair<int, std::string> ActionRobot::WaitRobotTaskIdle(std::string param, uint64_t timeout)
     {
         (void)param;
