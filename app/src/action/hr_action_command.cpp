@@ -937,6 +937,15 @@ namespace hr::action {
             cmd_map["WaitRobotTaskIdle"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::WaitRobotTaskIdle(param, timeout);
             };
+            cmd_map["WaitLeftSafePoint"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitLeftSafePoint(param, timeout);
+            };
+            cmd_map["WaitRightSafePoint"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitRightSafePoint(param, timeout);
+            };
+            cmd_map["WaitEitherSafePoint"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::WaitEitherSafePoint(param, timeout);
+            };
             cmd_map["GetRobotVariable"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::GetRobotVariable(param, timeout);
             };

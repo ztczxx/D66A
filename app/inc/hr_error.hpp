@@ -6,6 +6,7 @@ namespace hr::error
 {
     constexpr int HR_CODE_BASE = 312345678; // 错误码基数
     constexpr int HR_MODBUS_ENOBASE = 112345678;
+    constexpr int HR_ROBOT_CODE_BASE = 212345678; // 机械臂错误码基数
 
     constexpr int HR_STOP_SIGNAL_CODE = HR_CODE_BASE + 1;       // 停止信号
     constexpr int HR_LOCK_NOT_EXIST = HR_CODE_BASE + 2;         // 锁不存在
@@ -15,6 +16,28 @@ namespace hr::error
     constexpr int HR_OUT_POSITION_CODE = HR_CODE_BASE + 6;      // 条件不满足 检查位置有误
     constexpr int HR_SERVO_NOT_RUNNING_CODE = HR_CODE_BASE + 7; // 伺服未运行
     constexpr int HR_SUCCESS_CODE = 0;                          // 成功
+
+    // 机械臂错误码
+    constexpr int HR_ROBOT_PROXY_DISABLED = HR_ROBOT_CODE_BASE + 1;           // 机械臂代理未启用
+    constexpr int HR_ROBOT_ZMQ_NOT_READY = HR_ROBOT_CODE_BASE + 2;            // ZMQ 未就绪
+    constexpr int HR_ROBOT_ZMQ_SEND_FAILED = HR_ROBOT_CODE_BASE + 3;          // ZMQ 发送失败
+    constexpr int HR_ROBOT_ZMQ_RECV_TIMEOUT = HR_ROBOT_CODE_BASE + 4;         // ZMQ 接收超时
+    constexpr int HR_ROBOT_REPLY_PARSE_FAILED = HR_ROBOT_CODE_BASE + 5;       // 应答解析失败
+    constexpr int HR_ROBOT_STATE_INVALID = HR_ROBOT_CODE_BASE + 6;            // 状态缓存无效/离线
+    constexpr int HR_ROBOT_MODE_NOT_ALLOWED = HR_ROBOT_CODE_BASE + 7;         // 机器人模式不允许
+    constexpr int HR_ROBOT_TASK_STATUS_NOT_ALLOWED = HR_ROBOT_CODE_BASE + 8;  // 任务状态不允许
+    constexpr int HR_ROBOT_TASK_BUSY = HR_ROBOT_CODE_BASE + 9;                // 任务忙碌
+    constexpr int HR_ROBOT_TASK_FAILED = HR_ROBOT_CODE_BASE + 10;             // 任务执行失败
+    constexpr int HR_ROBOT_CONFIG_MISSING = HR_ROBOT_CODE_BASE + 11;          // 配置缺失
+    constexpr int HR_ROBOT_TASK_MISSING = HR_ROBOT_CODE_BASE + 12;            // 任务/路径/变量缺失
+    constexpr int HR_ROBOT_VARIABLE_MISMATCH = HR_ROBOT_CODE_BASE + 13;       // 变量与配置不一致
+    constexpr int HR_ROBOT_VARIABLE_PARSE_FAILED = HR_ROBOT_CODE_BASE + 14;   // 变量解析失败
+    constexpr int HR_ROBOT_SPORT_TYPE_UNSUPPORTED = HR_ROBOT_CODE_BASE + 15;  // 运动类型不支持
+    constexpr int HR_ROBOT_PARAM_INVALID = HR_ROBOT_CODE_BASE + 16;           // 参数无效
+    constexpr int HR_ROBOT_WAIT_POS_TIMEOUT = HR_ROBOT_CODE_BASE + 17;        // 等待到位超时
+    constexpr int HR_ROBOT_WAIT_IDLE_TIMEOUT = HR_ROBOT_CODE_BASE + 18;       // 等待空闲超时
+    constexpr int HR_ROBOT_WAIT_SAFE_TIMEOUT = HR_ROBOT_CODE_BASE + 19;       // 等待安全点超时
+    constexpr int HR_ROBOT_INTERNAL_ERROR = HR_ROBOT_CODE_BASE + 20;          // 内部/序列化等异常
 
     // modbus error code
     constexpr int HR_EMBXILFUN = (HR_MODBUS_ENOBASE + 1);

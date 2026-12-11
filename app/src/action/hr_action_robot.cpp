@@ -21,7 +21,6 @@ namespace hr::action
     {
         constexpr int32_t kSportCartesian = 0;
         constexpr int32_t kSportJoint = 1;
-        constexpr int kTaskBusy = 5; // 与 elibot_message::ErrorCode::kTaskBusy 一致
 
         // Action 不 Init：只认命令通道是否已由监控建好，未就绪直接报错
         std::pair<int, std::string> EnsureRobotClientReady()
@@ -29,11 +28,11 @@ namespace hr::action
             auto cfg = hr::config::ConfigFactory::GetRobotProxy();
             if (!cfg || !cfg->Enabled())
             {
-                return {hr::error::HR_CMD_NOT_EXIST, "robot_proxy disabled"};
+                return {hr::error::HR_ROBOT_PROXY_DISABLED, "robot_proxy disabled"};
             }
             if (!hr::robot::RobotZmqClient::Instance().IsCommandReady())
             {
-                return {hr::error::HR_CMD_NOT_EXIST, "robot zmq client not ready"};
+                return {hr::error::HR_ROBOT_ZMQ_NOT_READY, "robot zmq client not ready"};
             }
             return {0, {}};
         }
@@ -152,12 +151,12 @@ namespace hr::action
         if (!cfg || !cfg->Enabled())
         {
             LERROR("FUN {} robot_proxy disabled", __FUNCTION__);
-            return {hr::error::HR_CMD_NOT_EXIST, "robot_proxy disabled"};
+            return {hr::error::HR_ROBOT_PROXY_DISABLED, "robot_proxy disabled"};
         }
         if (path.empty())
         {
             LERROR("FUN {} task path empty key={}", __FUNCTION__, task_key);
-            return {hr::error::HR_CMD_NOT_EXIST, "task path empty"};
+            return {hr::error::HR_ROBOT_TASK_MISSING, "task path empty"};
         }
 
         auto [ready_rc, ready_msg] = EnsureRobotClientReady();
@@ -173,7 +172,7 @@ namespace hr::action
         if (!snap.valid)
         {
             LERROR("FUN {} robot state cache invalid", __FUNCTION__);
-            return {hr::error::HR_CMD_NOT_EXIST, "robot state cache invalid"};
+            return {hr::error::HR_ROBOT_STATE_INVALID, "robot state cache invalid"};
         }
         // 槽位里还有任务就不能再发。Completed/Failed 仍 has_active，必须先 ClearActiveTask
         // message 也要是 "no active task"；例如 "task dispatched to robot" 视为仍占用
@@ -182,7 +181,7 @@ namespace hr::action
             LERROR("FUN {} robot has active task id={} status={} msg={}", __FUNCTION__,
                    snap.active_task.task_id, static_cast<int>(snap.active_task.status),
                    snap.active_task.message);
-            return {kTaskBusy, "robot task busy"};
+            return {hr::error::HR_ROBOT_TASK_BUSY, "robot task busy"};
         }
         // 仅允许：下电(3) / 空闲(5) / 正在运行(7)；上电中、保护停等直接拒
         if (!snap.robot_mode.has_value() || !IsExecuteModeAllowed(*snap.robot_mode))
@@ -190,14 +189,14 @@ namespace hr::action
             const int mode_v = snap.robot_mode.has_value() ? static_cast<int>(*snap.robot_mode) : -999;
             const char *mode_name = snap.robot_mode.has_value() ? hr::robot::RobotModeName(*snap.robot_mode) : "unset";
             LERROR("FUN {} robot_mode not allowed mode={} ({})", __FUNCTION__, mode_v, mode_name);
-            return {hr::error::HR_CMD_NOT_EXIST, "robot mode not allowed"};
+            return {hr::error::HR_ROBOT_MODE_NOT_ALLOWED, "robot mode not allowed"};
         }
         // 控制器程序必须已停（dashboard "Task is stopped"），Playing/Paused 不下发
         if (!snap.task_status.has_value() || *snap.task_status != "Task is stopped")
         {
             LERROR("FUN {} task_status not allowed status={}", __FUNCTION__,
                    snap.task_status.has_value() ? *snap.task_status : "unset");
-            return {hr::error::HR_CMD_NOT_EXIST, "robot task_status not allowed"};
+            return {hr::error::HR_ROBOT_TASK_STATUS_NOT_ALLOWED, "robot task_status not allowed"};
         }
 
         // 任务号带毫秒时间戳，避免和上一次重名
@@ -219,14 +218,14 @@ namespace hr::action
         if (!servo_cfg)
         {
             LERROR("FUN {} servo_config missing", __FUNCTION__);
-            return {hr::error::HR_CMD_NOT_EXIST, "servo_config missing"};
+            return {hr::error::HR_ROBOT_CONFIG_MISSING, "servo_config missing"};
         }
         const auto &robot_tasks = servo_cfg->GetUavConfig().robot_tasks;
         auto it = robot_tasks.find(task_id);
         if (it == robot_tasks.end())
         {
             LERROR("FUN {} task_id {} not in servo_config.robot_tasks", __FUNCTION__, task_id);
-            return {hr::error::HR_CMD_NOT_EXIST, "task_id missing"};
+            return {hr::error::HR_ROBOT_TASK_MISSING, "task_id missing"};
         }
         return CheckDiArrayByTaskPath(it->second.task_path);
     }
@@ -244,7 +243,7 @@ namespace hr::action
         if (!servo_cfg)
         {
             LERROR("FUN {} servo_config missing", __FUNCTION__);
-            return {hr::error::HR_CMD_NOT_EXIST, "servo_config missing"};
+            return {hr::error::HR_ROBOT_CONFIG_MISSING, "servo_config missing"};
         }
         const auto &uav = servo_cfg->GetUavConfig();
         const hr::config::ServoConfig::RobotTask *task = nullptr;
@@ -259,14 +258,14 @@ namespace hr::action
         if (task == nullptr)
         {
             LERROR("FUN {} task_path {} not in robot_tasks", __FUNCTION__, path);
-            return {hr::error::HR_CMD_NOT_EXIST, "task_path missing"};
+            return {hr::error::HR_ROBOT_TASK_MISSING, "task_path missing"};
         }
 
         const std::string var_name = task->variable_path;
         if (var_name.empty())
         {
             LERROR("FUN {} task_id {} variable_path empty", __FUNCTION__, task->task_id);
-            return {hr::error::HR_CMD_NOT_EXIST, "variable_path empty"};
+            return {hr::error::HR_ROBOT_TASK_MISSING, "variable_path empty"};
         }
 
         std::string di_raw;
@@ -280,7 +279,7 @@ namespace hr::action
         if (!ParseBracketArray6(di_raw, got))
         {
             LERROR("FUN {} parse {} failed raw={}", __FUNCTION__, var_name, di_raw);
-            return {hr::error::HR_CMD_NOT_EXIST, "parse variable array failed"};
+            return {hr::error::HR_ROBOT_VARIABLE_PARSE_FAILED, "parse variable array failed"};
         }
 
         std::array<double, 6> expect{};
@@ -297,7 +296,7 @@ namespace hr::action
         else
         {
             LERROR("FUN {} unsupported sport_type={}", __FUNCTION__, task->sport_type);
-            return {hr::error::HR_CMD_NOT_EXIST, "unsupported sport_type"};
+            return {hr::error::HR_ROBOT_SPORT_TYPE_UNSUPPORTED, "unsupported sport_type"};
         }
 
         LINFO("FUN {} L {} var={} yaml path={} expect[{}, {}, {}, {}, {}, {}] got[{}, {}, {}, {}, {}, {}]",
@@ -307,7 +306,7 @@ namespace hr::action
         if (!ArraysEqual6(got, expect))
         {
             LERROR("FUN {} variable array mismatch path={} var={}", __FUNCTION__, path, var_name);
-            return {hr::error::HR_CMD_NOT_EXIST, "variable array mismatch"};
+            return {hr::error::HR_ROBOT_VARIABLE_MISMATCH, "variable array mismatch"};
         }
         return {0, {}};
     }
@@ -318,7 +317,7 @@ namespace hr::action
         if (!servo_cfg)
         {
             LERROR("FUN {} servo_config missing", __FUNCTION__);
-            return {hr::error::HR_CMD_NOT_EXIST, "servo_config missing"};
+            return {hr::error::HR_ROBOT_CONFIG_MISSING, "servo_config missing"};
         }
 
         const auto &robot_tasks = servo_cfg->GetUavConfig().robot_tasks;
@@ -326,7 +325,7 @@ namespace hr::action
         if (it == robot_tasks.end())
         {
             LERROR("FUN {} task_id {} not in servo_config.robot_tasks", __FUNCTION__, task_id);
-            return {hr::error::HR_CMD_NOT_EXIST, "task_id missing"};
+            return {hr::error::HR_ROBOT_TASK_MISSING, "task_id missing"};
         }
 
         const auto &task = it->second;
@@ -353,7 +352,7 @@ namespace hr::action
         if (!servo_cfg)
         {
             LERROR("FUN {} servo_config missing", __FUNCTION__);
-            return {hr::error::HR_CMD_NOT_EXIST, "servo_config missing"};
+            return {hr::error::HR_ROBOT_CONFIG_MISSING, "servo_config missing"};
         }
 
         const auto &uav = servo_cfg->GetUavConfig();
@@ -361,7 +360,7 @@ namespace hr::action
         if (it == uav.robot_tasks.end())
         {
             LERROR("FUN {} task_id {} not in servo_config.robot_tasks", __FUNCTION__, task_id);
-            return {hr::error::HR_CMD_NOT_EXIST, "task_id missing"};
+            return {hr::error::HR_ROBOT_TASK_MISSING, "task_id missing"};
         }
 
         const auto &task = it->second;
@@ -371,7 +370,7 @@ namespace hr::action
         if (task.sport_type != kSportCartesian && task.sport_type != kSportJoint)
         {
             LERROR("FUN {} unsupported sport_type={}", __FUNCTION__, task.sport_type);
-            return {hr::error::HR_CMD_NOT_EXIST, "unsupported sport_type"};
+            return {hr::error::HR_ROBOT_SPORT_TYPE_UNSUPPORTED, "unsupported sport_type"};
         }
 
         if (task.sport_type == kSportCartesian)
@@ -397,7 +396,7 @@ namespace hr::action
                 {
                     LERROR("FUN {} WaitByTaskId robot task failed task_id={} err={} msg={}", __FUNCTION__,
                            task.task_id, snap.active_task.robot_task_error, snap.active_task.message);
-                    return {snap.active_task.robot_task_error != 0 ? snap.active_task.robot_task_error : -1,
+                    return {snap.active_task.robot_task_error != 0 ? snap.active_task.robot_task_error : hr::error::HR_ROBOT_TASK_FAILED,
                             "robot task failed"};
                 }
 
@@ -447,7 +446,7 @@ namespace hr::action
             {
                 LERROR("FUN {} WaitByTaskId timeout task_id={} sport_type={}", __FUNCTION__, task.task_id,
                        task.sport_type);
-                return {hr::error::HR_TIMEOUT_CODE, "wait robot position timeout"};
+                return {hr::error::HR_ROBOT_WAIT_POS_TIMEOUT, "wait robot position timeout"};
             }
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
@@ -1386,7 +1385,183 @@ namespace hr::action
                        __FUNCTION__, snap.valid, snap.active_task.has_active,
                        static_cast<int>(snap.active_task.status), snap.active_task.message, mode_v, mode_name,
                        snap.task_status.has_value() ? *snap.task_status : "unset");
-                return {hr::error::HR_TIMEOUT_CODE, "wait robot idle timeout"};
+                return {hr::error::HR_ROBOT_WAIT_IDLE_TIMEOUT, "wait robot idle timeout"};
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        }
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitSafePointByVariable(const std::string &variable_path,
+                                                                    uint64_t timeout)
+    {
+        auto servo_cfg = hr::config::ConfigFactory::GetServoConfig();
+        if (!servo_cfg)
+        {
+            LERROR("FUN {} servo_config missing", __FUNCTION__);
+            return {hr::error::HR_ROBOT_CONFIG_MISSING, "servo_config missing"};
+        }
+
+        const auto &uav = servo_cfg->GetUavConfig();
+        const hr::config::ServoConfig::RobotTask *task = nullptr;
+        for (const auto &kv : uav.robot_tasks)
+        {
+            if (kv.second.variable_path == variable_path && kv.second.sport_type == kSportCartesian)
+            {
+                task = &kv.second;
+                break;
+            }
+        }
+        if (task == nullptr)
+        {
+            LERROR("FUN {} variable_path {} not in robot_tasks", __FUNCTION__, variable_path);
+            return {hr::error::HR_ROBOT_TASK_MISSING, "variable_path missing"};
+        }
+
+        LINFO("FUN {} L {} 等待安全点 var={} task_id={} timeout={}ms", __FUNCTION__, __LINE__, variable_path,
+              task->task_id, timeout);
+        LINFO("FUN {} L {} 期望笛卡尔 x={} y={} z={} rx={} ry={} rz={}", __FUNCTION__, __LINE__,
+              task->cartesian_pos.x, task->cartesian_pos.y, task->cartesian_pos.z, task->cartesian_pos.rx,
+              task->cartesian_pos.ry, task->cartesian_pos.rz);
+
+        const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
+        for (;;)
+        {
+            auto snap = hr::robot::RobotStateCache::Instance().GetState();
+            // 在线：状态缓存有效；无 Pending/Running；程序已停；位姿在安全点误差内
+            if (snap.valid)
+            {
+                const bool no_running =
+                    snap.active_task.status != hr::robot::ActiveTaskStatus::Pending &&
+                    snap.active_task.status != hr::robot::ActiveTaskStatus::Running;
+                const bool status_ok = snap.task_status.has_value() && *snap.task_status == "Task is stopped";
+                const bool pose_ok =
+                    snap.pose.has_value() &&
+                    WithinCartesian(*snap.pose, task->cartesian_pos, uav.cartesian_tolerance);
+
+                if (snap.pose.has_value())
+                {
+                    const auto &p = snap.pose->tcp_pose;
+                    LINFO("FUN {} L {} var={} online={} no_running={} status_ok={} pose_ok={} "
+                          "实际[{}, {}, {}, {}, {}, {}]",
+                          __FUNCTION__, __LINE__, variable_path, snap.valid, no_running, status_ok, pose_ok,
+                          p[0], p[1], p[2], p[3], p[4], p[5]);
+                }
+
+                if (no_running && status_ok && pose_ok)
+                {
+                    LINFO("FUN {} L {} 等待安全点 OK var={}", __FUNCTION__, __LINE__, variable_path);
+                    return {0, {}};
+                }
+            }
+
+            if (std::chrono::steady_clock::now() >= deadline)
+            {
+                auto snap = hr::robot::RobotStateCache::Instance().GetState();
+                LERROR("FUN {} WaitSafePoint timeout var={} valid={} has_active={} status={} msg={} "
+                       "task_status={} has_pose={}",
+                       __FUNCTION__, variable_path, snap.valid, snap.active_task.has_active,
+                       static_cast<int>(snap.active_task.status), snap.active_task.message,
+                       snap.task_status.has_value() ? *snap.task_status : "unset", snap.pose.has_value());
+                return {hr::error::HR_ROBOT_WAIT_SAFE_TIMEOUT, "wait safe point timeout"};
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        }
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitLeftSafePoint(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitSafePointByVariable("v_pick_up_left_slot_b", timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitRightSafePoint(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        return WaitSafePointByVariable("v_pick_up_right_slot_b", timeout);
+    }
+
+    std::pair<int, std::string> ActionRobot::WaitEitherSafePoint(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        auto servo_cfg = hr::config::ConfigFactory::GetServoConfig();
+        if (!servo_cfg)
+        {
+            LERROR("FUN {} servo_config missing", __FUNCTION__);
+            return {hr::error::HR_ROBOT_CONFIG_MISSING, "servo_config missing"};
+        }
+
+        const auto &uav = servo_cfg->GetUavConfig();
+        const hr::config::ServoConfig::RobotTask *left_task = nullptr;
+        const hr::config::ServoConfig::RobotTask *right_task = nullptr;
+        for (const auto &kv : uav.robot_tasks)
+        {
+            if (kv.second.sport_type != kSportCartesian)
+            {
+                continue;
+            }
+            if (left_task == nullptr && kv.second.variable_path == "v_pick_up_left_slot_b")
+            {
+                left_task = &kv.second;
+            }
+            if (right_task == nullptr && kv.second.variable_path == "v_pick_up_right_slot_b")
+            {
+                right_task = &kv.second;
+            }
+            if (left_task != nullptr && right_task != nullptr)
+            {
+                break;
+            }
+        }
+        if (left_task == nullptr || right_task == nullptr)
+        {
+            LERROR("FUN {} left/right safe point variable missing", __FUNCTION__);
+            return {hr::error::HR_ROBOT_TASK_MISSING, "safe point variable missing"};
+        }
+
+        LINFO("FUN {} L {} 等待左或右安全点 timeout={}ms", __FUNCTION__, __LINE__, timeout);
+        const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
+        for (;;)
+        {
+            auto snap = hr::robot::RobotStateCache::Instance().GetState();
+            if (snap.valid)
+            {
+                const bool no_running =
+                    snap.active_task.status != hr::robot::ActiveTaskStatus::Pending &&
+                    snap.active_task.status != hr::robot::ActiveTaskStatus::Running;
+                const bool status_ok = snap.task_status.has_value() && *snap.task_status == "Task is stopped";
+                const bool left_ok =
+                    snap.pose.has_value() &&
+                    WithinCartesian(*snap.pose, left_task->cartesian_pos, uav.cartesian_tolerance);
+                const bool right_ok =
+                    snap.pose.has_value() &&
+                    WithinCartesian(*snap.pose, right_task->cartesian_pos, uav.cartesian_tolerance);
+
+                if (snap.pose.has_value())
+                {
+                    const auto &p = snap.pose->tcp_pose;
+                    LINFO("FUN {} L {} online={} no_running={} status_ok={} left_ok={} right_ok={} "
+                          "实际[{}, {}, {}, {}, {}, {}]",
+                          __FUNCTION__, __LINE__, snap.valid, no_running, status_ok, left_ok, right_ok, p[0],
+                          p[1], p[2], p[3], p[4], p[5]);
+                }
+
+                if (no_running && status_ok && (left_ok || right_ok))
+                {
+                    LINFO("FUN {} L {} 等待左或右安全点 OK hit={}", __FUNCTION__, __LINE__,
+                          left_ok ? "v_pick_up_left_slot_b" : "v_pick_up_right_slot_b");
+                    return {0, {}};
+                }
+            }
+
+            if (std::chrono::steady_clock::now() >= deadline)
+            {
+                auto snap = hr::robot::RobotStateCache::Instance().GetState();
+                LERROR("FUN {} WaitEitherSafePoint timeout valid={} has_active={} status={} msg={} "
+                       "task_status={} has_pose={}",
+                       __FUNCTION__, snap.valid, snap.active_task.has_active,
+                       static_cast<int>(snap.active_task.status), snap.active_task.message,
+                       snap.task_status.has_value() ? *snap.task_status : "unset", snap.pose.has_value());
+                return {hr::error::HR_ROBOT_WAIT_SAFE_TIMEOUT, "wait either safe point timeout"};
             }
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
@@ -1398,7 +1573,7 @@ namespace hr::action
         if (param.empty())
         {
             LERROR("FUN {} empty param, expect variable name", __FUNCTION__);
-            return {hr::error::HR_CMD_NOT_EXIST, "param expect variable name"};
+            return {hr::error::HR_ROBOT_PARAM_INVALID, "param expect variable name"};
         }
 
         auto [ready_rc, ready_msg] = EnsureRobotClientReady();
@@ -1427,7 +1602,7 @@ namespace hr::action
         if (!ParseNameValue(param, name, value))
         {
             LERROR("FUN {} invalid param '{}', expect name=value", __FUNCTION__, param);
-            return {hr::error::HR_CMD_NOT_EXIST, "param expect name=value"};
+            return {hr::error::HR_ROBOT_PARAM_INVALID, "param expect name=value"};
         }
 
         auto [ready_rc, ready_msg] = EnsureRobotClientReady();
@@ -1460,7 +1635,7 @@ namespace hr::action
         {
             LERROR("FUN {} refuse clear while task {} status={}", __FUNCTION__, snap.active_task.task_id,
                    static_cast<int>(snap.active_task.status));
-            return {kTaskBusy, "cannot clear pending/running task"};
+            return {hr::error::HR_ROBOT_TASK_BUSY, "cannot clear pending/running task"};
         }
 
         bool cleared = false;

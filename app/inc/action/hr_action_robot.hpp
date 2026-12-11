@@ -169,6 +169,12 @@ namespace hr::action
         // 等到可再 Execute：无活跃任务、模式允许、task_status 为 Task is stopped；不清槽
         static std::pair<int, std::string> WaitRobotTaskIdle(std::string param, uint64_t timeout);
 
+        // 等待左/右安全点（v_pick_up_left_slot_b / v_pick_up_right_slot_b）：在线、无任务运行、位姿到位
+        static std::pair<int, std::string> WaitLeftSafePoint(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> WaitRightSafePoint(std::string param, uint64_t timeout);
+        // 左或右安全点任一到位即可
+        static std::pair<int, std::string> WaitEitherSafePoint(std::string param, uint64_t timeout);
+
         // 读取机械臂变量；param 为变量名（对应 RequestGetVariableValue.name）
         static std::pair<int, std::string> GetRobotVariable(std::string param, uint64_t timeout);
 
@@ -185,5 +191,7 @@ namespace hr::action
         static std::pair<int, std::string> CheckByTaskId(int32_t task_id, uint64_t timeout);
         static std::pair<int, std::string> CheckDiArrayByTaskPath(const std::string &path);
         static std::pair<int, std::string> WaitByTaskId(int32_t task_id, uint64_t timeout);
+        static std::pair<int, std::string> WaitSafePointByVariable(const std::string &variable_path,
+                                                                  uint64_t timeout);
     };
 }

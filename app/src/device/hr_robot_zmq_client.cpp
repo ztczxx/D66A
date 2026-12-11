@@ -162,7 +162,7 @@ namespace hr::robot
     {
         if (!EnsureChannelUnlocked(ch))
         {
-            return {hr::error::HR_CMD_NOT_EXIST, "robot zmq not ready"};
+            return {hr::error::HR_ROBOT_ZMQ_NOT_READY, "robot zmq not ready"};
         }
 
         auto *sock = static_cast<zmq::socket_t *>(ch.sock);
@@ -181,7 +181,7 @@ namespace hr::robot
             if (!zmq::send_multipart(*sock, send_zmq))
             {
                 CloseChannelUnlocked(ch);
-                return {hr::error::HR_TIMEOUT_CODE, "zmq send failed"};
+                return {hr::error::HR_ROBOT_ZMQ_SEND_FAILED, "zmq send failed"};
             }
 
             std::vector<zmq::message_t> recv_frames;
@@ -190,7 +190,7 @@ namespace hr::robot
             {
                 // REQ 超时后 socket 需重建
                 CloseChannelUnlocked(ch);
-                return {hr::error::HR_TIMEOUT_CODE, "zmq recv timeout"};
+                return {hr::error::HR_ROBOT_ZMQ_RECV_TIMEOUT, "zmq recv timeout"};
             }
 
             std::vector<std::string> str_frames;
@@ -203,7 +203,7 @@ namespace hr::robot
             elibot_message::MessageType reply_type{};
             if (elibot_message::parse_multipart(str_frames, reply_type, reply_payload))
             {
-                return {hr::error::HR_CMD_NOT_EXIST, "reply parse failed"};
+                return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "reply parse failed"};
             }
 
             if (reply_type == elibot_message::MessageType::kError)
@@ -211,21 +211,21 @@ namespace hr::robot
                 elibot_control::ErrorReply err;
                 if (err.ParseFromString(reply_payload))
                 {
-                    return {err.code() != 0 ? err.code() : -1, err.message()};
+                    return {err.code() != 0 ? err.code() : hr::error::HR_ROBOT_INTERNAL_ERROR, err.message()};
                 }
-                return {-1, "ErrorReply parse failed"};
+                return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "ErrorReply parse failed"};
             }
 
             if (static_cast<uint8_t>(reply_type) != expect_reply_type)
             {
-                return {-1, "unexpected reply type"};
+                return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "unexpected reply type"};
             }
             return {0, {}};
         }
         catch (const std::exception &e)
         {
             CloseChannelUnlocked(ch);
-            return {-1, e.what()};
+            return {hr::error::HR_ROBOT_INTERNAL_ERROR, e.what()};
         }
     }
 
@@ -238,7 +238,7 @@ namespace hr::robot
         std::string state_payload;
         if (!state_req.SerializeToString(&state_payload))
         {
-            return {-1, "serialize RequestQueryRobotState failed"};
+            return {hr::error::HR_ROBOT_INTERNAL_ERROR, "serialize RequestQueryRobotState failed"};
         }
         std::string state_reply_raw;
         constexpr int kTaskBusy = 5; // elibot_message::ErrorCode::kTaskBusy
@@ -259,7 +259,7 @@ namespace hr::robot
             elibot_control::RobotStateReply state_reply;
             if (!state_reply.ParseFromString(state_reply_raw))
             {
-                return {-1, "RobotStateReply parse failed"};
+                return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "RobotStateReply parse failed"};
             }
 
             if (state_reply.has_pose())
@@ -290,7 +290,7 @@ namespace hr::robot
         std::string active_payload;
         if (!active_req.SerializeToString(&active_payload))
         {
-            return {-1, "serialize RequestQueryActiveTask failed"};
+            return {hr::error::HR_ROBOT_INTERNAL_ERROR, "serialize RequestQueryActiveTask failed"};
         }
         std::string active_reply_raw;
         auto [rc2, msg2] = RequestOn(monitor_, static_cast<uint8_t>(elibot_message::MessageType::kRequestQueryActiveTask),
@@ -305,7 +305,7 @@ namespace hr::robot
         elibot_control::QueryActiveTaskReply active_reply;
         if (!active_reply.ParseFromString(active_reply_raw))
         {
-            return {-1, "QueryActiveTaskReply parse failed"};
+            return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "QueryActiveTaskReply parse failed"};
         }
 
         out.active_task.has_active = active_reply.has_active();
@@ -331,7 +331,7 @@ namespace hr::robot
         std::string payload;
         if (!req.SerializeToString(&payload))
         {
-            return {-1, "serialize RequestExecuteRobotTask failed"};
+            return {hr::error::HR_ROBOT_INTERNAL_ERROR, "serialize RequestExecuteRobotTask failed"};
         }
         std::string reply_raw;
         auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestExecuteRobotTask),
@@ -345,11 +345,11 @@ namespace hr::robot
         elibot_control::ExecuteRobotTaskReply reply;
         if (!reply.ParseFromString(reply_raw))
         {
-            return {-1, "ExecuteRobotTaskReply parse failed"};
+            return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "ExecuteRobotTaskReply parse failed"};
         }
         if (!reply.accepted())
         {
-            return {-1, "execute task not accepted"};
+            return {hr::error::HR_ROBOT_TASK_FAILED, "execute task not accepted"};
         }
         return {0, {}};
     }
@@ -361,7 +361,7 @@ namespace hr::robot
         std::string payload;
         if (!req.SerializeToString(&payload))
         {
-            return {-1, "serialize RequestQueryActiveTask failed"};
+            return {hr::error::HR_ROBOT_INTERNAL_ERROR, "serialize RequestQueryActiveTask failed"};
         }
         std::string reply_raw;
         auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestQueryActiveTask),
@@ -375,7 +375,7 @@ namespace hr::robot
         elibot_control::QueryActiveTaskReply reply;
         if (!reply.ParseFromString(reply_raw))
         {
-            return {-1, "QueryActiveTaskReply parse failed"};
+            return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "QueryActiveTaskReply parse failed"};
         }
         out.has_active = reply.has_active();
         out.task_id = reply.task_id();
@@ -393,7 +393,7 @@ namespace hr::robot
         std::string payload;
         if (!req.SerializeToString(&payload))
         {
-            return {-1, "serialize RequestClearActiveTask failed"};
+            return {hr::error::HR_ROBOT_INTERNAL_ERROR, "serialize RequestClearActiveTask failed"};
         }
         std::string reply_raw;
         auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestClearActiveTask),
@@ -407,12 +407,12 @@ namespace hr::robot
         elibot_control::ClearActiveTaskReply reply;
         if (!reply.ParseFromString(reply_raw))
         {
-            return {-1, "ClearActiveTaskReply parse failed"};
+            return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "ClearActiveTaskReply parse failed"};
         }
         cleared = reply.cleared();
         if (!cleared)
         {
-            return {-1, reply.rejected_reason().empty() ? "clear active task rejected" : reply.rejected_reason()};
+            return {hr::error::HR_ROBOT_TASK_BUSY, reply.rejected_reason().empty() ? "clear active task rejected" : reply.rejected_reason()};
         }
         return {0, {}};
     }
@@ -426,7 +426,7 @@ namespace hr::robot
         std::string payload;
         if (!req.SerializeToString(&payload))
         {
-            return {-1, "serialize RequestGetVariableValue failed"};
+            return {hr::error::HR_ROBOT_INTERNAL_ERROR, "serialize RequestGetVariableValue failed"};
         }
         std::string reply_raw;
         auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestGetVariableValue),
@@ -440,7 +440,7 @@ namespace hr::robot
         elibot_control::GetVariableValueReply reply;
         if (!reply.ParseFromString(reply_raw))
         {
-            return {-1, "GetVariableValueReply parse failed"};
+            return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "GetVariableValueReply parse failed"};
         }
         if (reply.has_ret() && reply.ret() != 0)
         {
@@ -463,7 +463,7 @@ namespace hr::robot
         std::string payload;
         if (!req.SerializeToString(&payload))
         {
-            return {-1, "serialize RequestSetVariableValue failed"};
+            return {hr::error::HR_ROBOT_INTERNAL_ERROR, "serialize RequestSetVariableValue failed"};
         }
         std::string reply_raw;
         auto [rc, msg] = RequestOn(command_, static_cast<uint8_t>(elibot_message::MessageType::kRequestSetVariableValue),
@@ -477,7 +477,7 @@ namespace hr::robot
         elibot_control::SetVariableValueReply reply;
         if (!reply.ParseFromString(reply_raw))
         {
-            return {-1, "SetVariableValueReply parse failed"};
+            return {hr::error::HR_ROBOT_REPLY_PARSE_FAILED, "SetVariableValueReply parse failed"};
         }
         if (reply.has_ret() && reply.ret() != 0)
         {
