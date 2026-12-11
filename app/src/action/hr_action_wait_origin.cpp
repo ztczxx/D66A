@@ -122,6 +122,26 @@ namespace hr::action {
         return std::make_pair(ret, std::string());
     }
 
+    // 等平台有无人机A反馈
+    std::pair<int, std::string> ActionSetPos::WaitHaveAUavFeedback(std::string param, uint64_t timeout) const {
+        bool value = false; // 期望io
+        // io默认高电位
+        int ret = hr::device::ControlBoardUtil::WaitDI("PlatformHaveUavAFeedback", value, uav_config_.retry_count,
+                                                       timeout, signal);
+        PRINTF_WAIT_ORIGIN("等平台有无人机A反馈", ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 等平台无无人机A反馈
+    std::pair<int, std::string> ActionSetPos::WaitNoHaveAUavFeedback(std::string param, uint64_t timeout) const {
+        bool value = true; // 期望io
+        // io默认高电位
+        int ret = hr::device::ControlBoardUtil::WaitDI("PlatformHaveUavAFeedback", value, uav_config_.retry_count,
+                                                       timeout, signal);
+        PRINTF_WAIT_ORIGIN("等平台无无人机A反馈", ret);
+        return std::make_pair(ret, std::string());
+    }
+
 
     // ========== 等IO：无人机B升降平台单元 ==========
     // 等右升降平台原点反馈
@@ -171,6 +191,26 @@ namespace hr::action {
         int ret = hr::device::ControlBoardUtil::WaitDI("BackHookHandBOriginFeedback", value, uav_config_.retry_count,
                                                        timeout, signal);
         PRINTF_WAIT_ORIGIN("等无人机B后勾手原点反馈", ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 等平台有无人机B反馈
+    std::pair<int, std::string> ActionSetPos::WaitHaveBUavFeedback(std::string param, uint64_t timeout) const {
+        bool value = false; // 期望io
+        // io默认高电位
+        int ret = hr::device::ControlBoardUtil::WaitDI("PlatformHaveUavBFeedback", value, uav_config_.retry_count,
+                                                       timeout, signal);
+        PRINTF_WAIT_ORIGIN("等平台有无人机B反馈", ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 等平台无无人机B反馈
+    std::pair<int, std::string> ActionSetPos::WaitNoHaveBUavFeedback(std::string param, uint64_t timeout) const {
+        bool value = true; // 期望io
+        // io默认高电位
+        int ret = hr::device::ControlBoardUtil::WaitDI("PlatformHaveUavBFeedback", value, uav_config_.retry_count,
+                                                       timeout, signal);
+        PRINTF_WAIT_ORIGIN("等平台无无人机B反馈", ret);
         return std::make_pair(ret, std::string());
     }
 

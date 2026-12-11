@@ -441,6 +441,12 @@ namespace hr::action
         // 等无人机A后勾手原点反馈
         std::pair<int, std::string> WaitARightHookHandOriginFeedback(std::string param, uint64_t timeout) const;
 
+        // 等平台有无人机A反馈
+        std::pair<int, std::string> WaitHaveAUavFeedback(std::string param, uint64_t timeout) const;
+
+        // 等平台无无人机A反馈
+        std::pair<int, std::string> WaitNoHaveAUavFeedback(std::string param, uint64_t timeout) const;
+
         // ========== 等IO：无人机B升降平台单元 ==========
         // 等右升降平台原点反馈
         std::pair<int, std::string> WaitPlatformBOriginFeedback(std::string param, uint64_t timeout) const;
@@ -456,6 +462,12 @@ namespace hr::action
 
         // 等无人机B后勾手原点反馈
         std::pair<int, std::string> WaitRightHookHandBOriginFeedback(std::string param, uint64_t timeout) const;
+
+        // 等平台有无人机B反馈
+        std::pair<int, std::string> WaitHaveBUavFeedback(std::string param, uint64_t timeout) const;
+
+        // 等平台无无人机B反馈
+        std::pair<int, std::string> WaitNoHaveBUavFeedback(std::string param, uint64_t timeout) const;
 
         // ========== 等IO：电池夹爪单元 ==========
         // 等电池夹爪原点反馈
