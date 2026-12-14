@@ -300,31 +300,31 @@ namespace hr
             key = "servo_pos:battery_gripper_near";
             value = IsPosition(uav_config.battery_gripper.near_pos, position, uav_config.battery_gripper_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
-        }
-        else if (servo_id == uav_config.robot_arm_id) // 机械臂（忽略一维 position，改读 RobotStateCache TCP）
-        {
-            (void)position;
-            hr::config::ServoConfig::robot_pos_cartesian target{};
-            const auto snap = hr::robot::RobotStateCache::Instance().GetState();
-            const bool has_pose = snap.valid && snap.pose.has_value();
 
-            key = "servo_pos:v_pick_up_left_slot_b";
-            value = "0";
-            if (has_pose && FindCartesianTarget(uav_config, "v_pick_up_left_slot_b", target) &&
-                IsCartesianPosition(*snap.pose, target, uav_config.cartesian_tolerance))
+            // 机械臂左右 pickupB（读 RobotStateCache TCP，随夹爪监控一起刷新上报）
             {
-                value = "1";
-            }
-            cache->Set(key, value, timeout_ms);
+                hr::config::ServoConfig::robot_pos_cartesian target{};
+                const auto snap = hr::robot::RobotStateCache::Instance().GetState();
+                const bool has_pose = snap.valid && snap.pose.has_value();
 
-            key = "servo_pos:v_pick_up_right_slot_b";
-            value = "0";
-            if (has_pose && FindCartesianTarget(uav_config, "v_pick_up_right_slot_b", target) &&
-                IsCartesianPosition(*snap.pose, target, uav_config.cartesian_tolerance))
-            {
-                value = "1";
+                key = "servo_pos:v_pick_up_left_slot_b";
+                value = "0";
+                if (has_pose && FindCartesianTarget(uav_config, "v_pick_up_left_slot_b", target) &&
+                    IsCartesianPosition(*snap.pose, target, uav_config.cartesian_tolerance))
+                {
+                    value = "1";
+                }
+                cache->Set(key, value, timeout_ms);
+
+                key = "servo_pos:v_pick_up_right_slot_b";
+                value = "0";
+                if (has_pose && FindCartesianTarget(uav_config, "v_pick_up_right_slot_b", target) &&
+                    IsCartesianPosition(*snap.pose, target, uav_config.cartesian_tolerance))
+                {
+                    value = "1";
+                }
+                cache->Set(key, value, timeout_ms);
             }
-            cache->Set(key, value, timeout_ms);
         }
     }
 }

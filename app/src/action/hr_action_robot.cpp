@@ -128,6 +128,34 @@ namespace hr::action
                    std::fabs(p[5] - target.rz) <= tol.rz_tolerance;
         }
 
+        // 回原点安全窗：相对 pickup B 仅比 xyz（米，xy±200mm、z±50mm）
+        bool WithinPickupBSafeOriginXyz(const hr::robot::RobotPose &pose,
+                                        const hr::config::ServoConfig::robot_pos_cartesian &target)
+        {
+            constexpr double kXyTol = 0.20;
+            constexpr double kZTol = 0.05;
+            const auto &p = pose.tcp_pose;
+            return std::fabs(p[0] - target.x) <= kXyTol &&
+                   std::fabs(p[1] - target.y) <= kXyTol &&
+                   std::fabs(p[2] - target.z) <= kZTol;
+        }
+
+        bool FindCartesianTargetByVariable(const hr::config::ServoConfig::UavConfig &uav,
+                                           const std::string &variable_path,
+                                           hr::config::ServoConfig::robot_pos_cartesian &out)
+        {
+            for (const auto &[task_id, task] : uav.robot_tasks)
+            {
+                (void)task_id;
+                if (task.variable_path == variable_path && task.sport_type == kSportCartesian)
+                {
+                    out = task.cartesian_pos;
+                    return true;
+                }
+            }
+            return false;
+        }
+
         bool WithinJoint(const hr::robot::RobotPose &pose,
                          const hr::config::ServoConfig::robot_pos_joint &target,
                          const hr::config::ServoConfig::robot_tolerance_joint &tol)
@@ -1478,6 +1506,82 @@ namespace hr::action
     {
         (void)param;
         return WaitSafePointByVariable("v_pick_up_right_slot_b", timeout);
+    }
+
+    bool ActionRobot::IsSafeReturnOriginLeftPickupB(const hr::robot::RobotPose &pose)
+    {
+        auto servo_cfg = hr::config::ConfigFactory::GetServoConfig();
+        if (!servo_cfg)
+        {
+            return false;
+        }
+        hr::config::ServoConfig::robot_pos_cartesian target{};
+        if (!FindCartesianTargetByVariable(servo_cfg->GetUavConfig(), "v_pick_up_left_slot_b", target))
+        {
+            return false;
+        }
+        return WithinPickupBSafeOriginXyz(pose, target);
+    }
+
+    bool ActionRobot::IsSafeReturnOriginRightPickupB(const hr::robot::RobotPose &pose)
+    {
+        auto servo_cfg = hr::config::ConfigFactory::GetServoConfig();
+        if (!servo_cfg)
+        {
+            return false;
+        }
+        hr::config::ServoConfig::robot_pos_cartesian target{};
+        if (!FindCartesianTargetByVariable(servo_cfg->GetUavConfig(), "v_pick_up_right_slot_b", target))
+        {
+            return false;
+        }
+        return WithinPickupBSafeOriginXyz(pose, target);
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckSafeReturnOriginLeftPickupB(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        (void)timeout;
+        auto snap = hr::robot::RobotStateCache::Instance().GetState();
+        if (!snap.valid || !snap.pose.has_value())
+        {
+            LERROR("FUN {} L {} 左回准备点安全检查失败：无有效位姿", __FUNCTION__, __LINE__);
+            return {hr::error::HR_ROBOT_STATE_INVALID, "robot pose invalid"};
+        }
+        const auto &p = snap.pose->tcp_pose;
+        const bool ok = IsSafeReturnOriginLeftPickupB(*snap.pose);
+        LINFO("FUN {} L {} 左回准备点安全检查 ok={} 实际[{}, {}, {}, {}, {}, {}]", __FUNCTION__, __LINE__, ok,
+              p[0], p[1], p[2], p[3], p[4], p[5]);
+        if (!ok)
+        {
+            LERROR("FUN {} L {} 左回准备点不安全 code={}", __FUNCTION__, __LINE__,
+                   hr::error::HR_ROBOT_UNSAFE_RETURN_ORIGIN);
+            return {hr::error::HR_ROBOT_UNSAFE_RETURN_ORIGIN, "unsafe return left pickup B"};
+        }
+        return {0, {}};
+    }
+
+    std::pair<int, std::string> ActionRobot::CheckSafeReturnOriginRightPickupB(std::string param, uint64_t timeout)
+    {
+        (void)param;
+        (void)timeout;
+        auto snap = hr::robot::RobotStateCache::Instance().GetState();
+        if (!snap.valid || !snap.pose.has_value())
+        {
+            LERROR("FUN {} L {} 右回准备点安全检查失败：无有效位姿", __FUNCTION__, __LINE__);
+            return {hr::error::HR_ROBOT_STATE_INVALID, "robot pose invalid"};
+        }
+        const auto &p = snap.pose->tcp_pose;
+        const bool ok = IsSafeReturnOriginRightPickupB(*snap.pose);
+        LINFO("FUN {} L {} 右回准备点安全检查 ok={} 实际[{}, {}, {}, {}, {}, {}]", __FUNCTION__, __LINE__, ok,
+              p[0], p[1], p[2], p[3], p[4], p[5]);
+        if (!ok)
+        {
+            LERROR("FUN {} L {} 右回准备点不安全 code={}", __FUNCTION__, __LINE__,
+                   hr::error::HR_ROBOT_UNSAFE_RETURN_ORIGIN);
+            return {hr::error::HR_ROBOT_UNSAFE_RETURN_ORIGIN, "unsafe return right pickup B"};
+        }
+        return {0, {}};
     }
 
     std::pair<int, std::string> ActionRobot::WaitEitherSafePoint(std::string param, uint64_t timeout)

@@ -32,6 +32,7 @@ namespace hr::error
             {HR_ROBOT_WAIT_IDLE_TIMEOUT, "等待机械臂空闲超时"},
             {HR_ROBOT_WAIT_SAFE_TIMEOUT, "等待机械臂安全点超时"},
             {HR_ROBOT_INTERNAL_ERROR, "机械臂内部错误"},
+            {HR_ROBOT_UNSAFE_RETURN_ORIGIN, "机械臂回准备点不安全"},
             {HR_EMBXILFUN, "非法功能"},
             {HR_EMBXILADD, "非法数据地址"},
             {HR_EMBXILVAL, "非法数据值"},

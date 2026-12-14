@@ -4,6 +4,11 @@
 #include <string>
 #include <utility>
 
+namespace hr::robot
+{
+    struct RobotPose;
+}
+
 namespace hr::action
 {
     // 机械臂 Action：Execute 走 ZMQ 下发；Wait/Check 只读 RobotStateCache
@@ -174,6 +179,13 @@ namespace hr::action
         static std::pair<int, std::string> WaitRightSafePoint(std::string param, uint64_t timeout);
         // 左或右安全点任一到位即可
         static std::pair<int, std::string> WaitEitherSafePoint(std::string param, uint64_t timeout);
+
+        // 相对左/右 pickup B 仅比 xyz（xy±200mm、z±50mm），判断回原点是否安全
+        static bool IsSafeReturnOriginLeftPickupB(const hr::robot::RobotPose &pose);
+        static bool IsSafeReturnOriginRightPickupB(const hr::robot::RobotPose &pose);
+        // Action：读缓存位姿做上述判断；失败返回 HR_ROBOT_UNSAFE_RETURN_ORIGIN(212345699)
+        static std::pair<int, std::string> CheckSafeReturnOriginLeftPickupB(std::string param, uint64_t timeout);
+        static std::pair<int, std::string> CheckSafeReturnOriginRightPickupB(std::string param, uint64_t timeout);
 
         // 读取机械臂变量；param 为变量名（对应 RequestGetVariableValue.name）
         static std::pair<int, std::string> GetRobotVariable(std::string param, uint64_t timeout);

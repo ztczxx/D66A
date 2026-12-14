@@ -144,7 +144,6 @@ namespace hr::config {
             uint16_t b_left_hook_hand_id; // 14 / 0x0E 无人机B前勾手
             uint16_t b_right_hook_hand_id; // 15 / 0x0F 无人机B后勾手
             uint16_t battery_gripper_id; // 16 / 0x10 电池夹爪
-            uint16_t robot_arm_id; // 17 / 0x11 机械臂
             // 伺服误差范围（声明顺序与伺服ID相同）
             uint16_t acover_tolerance; // 1 无人机A顶盖
             uint16_t bcover_tolerance; // 2 无人机B顶盖

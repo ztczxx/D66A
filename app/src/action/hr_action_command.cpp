@@ -946,6 +946,12 @@ namespace hr::action {
             cmd_map["WaitEitherSafePoint"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::WaitEitherSafePoint(param, timeout);
             };
+            cmd_map["CheckSafeReturnOriginLeftPickupB"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::CheckSafeReturnOriginLeftPickupB(param, timeout);
+            };
+            cmd_map["CheckSafeReturnOriginRightPickupB"] = [](std::string param, uint64_t timeout) {
+                return ActionRobot::CheckSafeReturnOriginRightPickupB(param, timeout);
+            };
             cmd_map["GetRobotVariable"] = [](std::string param, uint64_t timeout) {
                 return ActionRobot::GetRobotVariable(param, timeout);
             };

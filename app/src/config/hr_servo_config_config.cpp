@@ -206,7 +206,6 @@ namespace hr::config
             uav_config_.b_left_hook_hand_id = servo_id["b_left_hook_hand_id"].as<uint16_t>(); // 14 / 0x0E 无人机B前勾手
             uav_config_.b_right_hook_hand_id = servo_id["b_right_hook_hand_id"].as<uint16_t>(); // 15 / 0x0F 无人机B后勾手
             uav_config_.battery_gripper_id = servo_id["battery_gripper_id"].as<uint16_t>(); // 16 / 0x10 电池夹爪
-            uav_config_.robot_arm_id = servo_id["robot_arm_id"].as<uint16_t>(); // 17 / 0x11 机械臂
         }
 
         // 误差范围配置

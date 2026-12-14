@@ -38,6 +38,7 @@ namespace hr::error
     constexpr int HR_ROBOT_WAIT_IDLE_TIMEOUT = HR_ROBOT_CODE_BASE + 18;       // 等待空闲超时
     constexpr int HR_ROBOT_WAIT_SAFE_TIMEOUT = HR_ROBOT_CODE_BASE + 19;       // 等待安全点超时
     constexpr int HR_ROBOT_INTERNAL_ERROR = HR_ROBOT_CODE_BASE + 20;          // 内部/序列化等异常
+    constexpr int HR_ROBOT_UNSAFE_RETURN_ORIGIN = HR_ROBOT_CODE_BASE + 21;    // 212345699 回准备点不安全（安全窗判断失败）
 
     // modbus error code
     constexpr int HR_EMBXILFUN = (HR_MODBUS_ENOBASE + 1);
