@@ -4926,6 +4926,716 @@ void UavCalibration::printTo(std::ostream& out) const {
 }
 
 
+RobotArmPose::~RobotArmPose() noexcept {
+}
+
+RobotArmPose::RobotArmPose() noexcept
+   : timestamp(0) {
+}
+
+void RobotArmPose::__set_timestamp(const int64_t val) {
+  this->timestamp = val;
+}
+
+void RobotArmPose::__set_joint_positions(const std::vector<double> & val) {
+  this->joint_positions = val;
+}
+
+void RobotArmPose::__set_tcp_pose(const std::vector<double> & val) {
+  this->tcp_pose = val;
+}
+std::ostream& operator<<(std::ostream& out, const RobotArmPose& obj)
+{
+  obj.printTo(out);
+  return out;
+}
+
+
+uint32_t RobotArmPose::read(::apache::thrift::protocol::TProtocol* iprot) {
+
+  ::apache::thrift::protocol::TInputRecursionTracker tracker(*iprot);
+  uint32_t xfer = 0;
+  std::string fname;
+  ::apache::thrift::protocol::TType ftype;
+  int16_t fid;
+
+  xfer += iprot->readStructBegin(fname);
+
+  using ::apache::thrift::protocol::TProtocolException;
+
+
+  while (true)
+  {
+    xfer += iprot->readFieldBegin(fname, ftype, fid);
+    if (ftype == ::apache::thrift::protocol::T_STOP) {
+      break;
+    }
+    switch (fid)
+    {
+      case 1:
+        if (ftype == ::apache::thrift::protocol::T_I64) {
+          xfer += iprot->readI64(this->timestamp);
+          this->__isset.timestamp = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 2:
+        if (ftype == ::apache::thrift::protocol::T_LIST) {
+          {
+            this->joint_positions.clear();
+            uint32_t _size120;
+            ::apache::thrift::protocol::TType _etype123;
+            xfer += iprot->readListBegin(_etype123, _size120);
+            this->joint_positions.resize(_size120);
+            uint32_t _i124;
+            for (_i124 = 0; _i124 < _size120; ++_i124)
+            {
+              xfer += iprot->readDouble(this->joint_positions[_i124]);
+            }
+            xfer += iprot->readListEnd();
+          }
+          this->__isset.joint_positions = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 3:
+        if (ftype == ::apache::thrift::protocol::T_LIST) {
+          {
+            this->tcp_pose.clear();
+            uint32_t _size125;
+            ::apache::thrift::protocol::TType _etype128;
+            xfer += iprot->readListBegin(_etype128, _size125);
+            this->tcp_pose.resize(_size125);
+            uint32_t _i129;
+            for (_i129 = 0; _i129 < _size125; ++_i129)
+            {
+              xfer += iprot->readDouble(this->tcp_pose[_i129]);
+            }
+            xfer += iprot->readListEnd();
+          }
+          this->__isset.tcp_pose = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      default:
+        xfer += iprot->skip(ftype);
+        break;
+    }
+    xfer += iprot->readFieldEnd();
+  }
+
+  xfer += iprot->readStructEnd();
+
+  return xfer;
+}
+
+uint32_t RobotArmPose::write(::apache::thrift::protocol::TProtocol* oprot) const {
+  uint32_t xfer = 0;
+  ::apache::thrift::protocol::TOutputRecursionTracker tracker(*oprot);
+  xfer += oprot->writeStructBegin("RobotArmPose");
+
+  xfer += oprot->writeFieldBegin("timestamp", ::apache::thrift::protocol::T_I64, 1);
+  xfer += oprot->writeI64(this->timestamp);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("joint_positions", ::apache::thrift::protocol::T_LIST, 2);
+  {
+    xfer += oprot->writeListBegin(::apache::thrift::protocol::T_DOUBLE, static_cast<uint32_t>(this->joint_positions.size()));
+    std::vector<double> ::const_iterator _iter130;
+    for (_iter130 = this->joint_positions.begin(); _iter130 != this->joint_positions.end(); ++_iter130)
+    {
+      xfer += oprot->writeDouble((*_iter130));
+    }
+    xfer += oprot->writeListEnd();
+  }
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("tcp_pose", ::apache::thrift::protocol::T_LIST, 3);
+  {
+    xfer += oprot->writeListBegin(::apache::thrift::protocol::T_DOUBLE, static_cast<uint32_t>(this->tcp_pose.size()));
+    std::vector<double> ::const_iterator _iter131;
+    for (_iter131 = this->tcp_pose.begin(); _iter131 != this->tcp_pose.end(); ++_iter131)
+    {
+      xfer += oprot->writeDouble((*_iter131));
+    }
+    xfer += oprot->writeListEnd();
+  }
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldStop();
+  xfer += oprot->writeStructEnd();
+  return xfer;
+}
+
+void swap(RobotArmPose &a, RobotArmPose &b) {
+  using ::std::swap;
+  swap(a.timestamp, b.timestamp);
+  swap(a.joint_positions, b.joint_positions);
+  swap(a.tcp_pose, b.tcp_pose);
+  swap(a.__isset, b.__isset);
+}
+
+bool RobotArmPose::operator==(const RobotArmPose & rhs) const
+{
+  if (!(timestamp == rhs.timestamp))
+    return false;
+  if (!(joint_positions == rhs.joint_positions))
+    return false;
+  if (!(tcp_pose == rhs.tcp_pose))
+    return false;
+  return true;
+}
+
+RobotArmPose::RobotArmPose(const RobotArmPose& other132) {
+  timestamp = other132.timestamp;
+  joint_positions = other132.joint_positions;
+  tcp_pose = other132.tcp_pose;
+  __isset = other132.__isset;
+}
+RobotArmPose& RobotArmPose::operator=(const RobotArmPose& other133) {
+  timestamp = other133.timestamp;
+  joint_positions = other133.joint_positions;
+  tcp_pose = other133.tcp_pose;
+  __isset = other133.__isset;
+  return *this;
+}
+void RobotArmPose::printTo(std::ostream& out) const {
+  using ::apache::thrift::to_string;
+  out << "RobotArmPose(";
+  out << "timestamp=" << to_string(timestamp);
+  out << ", " << "joint_positions=" << to_string(joint_positions);
+  out << ", " << "tcp_pose=" << to_string(tcp_pose);
+  out << ")";
+}
+
+
+RobotArmActiveTask::~RobotArmActiveTask() noexcept {
+}
+
+RobotArmActiveTask::RobotArmActiveTask() noexcept
+   : has_active(0),
+     task_id(),
+     status(0),
+     path(),
+     message(),
+     robot_task_error(0) {
+}
+
+void RobotArmActiveTask::__set_has_active(const bool val) {
+  this->has_active = val;
+}
+
+void RobotArmActiveTask::__set_task_id(const std::string& val) {
+  this->task_id = val;
+}
+
+void RobotArmActiveTask::__set_status(const int32_t val) {
+  this->status = val;
+}
+
+void RobotArmActiveTask::__set_path(const std::string& val) {
+  this->path = val;
+}
+
+void RobotArmActiveTask::__set_message(const std::string& val) {
+  this->message = val;
+}
+
+void RobotArmActiveTask::__set_robot_task_error(const int32_t val) {
+  this->robot_task_error = val;
+}
+std::ostream& operator<<(std::ostream& out, const RobotArmActiveTask& obj)
+{
+  obj.printTo(out);
+  return out;
+}
+
+
+uint32_t RobotArmActiveTask::read(::apache::thrift::protocol::TProtocol* iprot) {
+
+  ::apache::thrift::protocol::TInputRecursionTracker tracker(*iprot);
+  uint32_t xfer = 0;
+  std::string fname;
+  ::apache::thrift::protocol::TType ftype;
+  int16_t fid;
+
+  xfer += iprot->readStructBegin(fname);
+
+  using ::apache::thrift::protocol::TProtocolException;
+
+
+  while (true)
+  {
+    xfer += iprot->readFieldBegin(fname, ftype, fid);
+    if (ftype == ::apache::thrift::protocol::T_STOP) {
+      break;
+    }
+    switch (fid)
+    {
+      case 1:
+        if (ftype == ::apache::thrift::protocol::T_BOOL) {
+          xfer += iprot->readBool(this->has_active);
+          this->__isset.has_active = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 2:
+        if (ftype == ::apache::thrift::protocol::T_STRING) {
+          xfer += iprot->readString(this->task_id);
+          this->__isset.task_id = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 3:
+        if (ftype == ::apache::thrift::protocol::T_I32) {
+          xfer += iprot->readI32(this->status);
+          this->__isset.status = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 4:
+        if (ftype == ::apache::thrift::protocol::T_STRING) {
+          xfer += iprot->readString(this->path);
+          this->__isset.path = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 5:
+        if (ftype == ::apache::thrift::protocol::T_STRING) {
+          xfer += iprot->readString(this->message);
+          this->__isset.message = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 6:
+        if (ftype == ::apache::thrift::protocol::T_I32) {
+          xfer += iprot->readI32(this->robot_task_error);
+          this->__isset.robot_task_error = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      default:
+        xfer += iprot->skip(ftype);
+        break;
+    }
+    xfer += iprot->readFieldEnd();
+  }
+
+  xfer += iprot->readStructEnd();
+
+  return xfer;
+}
+
+uint32_t RobotArmActiveTask::write(::apache::thrift::protocol::TProtocol* oprot) const {
+  uint32_t xfer = 0;
+  ::apache::thrift::protocol::TOutputRecursionTracker tracker(*oprot);
+  xfer += oprot->writeStructBegin("RobotArmActiveTask");
+
+  xfer += oprot->writeFieldBegin("has_active", ::apache::thrift::protocol::T_BOOL, 1);
+  xfer += oprot->writeBool(this->has_active);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("task_id", ::apache::thrift::protocol::T_STRING, 2);
+  xfer += oprot->writeString(this->task_id);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("status", ::apache::thrift::protocol::T_I32, 3);
+  xfer += oprot->writeI32(this->status);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("path", ::apache::thrift::protocol::T_STRING, 4);
+  xfer += oprot->writeString(this->path);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("message", ::apache::thrift::protocol::T_STRING, 5);
+  xfer += oprot->writeString(this->message);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("robot_task_error", ::apache::thrift::protocol::T_I32, 6);
+  xfer += oprot->writeI32(this->robot_task_error);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldStop();
+  xfer += oprot->writeStructEnd();
+  return xfer;
+}
+
+void swap(RobotArmActiveTask &a, RobotArmActiveTask &b) {
+  using ::std::swap;
+  swap(a.has_active, b.has_active);
+  swap(a.task_id, b.task_id);
+  swap(a.status, b.status);
+  swap(a.path, b.path);
+  swap(a.message, b.message);
+  swap(a.robot_task_error, b.robot_task_error);
+  swap(a.__isset, b.__isset);
+}
+
+bool RobotArmActiveTask::operator==(const RobotArmActiveTask & rhs) const
+{
+  if (!(has_active == rhs.has_active))
+    return false;
+  if (!(task_id == rhs.task_id))
+    return false;
+  if (!(status == rhs.status))
+    return false;
+  if (!(path == rhs.path))
+    return false;
+  if (!(message == rhs.message))
+    return false;
+  if (!(robot_task_error == rhs.robot_task_error))
+    return false;
+  return true;
+}
+
+RobotArmActiveTask::RobotArmActiveTask(const RobotArmActiveTask& other134) {
+  has_active = other134.has_active;
+  task_id = other134.task_id;
+  status = other134.status;
+  path = other134.path;
+  message = other134.message;
+  robot_task_error = other134.robot_task_error;
+  __isset = other134.__isset;
+}
+RobotArmActiveTask& RobotArmActiveTask::operator=(const RobotArmActiveTask& other135) {
+  has_active = other135.has_active;
+  task_id = other135.task_id;
+  status = other135.status;
+  path = other135.path;
+  message = other135.message;
+  robot_task_error = other135.robot_task_error;
+  __isset = other135.__isset;
+  return *this;
+}
+void RobotArmActiveTask::printTo(std::ostream& out) const {
+  using ::apache::thrift::to_string;
+  out << "RobotArmActiveTask(";
+  out << "has_active=" << to_string(has_active);
+  out << ", " << "task_id=" << to_string(task_id);
+  out << ", " << "status=" << to_string(status);
+  out << ", " << "path=" << to_string(path);
+  out << ", " << "message=" << to_string(message);
+  out << ", " << "robot_task_error=" << to_string(robot_task_error);
+  out << ")";
+}
+
+
+RobotArmStatus::~RobotArmStatus() noexcept {
+}
+
+RobotArmStatus::RobotArmStatus() noexcept
+   : code(0),
+     is_valid(0),
+     updated_ms(0),
+     has_pose(0),
+     has_robot_mode(0),
+     robot_mode(0),
+     has_task_status(0),
+     task_status() {
+}
+
+void RobotArmStatus::__set_code(const int32_t val) {
+  this->code = val;
+}
+
+void RobotArmStatus::__set_is_valid(const bool val) {
+  this->is_valid = val;
+}
+
+void RobotArmStatus::__set_updated_ms(const int64_t val) {
+  this->updated_ms = val;
+}
+
+void RobotArmStatus::__set_has_pose(const bool val) {
+  this->has_pose = val;
+}
+
+void RobotArmStatus::__set_pose(const RobotArmPose& val) {
+  this->pose = val;
+}
+
+void RobotArmStatus::__set_has_robot_mode(const bool val) {
+  this->has_robot_mode = val;
+}
+
+void RobotArmStatus::__set_robot_mode(const int32_t val) {
+  this->robot_mode = val;
+}
+
+void RobotArmStatus::__set_has_task_status(const bool val) {
+  this->has_task_status = val;
+}
+
+void RobotArmStatus::__set_task_status(const std::string& val) {
+  this->task_status = val;
+}
+
+void RobotArmStatus::__set_active_task(const RobotArmActiveTask& val) {
+  this->active_task = val;
+}
+std::ostream& operator<<(std::ostream& out, const RobotArmStatus& obj)
+{
+  obj.printTo(out);
+  return out;
+}
+
+
+uint32_t RobotArmStatus::read(::apache::thrift::protocol::TProtocol* iprot) {
+
+  ::apache::thrift::protocol::TInputRecursionTracker tracker(*iprot);
+  uint32_t xfer = 0;
+  std::string fname;
+  ::apache::thrift::protocol::TType ftype;
+  int16_t fid;
+
+  xfer += iprot->readStructBegin(fname);
+
+  using ::apache::thrift::protocol::TProtocolException;
+
+
+  while (true)
+  {
+    xfer += iprot->readFieldBegin(fname, ftype, fid);
+    if (ftype == ::apache::thrift::protocol::T_STOP) {
+      break;
+    }
+    switch (fid)
+    {
+      case 1:
+        if (ftype == ::apache::thrift::protocol::T_I32) {
+          xfer += iprot->readI32(this->code);
+          this->__isset.code = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 2:
+        if (ftype == ::apache::thrift::protocol::T_BOOL) {
+          xfer += iprot->readBool(this->is_valid);
+          this->__isset.is_valid = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 3:
+        if (ftype == ::apache::thrift::protocol::T_I64) {
+          xfer += iprot->readI64(this->updated_ms);
+          this->__isset.updated_ms = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 4:
+        if (ftype == ::apache::thrift::protocol::T_BOOL) {
+          xfer += iprot->readBool(this->has_pose);
+          this->__isset.has_pose = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 5:
+        if (ftype == ::apache::thrift::protocol::T_STRUCT) {
+          xfer += this->pose.read(iprot);
+          this->__isset.pose = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 6:
+        if (ftype == ::apache::thrift::protocol::T_BOOL) {
+          xfer += iprot->readBool(this->has_robot_mode);
+          this->__isset.has_robot_mode = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 7:
+        if (ftype == ::apache::thrift::protocol::T_I32) {
+          xfer += iprot->readI32(this->robot_mode);
+          this->__isset.robot_mode = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 8:
+        if (ftype == ::apache::thrift::protocol::T_BOOL) {
+          xfer += iprot->readBool(this->has_task_status);
+          this->__isset.has_task_status = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 9:
+        if (ftype == ::apache::thrift::protocol::T_STRING) {
+          xfer += iprot->readString(this->task_status);
+          this->__isset.task_status = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      case 10:
+        if (ftype == ::apache::thrift::protocol::T_STRUCT) {
+          xfer += this->active_task.read(iprot);
+          this->__isset.active_task = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
+      default:
+        xfer += iprot->skip(ftype);
+        break;
+    }
+    xfer += iprot->readFieldEnd();
+  }
+
+  xfer += iprot->readStructEnd();
+
+  return xfer;
+}
+
+uint32_t RobotArmStatus::write(::apache::thrift::protocol::TProtocol* oprot) const {
+  uint32_t xfer = 0;
+  ::apache::thrift::protocol::TOutputRecursionTracker tracker(*oprot);
+  xfer += oprot->writeStructBegin("RobotArmStatus");
+
+  xfer += oprot->writeFieldBegin("code", ::apache::thrift::protocol::T_I32, 1);
+  xfer += oprot->writeI32(this->code);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("is_valid", ::apache::thrift::protocol::T_BOOL, 2);
+  xfer += oprot->writeBool(this->is_valid);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("updated_ms", ::apache::thrift::protocol::T_I64, 3);
+  xfer += oprot->writeI64(this->updated_ms);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("has_pose", ::apache::thrift::protocol::T_BOOL, 4);
+  xfer += oprot->writeBool(this->has_pose);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("pose", ::apache::thrift::protocol::T_STRUCT, 5);
+  xfer += this->pose.write(oprot);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("has_robot_mode", ::apache::thrift::protocol::T_BOOL, 6);
+  xfer += oprot->writeBool(this->has_robot_mode);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("robot_mode", ::apache::thrift::protocol::T_I32, 7);
+  xfer += oprot->writeI32(this->robot_mode);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("has_task_status", ::apache::thrift::protocol::T_BOOL, 8);
+  xfer += oprot->writeBool(this->has_task_status);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("task_status", ::apache::thrift::protocol::T_STRING, 9);
+  xfer += oprot->writeString(this->task_status);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldBegin("active_task", ::apache::thrift::protocol::T_STRUCT, 10);
+  xfer += this->active_task.write(oprot);
+  xfer += oprot->writeFieldEnd();
+
+  xfer += oprot->writeFieldStop();
+  xfer += oprot->writeStructEnd();
+  return xfer;
+}
+
+void swap(RobotArmStatus &a, RobotArmStatus &b) {
+  using ::std::swap;
+  swap(a.code, b.code);
+  swap(a.is_valid, b.is_valid);
+  swap(a.updated_ms, b.updated_ms);
+  swap(a.has_pose, b.has_pose);
+  swap(a.pose, b.pose);
+  swap(a.has_robot_mode, b.has_robot_mode);
+  swap(a.robot_mode, b.robot_mode);
+  swap(a.has_task_status, b.has_task_status);
+  swap(a.task_status, b.task_status);
+  swap(a.active_task, b.active_task);
+  swap(a.__isset, b.__isset);
+}
+
+bool RobotArmStatus::operator==(const RobotArmStatus & rhs) const
+{
+  if (!(code == rhs.code))
+    return false;
+  if (!(is_valid == rhs.is_valid))
+    return false;
+  if (!(updated_ms == rhs.updated_ms))
+    return false;
+  if (!(has_pose == rhs.has_pose))
+    return false;
+  if (!(pose == rhs.pose))
+    return false;
+  if (!(has_robot_mode == rhs.has_robot_mode))
+    return false;
+  if (!(robot_mode == rhs.robot_mode))
+    return false;
+  if (!(has_task_status == rhs.has_task_status))
+    return false;
+  if (!(task_status == rhs.task_status))
+    return false;
+  if (!(active_task == rhs.active_task))
+    return false;
+  return true;
+}
+
+RobotArmStatus::RobotArmStatus(const RobotArmStatus& other136) {
+  code = other136.code;
+  is_valid = other136.is_valid;
+  updated_ms = other136.updated_ms;
+  has_pose = other136.has_pose;
+  pose = other136.pose;
+  has_robot_mode = other136.has_robot_mode;
+  robot_mode = other136.robot_mode;
+  has_task_status = other136.has_task_status;
+  task_status = other136.task_status;
+  active_task = other136.active_task;
+  __isset = other136.__isset;
+}
+RobotArmStatus& RobotArmStatus::operator=(const RobotArmStatus& other137) {
+  code = other137.code;
+  is_valid = other137.is_valid;
+  updated_ms = other137.updated_ms;
+  has_pose = other137.has_pose;
+  pose = other137.pose;
+  has_robot_mode = other137.has_robot_mode;
+  robot_mode = other137.robot_mode;
+  has_task_status = other137.has_task_status;
+  task_status = other137.task_status;
+  active_task = other137.active_task;
+  __isset = other137.__isset;
+  return *this;
+}
+void RobotArmStatus::printTo(std::ostream& out) const {
+  using ::apache::thrift::to_string;
+  out << "RobotArmStatus(";
+  out << "code=" << to_string(code);
+  out << ", " << "is_valid=" << to_string(is_valid);
+  out << ", " << "updated_ms=" << to_string(updated_ms);
+  out << ", " << "has_pose=" << to_string(has_pose);
+  out << ", " << "pose=" << to_string(pose);
+  out << ", " << "has_robot_mode=" << to_string(has_robot_mode);
+  out << ", " << "robot_mode=" << to_string(robot_mode);
+  out << ", " << "has_task_status=" << to_string(has_task_status);
+  out << ", " << "task_status=" << to_string(task_status);
+  out << ", " << "active_task=" << to_string(active_task);
+  out << ")";
+}
+
+
 DeviceStatusRsponse::~DeviceStatusRsponse() noexcept {
 }
 
@@ -4999,6 +5709,10 @@ void DeviceStatusRsponse::__set_y_calibration(const UavCalibration& val) {
 
 void DeviceStatusRsponse::__set_z_calibration(const UavCalibration& val) {
   this->z_calibration = val;
+}
+
+void DeviceStatusRsponse::__set_robot_arm_status(const RobotArmStatus& val) {
+  this->robot_arm_status = val;
 }
 std::ostream& operator<<(std::ostream& out, const DeviceStatusRsponse& obj)
 {
@@ -5164,6 +5878,14 @@ uint32_t DeviceStatusRsponse::read(::apache::thrift::protocol::TProtocol* iprot)
           xfer += iprot->skip(ftype);
         }
         break;
+      case 18:
+        if (ftype == ::apache::thrift::protocol::T_STRUCT) {
+          xfer += this->robot_arm_status.read(iprot);
+          this->__isset.robot_arm_status = true;
+        } else {
+          xfer += iprot->skip(ftype);
+        }
+        break;
       default:
         xfer += iprot->skip(ftype);
         break;
@@ -5249,6 +5971,10 @@ uint32_t DeviceStatusRsponse::write(::apache::thrift::protocol::TProtocol* oprot
   xfer += this->z_calibration.write(oprot);
   xfer += oprot->writeFieldEnd();
 
+  xfer += oprot->writeFieldBegin("robot_arm_status", ::apache::thrift::protocol::T_STRUCT, 18);
+  xfer += this->robot_arm_status.write(oprot);
+  xfer += oprot->writeFieldEnd();
+
   xfer += oprot->writeFieldStop();
   xfer += oprot->writeStructEnd();
   return xfer;
@@ -5273,6 +5999,7 @@ void swap(DeviceStatusRsponse &a, DeviceStatusRsponse &b) {
   swap(a.hand_origin, b.hand_origin);
   swap(a.y_calibration, b.y_calibration);
   swap(a.z_calibration, b.z_calibration);
+  swap(a.robot_arm_status, b.robot_arm_status);
   swap(a.__isset, b.__isset);
 }
 
@@ -5312,48 +6039,52 @@ bool DeviceStatusRsponse::operator==(const DeviceStatusRsponse & rhs) const
     return false;
   if (!(z_calibration == rhs.z_calibration))
     return false;
+  if (!(robot_arm_status == rhs.robot_arm_status))
+    return false;
   return true;
 }
 
-DeviceStatusRsponse::DeviceStatusRsponse(const DeviceStatusRsponse& other120) {
-  code = other120.code;
-  digital_input = other120.digital_input;
-  digital_output = other120.digital_output;
-  distance_sensor = other120.distance_sensor;
-  servo = other120.servo;
-  battery = other120.battery;
-  temperature_humidity = other120.temperature_humidity;
-  wind_speed_direction = other120.wind_speed_direction;
-  clamping_jaw = other120.clamping_jaw;
-  servo_fail_rate = other120.servo_fail_rate;
-  servo_pos = other120.servo_pos;
-  sm45bl = other120.sm45bl;
-  distance_sensor2 = other120.distance_sensor2;
-  air_conditioning = other120.air_conditioning;
-  hand_origin = other120.hand_origin;
-  y_calibration = other120.y_calibration;
-  z_calibration = other120.z_calibration;
-  __isset = other120.__isset;
+DeviceStatusRsponse::DeviceStatusRsponse(const DeviceStatusRsponse& other138) {
+  code = other138.code;
+  digital_input = other138.digital_input;
+  digital_output = other138.digital_output;
+  distance_sensor = other138.distance_sensor;
+  servo = other138.servo;
+  battery = other138.battery;
+  temperature_humidity = other138.temperature_humidity;
+  wind_speed_direction = other138.wind_speed_direction;
+  clamping_jaw = other138.clamping_jaw;
+  servo_fail_rate = other138.servo_fail_rate;
+  servo_pos = other138.servo_pos;
+  sm45bl = other138.sm45bl;
+  distance_sensor2 = other138.distance_sensor2;
+  air_conditioning = other138.air_conditioning;
+  hand_origin = other138.hand_origin;
+  y_calibration = other138.y_calibration;
+  z_calibration = other138.z_calibration;
+  robot_arm_status = other138.robot_arm_status;
+  __isset = other138.__isset;
 }
-DeviceStatusRsponse& DeviceStatusRsponse::operator=(const DeviceStatusRsponse& other121) {
-  code = other121.code;
-  digital_input = other121.digital_input;
-  digital_output = other121.digital_output;
-  distance_sensor = other121.distance_sensor;
-  servo = other121.servo;
-  battery = other121.battery;
-  temperature_humidity = other121.temperature_humidity;
-  wind_speed_direction = other121.wind_speed_direction;
-  clamping_jaw = other121.clamping_jaw;
-  servo_fail_rate = other121.servo_fail_rate;
-  servo_pos = other121.servo_pos;
-  sm45bl = other121.sm45bl;
-  distance_sensor2 = other121.distance_sensor2;
-  air_conditioning = other121.air_conditioning;
-  hand_origin = other121.hand_origin;
-  y_calibration = other121.y_calibration;
-  z_calibration = other121.z_calibration;
-  __isset = other121.__isset;
+DeviceStatusRsponse& DeviceStatusRsponse::operator=(const DeviceStatusRsponse& other139) {
+  code = other139.code;
+  digital_input = other139.digital_input;
+  digital_output = other139.digital_output;
+  distance_sensor = other139.distance_sensor;
+  servo = other139.servo;
+  battery = other139.battery;
+  temperature_humidity = other139.temperature_humidity;
+  wind_speed_direction = other139.wind_speed_direction;
+  clamping_jaw = other139.clamping_jaw;
+  servo_fail_rate = other139.servo_fail_rate;
+  servo_pos = other139.servo_pos;
+  sm45bl = other139.sm45bl;
+  distance_sensor2 = other139.distance_sensor2;
+  air_conditioning = other139.air_conditioning;
+  hand_origin = other139.hand_origin;
+  y_calibration = other139.y_calibration;
+  z_calibration = other139.z_calibration;
+  robot_arm_status = other139.robot_arm_status;
+  __isset = other139.__isset;
   return *this;
 }
 void DeviceStatusRsponse::printTo(std::ostream& out) const {
@@ -5376,6 +6107,7 @@ void DeviceStatusRsponse::printTo(std::ostream& out) const {
   out << ", " << "hand_origin=" << to_string(hand_origin);
   out << ", " << "y_calibration=" << to_string(y_calibration);
   out << ", " << "z_calibration=" << to_string(z_calibration);
+  out << ", " << "robot_arm_status=" << to_string(robot_arm_status);
   out << ")";
 }
 
@@ -5505,17 +6237,17 @@ bool ServoControlRequest::operator==(const ServoControlRequest & rhs) const
   return true;
 }
 
-ServoControlRequest::ServoControlRequest(const ServoControlRequest& other122) {
-  command = other122.command;
-  servo_id = other122.servo_id;
-  data = other122.data;
-  __isset = other122.__isset;
+ServoControlRequest::ServoControlRequest(const ServoControlRequest& other140) {
+  command = other140.command;
+  servo_id = other140.servo_id;
+  data = other140.data;
+  __isset = other140.__isset;
 }
-ServoControlRequest& ServoControlRequest::operator=(const ServoControlRequest& other123) {
-  command = other123.command;
-  servo_id = other123.servo_id;
-  data = other123.data;
-  __isset = other123.__isset;
+ServoControlRequest& ServoControlRequest::operator=(const ServoControlRequest& other141) {
+  command = other141.command;
+  servo_id = other141.servo_id;
+  data = other141.data;
+  __isset = other141.__isset;
   return *this;
 }
 void ServoControlRequest::printTo(std::ostream& out) const {
@@ -5633,15 +6365,15 @@ bool ServoControlResponse::operator==(const ServoControlResponse & rhs) const
   return true;
 }
 
-ServoControlResponse::ServoControlResponse(const ServoControlResponse& other124) {
-  code = other124.code;
-  data = other124.data;
-  __isset = other124.__isset;
+ServoControlResponse::ServoControlResponse(const ServoControlResponse& other142) {
+  code = other142.code;
+  data = other142.data;
+  __isset = other142.__isset;
 }
-ServoControlResponse& ServoControlResponse::operator=(const ServoControlResponse& other125) {
-  code = other125.code;
-  data = other125.data;
-  __isset = other125.__isset;
+ServoControlResponse& ServoControlResponse::operator=(const ServoControlResponse& other143) {
+  code = other143.code;
+  data = other143.data;
+  __isset = other143.__isset;
   return *this;
 }
 void ServoControlResponse::printTo(std::ostream& out) const {
@@ -5758,15 +6490,15 @@ bool ControlBoardRequest::operator==(const ControlBoardRequest & rhs) const
   return true;
 }
 
-ControlBoardRequest::ControlBoardRequest(const ControlBoardRequest& other126) {
-  command = other126.command;
-  data = other126.data;
-  __isset = other126.__isset;
+ControlBoardRequest::ControlBoardRequest(const ControlBoardRequest& other144) {
+  command = other144.command;
+  data = other144.data;
+  __isset = other144.__isset;
 }
-ControlBoardRequest& ControlBoardRequest::operator=(const ControlBoardRequest& other127) {
-  command = other127.command;
-  data = other127.data;
-  __isset = other127.__isset;
+ControlBoardRequest& ControlBoardRequest::operator=(const ControlBoardRequest& other145) {
+  command = other145.command;
+  data = other145.data;
+  __isset = other145.__isset;
   return *this;
 }
 void ControlBoardRequest::printTo(std::ostream& out) const {
@@ -5883,15 +6615,15 @@ bool ControlBoardResponse::operator==(const ControlBoardResponse & rhs) const
   return true;
 }
 
-ControlBoardResponse::ControlBoardResponse(const ControlBoardResponse& other128) {
-  code = other128.code;
-  data = other128.data;
-  __isset = other128.__isset;
+ControlBoardResponse::ControlBoardResponse(const ControlBoardResponse& other146) {
+  code = other146.code;
+  data = other146.data;
+  __isset = other146.__isset;
 }
-ControlBoardResponse& ControlBoardResponse::operator=(const ControlBoardResponse& other129) {
-  code = other129.code;
-  data = other129.data;
-  __isset = other129.__isset;
+ControlBoardResponse& ControlBoardResponse::operator=(const ControlBoardResponse& other147) {
+  code = other147.code;
+  data = other147.data;
+  __isset = other147.__isset;
   return *this;
 }
 void ControlBoardResponse::printTo(std::ostream& out) const {
@@ -6008,15 +6740,15 @@ bool DeviceControlRequest::operator==(const DeviceControlRequest & rhs) const
   return true;
 }
 
-DeviceControlRequest::DeviceControlRequest(const DeviceControlRequest& other130) {
-  command = other130.command;
-  data = other130.data;
-  __isset = other130.__isset;
+DeviceControlRequest::DeviceControlRequest(const DeviceControlRequest& other148) {
+  command = other148.command;
+  data = other148.data;
+  __isset = other148.__isset;
 }
-DeviceControlRequest& DeviceControlRequest::operator=(const DeviceControlRequest& other131) {
-  command = other131.command;
-  data = other131.data;
-  __isset = other131.__isset;
+DeviceControlRequest& DeviceControlRequest::operator=(const DeviceControlRequest& other149) {
+  command = other149.command;
+  data = other149.data;
+  __isset = other149.__isset;
   return *this;
 }
 void DeviceControlRequest::printTo(std::ostream& out) const {
@@ -6133,15 +6865,15 @@ bool DeviceControlResponse::operator==(const DeviceControlResponse & rhs) const
   return true;
 }
 
-DeviceControlResponse::DeviceControlResponse(const DeviceControlResponse& other132) {
-  code = other132.code;
-  data = other132.data;
-  __isset = other132.__isset;
+DeviceControlResponse::DeviceControlResponse(const DeviceControlResponse& other150) {
+  code = other150.code;
+  data = other150.data;
+  __isset = other150.__isset;
 }
-DeviceControlResponse& DeviceControlResponse::operator=(const DeviceControlResponse& other133) {
-  code = other133.code;
-  data = other133.data;
-  __isset = other133.__isset;
+DeviceControlResponse& DeviceControlResponse::operator=(const DeviceControlResponse& other151) {
+  code = other151.code;
+  data = other151.data;
+  __isset = other151.__isset;
   return *this;
 }
 void DeviceControlResponse::printTo(std::ostream& out) const {

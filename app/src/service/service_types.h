@@ -73,6 +73,12 @@ class HandOrigin;
 
 class UavCalibration;
 
+class RobotArmPose;
+
+class RobotArmActiveTask;
+
+class RobotArmStatus;
+
 class DeviceStatusRsponse;
 
 class ServoControlRequest;
@@ -1379,8 +1385,180 @@ void swap(UavCalibration &a, UavCalibration &b);
 
 std::ostream& operator<<(std::ostream& out, const UavCalibration& obj);
 
+typedef struct _RobotArmPose__isset {
+  _RobotArmPose__isset() : timestamp(false), joint_positions(false), tcp_pose(false) {}
+  bool timestamp :1;
+  bool joint_positions :1;
+  bool tcp_pose :1;
+} _RobotArmPose__isset;
+
+class RobotArmPose : public virtual ::apache::thrift::TBase {
+ public:
+
+  RobotArmPose(const RobotArmPose&);
+  RobotArmPose& operator=(const RobotArmPose&);
+  RobotArmPose() noexcept;
+
+  virtual ~RobotArmPose() noexcept;
+  int64_t timestamp;
+  std::vector<double>  joint_positions;
+  std::vector<double>  tcp_pose;
+
+  _RobotArmPose__isset __isset;
+
+  void __set_timestamp(const int64_t val);
+
+  void __set_joint_positions(const std::vector<double> & val);
+
+  void __set_tcp_pose(const std::vector<double> & val);
+
+  bool operator == (const RobotArmPose & rhs) const;
+  bool operator != (const RobotArmPose &rhs) const {
+    return !(*this == rhs);
+  }
+
+  bool operator < (const RobotArmPose & ) const;
+
+  uint32_t read(::apache::thrift::protocol::TProtocol* iprot) override;
+  uint32_t write(::apache::thrift::protocol::TProtocol* oprot) const override;
+
+  virtual void printTo(std::ostream& out) const;
+};
+
+void swap(RobotArmPose &a, RobotArmPose &b);
+
+std::ostream& operator<<(std::ostream& out, const RobotArmPose& obj);
+
+typedef struct _RobotArmActiveTask__isset {
+  _RobotArmActiveTask__isset() : has_active(false), task_id(false), status(false), path(false), message(false), robot_task_error(false) {}
+  bool has_active :1;
+  bool task_id :1;
+  bool status :1;
+  bool path :1;
+  bool message :1;
+  bool robot_task_error :1;
+} _RobotArmActiveTask__isset;
+
+class RobotArmActiveTask : public virtual ::apache::thrift::TBase {
+ public:
+
+  RobotArmActiveTask(const RobotArmActiveTask&);
+  RobotArmActiveTask& operator=(const RobotArmActiveTask&);
+  RobotArmActiveTask() noexcept;
+
+  virtual ~RobotArmActiveTask() noexcept;
+  bool has_active;
+  std::string task_id;
+  int32_t status;
+  std::string path;
+  std::string message;
+  int32_t robot_task_error;
+
+  _RobotArmActiveTask__isset __isset;
+
+  void __set_has_active(const bool val);
+
+  void __set_task_id(const std::string& val);
+
+  void __set_status(const int32_t val);
+
+  void __set_path(const std::string& val);
+
+  void __set_message(const std::string& val);
+
+  void __set_robot_task_error(const int32_t val);
+
+  bool operator == (const RobotArmActiveTask & rhs) const;
+  bool operator != (const RobotArmActiveTask &rhs) const {
+    return !(*this == rhs);
+  }
+
+  bool operator < (const RobotArmActiveTask & ) const;
+
+  uint32_t read(::apache::thrift::protocol::TProtocol* iprot) override;
+  uint32_t write(::apache::thrift::protocol::TProtocol* oprot) const override;
+
+  virtual void printTo(std::ostream& out) const;
+};
+
+void swap(RobotArmActiveTask &a, RobotArmActiveTask &b);
+
+std::ostream& operator<<(std::ostream& out, const RobotArmActiveTask& obj);
+
+typedef struct _RobotArmStatus__isset {
+  _RobotArmStatus__isset() : code(false), is_valid(false), updated_ms(false), has_pose(false), pose(false), has_robot_mode(false), robot_mode(false), has_task_status(false), task_status(false), active_task(false) {}
+  bool code :1;
+  bool is_valid :1;
+  bool updated_ms :1;
+  bool has_pose :1;
+  bool pose :1;
+  bool has_robot_mode :1;
+  bool robot_mode :1;
+  bool has_task_status :1;
+  bool task_status :1;
+  bool active_task :1;
+} _RobotArmStatus__isset;
+
+class RobotArmStatus : public virtual ::apache::thrift::TBase {
+ public:
+
+  RobotArmStatus(const RobotArmStatus&);
+  RobotArmStatus& operator=(const RobotArmStatus&);
+  RobotArmStatus() noexcept;
+
+  virtual ~RobotArmStatus() noexcept;
+  int32_t code;
+  bool is_valid;
+  int64_t updated_ms;
+  bool has_pose;
+  RobotArmPose pose;
+  bool has_robot_mode;
+  int32_t robot_mode;
+  bool has_task_status;
+  std::string task_status;
+  RobotArmActiveTask active_task;
+
+  _RobotArmStatus__isset __isset;
+
+  void __set_code(const int32_t val);
+
+  void __set_is_valid(const bool val);
+
+  void __set_updated_ms(const int64_t val);
+
+  void __set_has_pose(const bool val);
+
+  void __set_pose(const RobotArmPose& val);
+
+  void __set_has_robot_mode(const bool val);
+
+  void __set_robot_mode(const int32_t val);
+
+  void __set_has_task_status(const bool val);
+
+  void __set_task_status(const std::string& val);
+
+  void __set_active_task(const RobotArmActiveTask& val);
+
+  bool operator == (const RobotArmStatus & rhs) const;
+  bool operator != (const RobotArmStatus &rhs) const {
+    return !(*this == rhs);
+  }
+
+  bool operator < (const RobotArmStatus & ) const;
+
+  uint32_t read(::apache::thrift::protocol::TProtocol* iprot) override;
+  uint32_t write(::apache::thrift::protocol::TProtocol* oprot) const override;
+
+  virtual void printTo(std::ostream& out) const;
+};
+
+void swap(RobotArmStatus &a, RobotArmStatus &b);
+
+std::ostream& operator<<(std::ostream& out, const RobotArmStatus& obj);
+
 typedef struct _DeviceStatusRsponse__isset {
-  _DeviceStatusRsponse__isset() : code(false), digital_input(false), digital_output(false), distance_sensor(false), servo(false), battery(false), temperature_humidity(false), wind_speed_direction(false), clamping_jaw(false), servo_fail_rate(false), servo_pos(false), sm45bl(false), distance_sensor2(false), air_conditioning(false), hand_origin(false), y_calibration(false), z_calibration(false) {}
+  _DeviceStatusRsponse__isset() : code(false), digital_input(false), digital_output(false), distance_sensor(false), servo(false), battery(false), temperature_humidity(false), wind_speed_direction(false), clamping_jaw(false), servo_fail_rate(false), servo_pos(false), sm45bl(false), distance_sensor2(false), air_conditioning(false), hand_origin(false), y_calibration(false), z_calibration(false), robot_arm_status(false) {}
   bool code :1;
   bool digital_input :1;
   bool digital_output :1;
@@ -1398,6 +1576,7 @@ typedef struct _DeviceStatusRsponse__isset {
   bool hand_origin :1;
   bool y_calibration :1;
   bool z_calibration :1;
+  bool robot_arm_status :1;
 } _DeviceStatusRsponse__isset;
 
 class DeviceStatusRsponse : public virtual ::apache::thrift::TBase {
@@ -1425,6 +1604,7 @@ class DeviceStatusRsponse : public virtual ::apache::thrift::TBase {
   HandOrigin hand_origin;
   UavCalibration y_calibration;
   UavCalibration z_calibration;
+  RobotArmStatus robot_arm_status;
 
   _DeviceStatusRsponse__isset __isset;
 
@@ -1461,6 +1641,8 @@ class DeviceStatusRsponse : public virtual ::apache::thrift::TBase {
   void __set_y_calibration(const UavCalibration& val);
 
   void __set_z_calibration(const UavCalibration& val);
+
+  void __set_robot_arm_status(const RobotArmStatus& val);
 
   bool operator == (const DeviceStatusRsponse & rhs) const;
   bool operator != (const DeviceStatusRsponse &rhs) const {

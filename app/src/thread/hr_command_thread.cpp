@@ -37,6 +37,7 @@ using namespace ::hr::service;
 #include <boost/algorithm/string.hpp>
 #include "hr_device.hpp"
 #include "hr_action_set_pos.hpp"
+#include "hr_robot_state_cache.hpp"
 
 // 服务实现类
 class ServiceHandler : virtual public ServiceIf
@@ -172,6 +173,57 @@ public:
             HandOrigin hand_origin;
             UavCalibration y_calibration; // y 校准值
             UavCalibration z_calibration; // Z 校准值
+            RobotArmStatus robot_arm_status; // 机械臂
+            {
+                const auto snap = hr::robot::RobotStateCache::Instance().GetState();
+                if (!snap.valid)
+                {
+                    robot_arm_status.__set_code(-1);
+                    robot_arm_status.__set_is_valid(false);
+                    LERROR("RobotArmStatus ERR is  : invalid");
+                }
+                else
+                {
+                    robot_arm_status.__set_code(0);
+                    robot_arm_status.__set_is_valid(true);
+                    robot_arm_status.__set_updated_ms(snap.updated_ms);
+
+                    robot_arm_status.__set_has_pose(snap.pose.has_value());
+                    if (snap.pose.has_value())
+                    {
+                        RobotArmPose pose;
+                        pose.__set_timestamp(static_cast<int64_t>(snap.pose->timestamp));
+                        pose.__set_joint_positions(std::vector<double>(snap.pose->joint_positions.begin(),
+                                                                      snap.pose->joint_positions.end()));
+                        pose.__set_tcp_pose(std::vector<double>(snap.pose->tcp_pose.begin(),
+                                                               snap.pose->tcp_pose.end()));
+                        robot_arm_status.__set_pose(pose);
+                    }
+
+                    robot_arm_status.__set_has_robot_mode(snap.robot_mode.has_value());
+                    if (snap.robot_mode.has_value())
+                    {
+                        robot_arm_status.__set_robot_mode(static_cast<int32_t>(*snap.robot_mode));
+                    }
+
+                    robot_arm_status.__set_has_task_status(snap.task_status.has_value());
+                    if (snap.task_status.has_value())
+                    {
+                        robot_arm_status.__set_task_status(*snap.task_status);
+                    }
+
+                    RobotArmActiveTask active_task;
+                    active_task.__set_has_active(snap.active_task.has_active);
+                    active_task.__set_task_id(snap.active_task.task_id);
+                    active_task.__set_status(static_cast<int32_t>(snap.active_task.status));
+                    active_task.__set_path(snap.active_task.path);
+                    active_task.__set_message(snap.active_task.message);
+                    active_task.__set_robot_task_error(snap.active_task.robot_task_error);
+                    robot_arm_status.__set_active_task(active_task);
+                }
+
+                _return.__set_robot_arm_status(robot_arm_status);
+            }
             LDEBUG("Rpc service DeviceStatus");
             auto cache = hr::store::StoreFactory::GetCache();
 
@@ -758,171 +810,6 @@ public:
                 return;
             }
         }
-        else if (request.command == "sm45bl_set_angle")
-        {
-            auto sm45bls = hr::device::DeviceFactory::GetSm45Bls();
-
-            try
-            {
-                // 设置空调温度
-                std::vector<std::string> results;
-                // 解析data参数 uint8_t id  int16_t angle, uint16_t acc, uint16_t speed, int16_t torque_percent
-                boost::split(results, request.data, [](char c)
-                             { return c == ','; });
-                if (results.size() != 5)
-                {
-                    LERROR("Set sm45bl angle service: invalid parameters");
-                    // 参数错误
-                    _return.code = -2;
-                    _return.__set_data("invalid parameters");
-                    return;
-                }
-                uint8_t id = atoi(results[0].c_str());
-                int16_t angle = atoi(results[1].c_str());
-                uint16_t acc = atoi(results[2].c_str());
-                uint16_t speed = atoi(results[3].c_str());
-                int16_t torque_percent = atoi(results[4].c_str());
-
-                auto it = sm45bls.find(id);
-                if (it == sm45bls.end())
-                {
-                    LERROR("Set sm45bl angle service: The sm45bl is not found");
-                    _return.code = -1;
-                    _return.__set_data("sm45bl is not found");
-                    return;
-                }
-                auto [valid, code] = (it->second)->RunToAngle(angle, acc, speed, torque_percent);
-                if (!valid)
-                {
-                    LERROR("Set sm45bl angle service: RunToAngle failed: code: {}", code);
-                    _return.code = code;
-                    _return.__set_data("sm45bl set angle fail");
-                    return;
-                }
-            }
-            catch (const std::exception &e)
-            {
-                LERROR("Set sm45bl angle service: The angle is not number");
-                _return.code = -3;
-                _return.__set_data("The angle is not number");
-                return;
-            }
-        }
-        else if (request.command == "sm45bl_set_origin")
-        {
-            auto sm45bls = hr::device::DeviceFactory::GetSm45Bls();
-
-            try
-            {
-                // 解析data参数 uint8_t id
-                uint8_t id = atoi(request.data.c_str());
-                auto it = sm45bls.find(id);
-                if (it == sm45bls.end())
-                {
-                    LERROR("Set sm45bl origin service: The sm45bl is not found");
-                    _return.code = -1;
-                    _return.__set_data("sm45bl is not found");
-                    return;
-                }
-                auto [valid, code] = (it->second)->SetOrigin();
-                if (!valid)
-                {
-                    LERROR("Set sm45bl origin service: SetOrigin failed: code: {}", code);
-                    _return.code = code;
-                    _return.__set_data("sm45bl set origin fail");
-                    return;
-                }
-            }
-            catch (const std::exception &e)
-            {
-                LERROR("Set sm45bl origin service: The id is not number");
-                _return.code = -3;
-                _return.__set_data("The id is not number");
-                return;
-            }
-        }
-        else if (request.command == "sm45bl_enable_torque")
-        {
-            auto sm45bls = hr::device::DeviceFactory::GetSm45Bls();
-
-            try
-            {
-                // 设置空调温度
-                std::vector<std::string> results;
-                // 解析data参数 uint8_t id  uint8_t value
-                boost::split(results, request.data, [](char c)
-                             { return c == ','; });
-                if (results.size() != 2)
-                {
-                    LERROR("Set sm45bl enable torque service: invalid parameters");
-                    // 参数错误
-                    _return.code = -2;
-                    _return.__set_data("invalid parameters");
-                    return;
-                }
-                uint8_t id = atoi(results[0].c_str());
-                int16_t val = atoi(results[1].c_str());
-
-                auto it = sm45bls.find(id);
-                if (it == sm45bls.end())
-                {
-                    LERROR("Set sm45bl enable torque service: The sm45bl is not found");
-                    _return.code = -1;
-                    _return.__set_data("sm45bl is not found");
-                    return;
-                }
-                auto [valid, code] = (it->second)->EnableTorque(val);
-                if (!valid)
-                {
-                    LERROR("Set sm45bl enable torque service: RunToAngle failed: code: {}", code);
-                    _return.code = code;
-                    _return.__set_data("sm45bl set enable torque fail");
-                    return;
-                }
-            }
-            catch (const std::exception &e)
-            {
-                LERROR("Set sm45bl enable torque service: The angle is not number");
-                _return.code = -3;
-                _return.__set_data("The enable torque is not number");
-                return;
-            }
-        }
-        // else if (request.command == "query_hand_to_origin_method")
-        // {
-        //     try
-        //     {
-        //         std::string result{};
-        //         uint32_t retry_count = 5;
-        //         auto r = hr::action::ActionSetPos::ArmToOriginCheck(result);
-        //         for (uint32_t retry_num = 0; retry_num <= retry_count; ++retry_num)
-        //         {
-        //             if (r.first == 0)
-        //             {
-        //                 break; // 成功则退出循环
-        //             }
-        //             if (retry_num < retry_count)
-        //             {
-        //                 std::this_thread::sleep_for(std::chrono::milliseconds(20));
-        //                 r = hr::action::ActionSetPos::ArmToOriginCheck(result);
-        //                 // 继续
-        //                 continue;
-        //             }
-        //             // 达到重试次数限制后退出循环
-        //             break;
-        //         }
-        //         LINFO("FUN:{} LINE:{} ArmToOriginCheck result:{}", __FUNCTION__, __LINE__, result);
-        //         _return.code = r.first;
-        //         // 获取当前时间戳
-        //         _return.__set_data(result);
-        //     }
-        //     catch (const std::exception &e)
-        //     {
-        //         _return.code = -7;
-        //         _return.__set_data("query hand to origin method failed");
-        //     }
-        //     return;
-        // }
         else if (request.command == "set_battery_storage_cycle")
         {
 

@@ -211,6 +211,39 @@ struct UavCalibration{
     7: i64 ts
 }
 
+// 对应 hr::robot::RobotPose
+struct RobotArmPose{
+    1: i64 timestamp
+    2: list<double> joint_positions   // j1..j6
+    3: list<double> tcp_pose          // x,y,z,rx,ry,rz
+}
+
+// 对应 hr::robot::ActiveTaskSnapshot
+// status: 0 None, 1 Pending, 2 Running, 3 Completed, 4 Failed, 5 Unspecified
+struct RobotArmActiveTask{
+    1: bool has_active
+    2: string task_id
+    3: i32 status
+    4: string path
+    5: string message
+    6: i32 robot_task_error
+}
+
+// 对应 hr::robot::RobotStateSnapshot（机巢侧机械臂状态缓存）
+// robot_mode: -2 Unknown .. 9 WaitingCalibration（与 RobotMode 枚举一致）
+struct RobotArmStatus{
+    1: i32 code
+    2: bool is_valid                  // snapshot.valid
+    3: i64 updated_ms
+    4: bool has_pose
+    5: RobotArmPose pose
+    6: bool has_robot_mode
+    7: i32 robot_mode
+    8: bool has_task_status
+    9: string task_status             // dashboard Playing/Paused/Stopped 等
+    10: RobotArmActiveTask active_task
+}
+
 // 设备状态响应
 struct DeviceStatusRsponse{
     1: i32 code                         // 状态码
@@ -230,6 +263,7 @@ struct DeviceStatusRsponse{
     15: HandOrigin hand_origin            // 机械手回原点方式
     16: UavCalibration y_calibration     // y 校准值
     17: UavCalibration z_calibration     // Z 校准值
+    18: RobotArmStatus robot_arm_status // 机械臂状态
 }
 
 
