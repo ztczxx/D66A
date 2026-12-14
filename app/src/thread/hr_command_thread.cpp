@@ -222,7 +222,7 @@ public:
                     robot_arm_status.__set_active_task(active_task);
                 }
 
-                _return.__set_robot_arm_status(robot_arm_status);
+            _return.__set_robot_arm_status(robot_arm_status);
             }
             LDEBUG("Rpc service DeviceStatus");
             auto cache = hr::store::StoreFactory::GetCache();

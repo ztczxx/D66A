@@ -129,6 +129,6 @@ if(BUILD_PYTHON)
 endif()
 
 # Create the uninstall target
-# add_custom_target(uninstall "${CMAKE_COMMAND}" -P "${PROJECT_SOURCE_DIR}/build/cmake/uninstall.cmake")
+add_custom_target(uninstall "${CMAKE_COMMAND}" -P "${PROJECT_SOURCE_DIR}/build/cmake/uninstall.cmake")
 
 PRINT_CONFIG_SUMMARY()

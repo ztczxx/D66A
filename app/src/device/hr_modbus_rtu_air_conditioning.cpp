@@ -67,18 +67,18 @@ namespace hr::device
         {
             return result;
         }
-        uint16_t buf[10] = {0};
+        uint16_t buf[3] = {0};
 
-        result = _modbus_rtu_ptr->ReadMultipleRegisters(0x0000, 7, buf, timeout);
+        result = _modbus_rtu_ptr->ReadMultipleRegisters(0x100, 3, buf, timeout);
 
         if (!result.first)
         {
             return result;
         }
 
-        status.cabinet_temperature = buf[6];
-        status.freezing_point = buf[0];
-        status.humidity = 0;
+        status.cabinet_temperature = buf[0];
+        status.freezing_point = buf[1];
+        status.humidity = buf[2];
 
         return result;
     }
@@ -159,28 +159,27 @@ namespace hr::device
         {
             return result;
         }
-        // // 获得Tc 温度回差　地址　　0x404
-        // uint16_t buf[1] = {0};
-        // result = _modbus_rtu_ptr->ReadMultipleRegisters(0x404, 1, buf, timeout);
-        // if (!result.first)
-        // {
-        //     return result;
-        // }
-        // differential = buf[0];
-        differential = 0;
+        // 获得Tc 温度回差　地址　　0x404
+        uint16_t buf[1] = {0};
+        result = _modbus_rtu_ptr->ReadMultipleRegisters(0x404, 1, buf, timeout);
+        if (!result.first)
+        {
+            return result;
+        }
+        differential = buf[0];
         return result;
     }
 
-    std::pair<bool, int> ModbusRtuAirConditioning::ReadUs(uint16_t &us)
-    {
+    std::pair<bool, int> ModbusRtuAirConditioning::ReadUs(uint16_t &us){
         std::lock_guard<std::mutex> lck(*_modbus_rtu_ptr->GetMutex());
         std::pair<bool, int> result = _SetSlaveAddress();
         if (!result.first)
         {
             return result;
         }
+        // 获得Tc 温度回差　地址　　0x404
         uint16_t buf[1] = {0};
-        result = _modbus_rtu_ptr->ReadMultipleRegisters(0x500 + 0x1a, 1, buf, timeout);
+        result = _modbus_rtu_ptr->ReadMultipleRegisters(0x408, 1, buf, timeout);
         if (!result.first)
         {
             return result;
@@ -310,7 +309,7 @@ namespace hr::device
         // buf[0] = temperature * 10;
         // buf[1] = tmp_point * 10;
 
-        return _modbus_rtu_ptr->WriteSingleRegister(0x500 + 0x1a, temperature, timeout);
+        return _modbus_rtu_ptr->WriteSingleRegister(0x408, temperature * 10, timeout);
     }
 
     std::pair<bool, int> ModbusRtuAirConditioning::SetHeatingTemperatureEnd(uint16_t temperature, uint16_t differential)
@@ -333,7 +332,7 @@ namespace hr::device
         // buf[0] = temperature * 10;
         // buf[1] = tmp_point * 10;
 
-        return _modbus_rtu_ptr->WriteSingleRegister(0x500 + 0x1b, (temperature + differential), timeout);
+        return _modbus_rtu_ptr->WriteSingleRegister(0x409, (temperature + differential) * 10, timeout);
     }
 
     std::pair<bool, int> ModbusRtuAirConditioning::ReadTemperatureSetting(TemperatureSetting &setting)
@@ -345,29 +344,22 @@ namespace hr::device
             return result;
         }
         uint16_t buf[11] = {0};
-        result = _modbus_rtu_ptr->ReadMultipleRegisters(0x400, 1, buf, timeout);
+        result = _modbus_rtu_ptr->ReadMultipleRegisters(0x400, 11, buf, timeout);
         if (!result.first)
         {
             return result;
         }
-
         setting.TS = buf[0];
-        result = _modbus_rtu_ptr->ReadMultipleRegisters(0x500 + 0x1a, 2, buf, timeout);
-        if (!result.first)
-        {
-            return result;
-        }
-
-        setting.TB = 0; // buf[1];
-        setting.T1 = 0; // buf[2];
-        setting.T2 = 0; // buf[3];
-        setting.TC = 0; // 5;//buf[4];
-        setting.C0 = 0; // buf[5];
-        setting.TA = 0; // buf[6];
-        setting.DS = 0; // buf[7];
-        setting.US = buf[0];
-        setting.UD = buf[1];
-        setting.T0 = 0; // buf[10];
+        setting.TB = buf[1];
+        setting.T1 = buf[2];
+        setting.T2 = buf[3];
+        setting.TC = 5;//buf[4];
+        setting.C0 = buf[5];
+        setting.TA = buf[6];
+        setting.DS = buf[7];
+        setting.US = buf[8];
+        setting.UD = buf[9];
+        setting.T0 = buf[10];
         setting.cooling_temperature = 11;
         setting.heating_temperature = 12;
         return result;

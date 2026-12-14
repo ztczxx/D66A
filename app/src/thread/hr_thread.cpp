@@ -37,8 +37,10 @@ namespace hr::thread
             }
             _threads.emplace("ServoMonitor(" + s.first + ")", std::thread([&s]()
                                                                           { return SerialModbusServoMonitor(s.first); }));
-            _threads.emplace("SM45BLMonitor(" + s.first + ")", std::thread([&s]()
-                                                                           { return SerialModbusSm45blMonitor(s.first); }));
+            // _threads.emplace("SM45BLMonitor(" + s.first + ")", std::thread([&s]()
+            //                                                                { return SerialModbusSm45blMonitor(s.first); }));
+
+
         }
         LDEBUG("Create ServoMonitor thread success");
 

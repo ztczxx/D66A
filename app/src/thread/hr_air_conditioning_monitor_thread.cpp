@@ -15,20 +15,25 @@ namespace hr::thread
         auto cache = hr::store::StoreFactory::GetCache();
         while (true)
         {
-
+            std::cerr << "<<<<<<<<<<<<<<<<<<<<<<<<<AIR>>>>>>>>>>>>>>>>>>>>>>>>>" << std::endl;
+            std::cout << "AIR_RESULE Setting" << 11 << std::endl;
             usleep(100 * 1000);
             for (auto &[name, air_conditioning] : air_conditionings)
             {
+
+               
 
                 retry_count = 0;
                 hr::device::AirConditioning::Status status; // 空调状态
             RETRY_STATUS:
                 auto result = air_conditioning->ReadStatus(status);
+                std::cout << "AIR_RESULE Status" << result.second << std::endl;
                 if (!result.first)
                 {
                     if (retry_count++ < 5)
                     {
-                        usleep(50 * 1000);
+                        usleep(200 * 1000);
+                        usleep(retry_count * 200 * 1000);
                         goto RETRY_STATUS;
                     }
                     continue;
@@ -38,11 +43,13 @@ namespace hr::thread
                 hr::store::Cache::AirTemperatureSetting air_temperature_setting;
                 hr::device::AirConditioning::TemperatureSetting temperature_setting;
                 result = air_conditioning->ReadTemperatureSetting(temperature_setting);
+                std::cout << "AIR_RESULE Setting" << result.second << std::endl;
                 if (!result.first)
                 {
                     if (retry_count++ < 5)
                     {
-                        usleep(50 * 1000);
+                        usleep(200 * 1000);
+                        usleep(retry_count * 200 * 1000);
                         goto RETRY_SETTING;
                     }
                     continue;
@@ -57,20 +64,17 @@ namespace hr::thread
                 air_temperature_setting.DS = temperature_setting.DS;
                 air_temperature_setting.US = temperature_setting.US;
                 air_temperature_setting.UD = temperature_setting.UD;
-                air_temperature_setting.cooling_temperature = temperature_setting.TS / 10;
-                air_temperature_setting.heating_temperature = (temperature_setting.US);
+                air_temperature_setting.cooling_temperature = temperature_setting.TS; //(temperature_setting.TS + temperature_setting.TC) / 10 + 1;
+                air_temperature_setting.heating_temperature = (temperature_setting.US / 10);
                 air_temperature_setting.cabinet_temperature = status.cabinet_temperature / 10;
-                air_temperature_setting.freezing_point = status.freezing_point;
-                air_temperature_setting.humidity = 0;
+                air_temperature_setting.freezing_point = status.freezing_point / 10;
+                air_temperature_setting.humidity = status.humidity / 10;
                 air_temperature_setting.ts = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
 
                 // // 读取报警信息
                 // result = air_conditioning->ReadAlarm(alarm);
-                cache->SetAirConditioning(air_temperature_setting, 10000);
+                cache->SetAirConditioning(air_temperature_setting, 20000);
             }
-
-            sleep(2);
-
             // std::this_thread::sleep_for(std::chrono::milliseconds(500));
             // result = air_conditioning->ReadTargetTemperature(temperature);
             // if (!result.first)
