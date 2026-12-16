@@ -408,6 +408,12 @@ namespace hr::action
         // 等电池夹爪夹紧电池（走力矩）
         std::pair<int, std::string> WaitBatteryGripperClamp(std::string param, uint64_t timeout) const;
 
+        // 左平台是否在接机或收桨叶位置？
+        std::pair<int, std::string> WaitAPlatformToWaitUavOrTop(std::string param, uint64_t timeout) const;
+
+        // 右平台是否在接机或收桨叶位置？
+        std::pair<int, std::string> WaitBPlatformToWaitUavOrTop(std::string param, uint64_t timeout) const;
+
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         // ========== 等IO：顶盖单元 ==========
         // 等左顶盖原点反馈

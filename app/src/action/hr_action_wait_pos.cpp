@@ -551,6 +551,32 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
+    // 左平台是否在接机或收桨叶位置？
+    std::pair<int, std::string> ActionSetPos::WaitAPlatformToWaitUavOrTop(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.aliftcolumn_id;
+        int32_t realposition;
+        int32_t position = uav_config_.lifter_a.platform_pos;
+        int32_t position2 = uav_config_.lifter_a.platform_top_pos;
+        uint16_t tolerance = uav_config_.aliftcolumn_tolerance;
+        int ret = hr::device::ServoUtil::GetRealtimePosition(id, realposition, uav_config_.retry_count, timeout,
+                                                             signal);
+        if (ret != 0) {
+            LINFO("FUN {} L {} 左平台位置获取失败 ret{}", __FUNCTION__, __LINE__, ret);
+            return std::make_pair(ret, std::string());
+        }
+
+        LINFO("id {}  realposition {} position {} position2 {} tolerance {}", id, realposition, position, position2,
+              tolerance);
+        if ((abs(realposition - position) < tolerance) || (abs(realposition - position2) < tolerance)) {
+            LINFO("FUN {} L {} 左平台在接机或收桨叶位置", __FUNCTION__, __LINE__);
+            return std::make_pair(0, std::string());
+        } else {
+            LINFO("FUN {} L {} 左平台不在接机或收桨叶位置 ", __FUNCTION__, __LINE__);
+            return std::make_pair(hr::error::HR_OUT_POSITION_CODE, std::string());
+        }
+        return std::make_pair(hr::error::HR_OUT_POSITION_CODE, std::string());
+    }
+
     // 等左升降平台到收桨叶位置
     std::pair<int, std::string> ActionSetPos::WaitALeftPlatformToTop(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.aliftcolumn_id;
@@ -719,6 +745,32 @@ namespace hr::action
                                                            signal);
         LINFO("FUN {} L {} 等无人机A后勾手勾住 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
+    }
+
+    // 右平台是否在接机或收桨叶位置？
+    std::pair<int, std::string> ActionSetPos::WaitBPlatformToWaitUavOrTop(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.bliftcolumn_id;
+        int32_t realposition;
+        int32_t position = uav_config_.lifter_b.platform_pos;
+        int32_t position2 = uav_config_.lifter_b.platform_top_pos;
+        uint16_t tolerance = uav_config_.bliftcolumn_tolerance;
+        int ret = hr::device::ServoUtil::GetRealtimePosition(id, realposition, uav_config_.retry_count, timeout,
+                                                             signal);
+        if (ret != 0) {
+            LINFO("FUN {} L {} 右平台位置获取失败 ret{}", __FUNCTION__, __LINE__, ret);
+            return std::make_pair(ret, std::string());
+        }
+
+        LINFO("id {}  realposition {} position {} position2 {} tolerance {}", id, realposition, position, position2,
+              tolerance);
+        if ((abs(realposition - position) < tolerance) || (abs(realposition - position2) < tolerance)) {
+            LINFO("FUN {} L {} 右平台在接机或收桨叶位置", __FUNCTION__, __LINE__);
+            return std::make_pair(0, std::string());
+        } else {
+            LINFO("FUN {} L {} 右平台不在接机或收桨叶位置 ", __FUNCTION__, __LINE__);
+            return std::make_pair(hr::error::HR_OUT_POSITION_CODE, std::string());
+        }
+        return std::make_pair(hr::error::HR_OUT_POSITION_CODE, std::string());
     }
 
     // 等右升降平台到收桨叶位置
@@ -942,5 +994,4 @@ namespace hr::action
         LINFO("FUN {} L {} 等电池夹爪夹紧电池 结束结果为 {}", __FUNCTION__, __LINE__, ret);
         return std::make_pair(ret, std::string());
     }
-
 }

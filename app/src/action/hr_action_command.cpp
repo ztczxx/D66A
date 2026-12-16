@@ -340,6 +340,9 @@ namespace hr::action {
                 return action_instance_ptr->WaitBRightUavRightHookHandToOrigin(param, timeout);
             };
             // 等：左升降机构位置
+            cmd_map["WaitAPlatformToWaitUavOrTop"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitAPlatformToWaitUavOrTop(param, timeout);
+            };
             cmd_map["WaitALeftPlatformToTop"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitALeftPlatformToTop(param, timeout);
             };
@@ -371,6 +374,9 @@ namespace hr::action {
                 return action_instance_ptr->WaitALeftUavRightHookHandAction(param, timeout);
             };
             // 等：右升降机构位置
+            cmd_map["WaitBPlatformToWaitUavOrTop"] = [](std::string param, uint64_t timeout) {
+                return action_instance_ptr->WaitBPlatformToWaitUavOrTop(param, timeout);
+            };
             cmd_map["WaitBRightPlatformToTop"] = [](std::string param, uint64_t timeout) {
                 return action_instance_ptr->WaitBRightPlatformToTop(param, timeout);
             };

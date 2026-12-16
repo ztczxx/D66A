@@ -72,8 +72,10 @@ add_subdirectory(libs/libzmq-4.3.5 EXCLUDE_FROM_ALL)
 set(CPPZMQ_BUILD_TESTS OFF CACHE BOOL "关闭 tests" FORCE)
 add_subdirectory(libs/cppzmq-4.11.0 EXCLUDE_FROM_ALL)
 
-# 添加hiredis子目录
+# 添加hiredis子目录（静态库链进 redis++ .so 时必须 -fPIC）
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_subdirectory(libs/hiredis-1.3.0 EXCLUDE_FROM_ALL)
+set_target_properties(hiredis PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 # 设置hiredis变量，供redis-plus-plus查找
 set(HIREDIS_HEADER ${CMAKE_CURRENT_SOURCE_DIR}/libs CACHE PATH "hiredis header path" FORCE)
