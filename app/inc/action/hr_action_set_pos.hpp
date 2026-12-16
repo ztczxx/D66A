@@ -479,5 +479,11 @@ namespace hr::action
         // 等电池夹爪内无电池反馈
         std::pair<int, std::string> WaitBatteryGripperNoClampFeedback(std::string param, uint64_t timeout) const;
 
+        // 等飞机电池杆检测反馈（有）
+        std::pair<int, std::string> WaitAircraftBattPoleDetectFeedback(std::string param, uint64_t timeout) const;
+
+        // 等没有飞机电池杆检测反馈
+        std::pair<int, std::string> WaitNoAircraftBattPoleDetectFeedback(std::string param, uint64_t timeout) const;
+
     };
 }

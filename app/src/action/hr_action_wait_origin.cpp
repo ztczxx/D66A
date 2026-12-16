@@ -245,4 +245,24 @@ namespace hr::action {
         return std::make_pair(ret, std::string());
     }
 
+    // 等飞机电池杆检测反馈（有）
+    std::pair<int, std::string> ActionSetPos::WaitAircraftBattPoleDetectFeedback(std::string param, uint64_t timeout) const {
+        bool value = false; // 期望io
+        // io默认高电位
+        int ret = hr::device::ControlBoardUtil::WaitDI("AircraftBattPoleDetectFeedback", value, uav_config_.retry_count,
+                                                       timeout, signal);
+        PRINTF_WAIT_ORIGIN("等飞机电池杆检测反馈", ret);
+        return std::make_pair(ret, std::string());
+    }
+
+    // 等没有飞机电池杆检测反馈
+    std::pair<int, std::string> ActionSetPos::WaitNoAircraftBattPoleDetectFeedback(std::string param, uint64_t timeout) const {
+        bool value = true; // 期望io
+        // io默认高电位
+        int ret = hr::device::ControlBoardUtil::WaitDI("AircraftBattPoleDetectFeedback", value, uav_config_.retry_count,
+                                                       timeout, signal);
+        PRINTF_WAIT_ORIGIN("等没有飞机电池杆检测反馈", ret);
+        return std::make_pair(ret, std::string());
+    }
+
 }

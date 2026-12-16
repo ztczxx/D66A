@@ -38,10 +38,30 @@ set(ZLIB_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/libs/zlib-1.3.1)
 
 add_subdirectory(libs/boost-1.89.0 EXCLUDE_FROM_ALL)
 
-# 设置 Boost 相关变量
+# 设置 Boost 相关变量（须指向含 boost/ 的根目录，供 thrift 找头文件）
 set(BOOST_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/libs/boost-1.89.0")
-set(Boost_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libs/boost-1.89.0/libs/config/include")
+set(Boost_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/libs/boost-1.89.0")
+set(Boost_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/libs/boost-1.89.0")
 set(Boost_FOUND TRUE)
+
+# Thrift 选项必须在 add_subdirectory(thrift) 之前
+set(BUILD_TESTING OFF CACHE BOOL "Disable Thrift tests" FORCE)
+set(BUILD_COMPILER ON CACHE BOOL "Enable Thrift compiler build" FORCE)
+set(BUILD_TUTORIALS OFF CACHE BOOL "Disable Thrift tutorials" FORCE)
+set(BUILD_C_GLIB OFF CACHE BOOL "Disable C GLib build" FORCE)
+set(BUILD_JAVA OFF CACHE BOOL "Disable Java build" FORCE)
+set(BUILD_JAVASCRIPT OFF CACHE BOOL "Disable JavaScript build" FORCE)
+set(BUILD_KOTLIN OFF CACHE BOOL "Disable Kotlin build" FORCE)
+set(BUILD_NODEJS OFF CACHE BOOL "Disable NodeJS build" FORCE)
+set(BUILD_PYTHON OFF CACHE BOOL "Disable Python build" FORCE)
+set(WITH_TESTS OFF CACHE BOOL "Disable Thrift tests" FORCE)
+set(WITH_QT5 OFF CACHE BOOL "Disable Qt5 support" FORCE)
+set(WITH_ZLIB OFF CACHE BOOL "Disable zlib support" FORCE)
+set(WITH_OPENSSL OFF CACHE BOOL "Disable OpenSSL support" FORCE)
+set(WITH_LIBEVENT OFF CACHE BOOL "Disable libevent support" FORCE)
+set(BUILD_CPP ON CACHE BOOL "Enable C++ library build" FORCE)
+
+add_subdirectory(libs/thrift-0.22.0 EXCLUDE_FROM_ALL)
 
 add_subdirectory(libs/yaml-cpp-0.8.0 EXCLUDE_FROM_ALL)
 add_subdirectory(libs/spdlog-1.15.3 EXCLUDE_FROM_ALL)
@@ -109,28 +129,6 @@ include_directories(
 
 
 
-# 添加 Thrift 主目录而不是 lib/cpp 子目录
-add_subdirectory(libs/thrift-0.22.0 EXCLUDE_FROM_ALL)
-
-
-# Configure Thrift properly - add main Thrift directory instead of just lib/cpp
-set(BUILD_TESTING OFF CACHE BOOL "Disable Thrift tests" FORCE)
-set(BUILD_COMPILER ON CACHE BOOL "Enable Thrift compiler build" FORCE)
-set(BUILD_TUTORIALS OFF CACHE BOOL "Disable Thrift tutorials" FORCE)
-set(BUILD_C_GLIB OFF CACHE BOOL "Disable C GLib build" FORCE)
-set(BUILD_JAVA OFF CACHE BOOL "Disable Java build" FORCE)
-set(BUILD_JAVASCRIPT OFF CACHE BOOL "Disable JavaScript build" FORCE)
-set(BUILD_KOTLIN OFF CACHE BOOL "Disable Kotlin build" FORCE)
-set(BUILD_NODEJS OFF CACHE BOOL "Disable NodeJS build" FORCE)
-set(BUILD_PYTHON OFF CACHE BOOL "Disable Python build" FORCE)
-set(WITH_TESTS OFF CACHE BOOL "Disable Thrift tests" FORCE)
-set(WITH_QT5 OFF CACHE BOOL "Disable Qt5 support" FORCE)
-set(WITH_ZLIB OFF CACHE BOOL "Disable zlib support" FORCE)
-set(WITH_OPENSSL OFF CACHE BOOL "Disable OpenSSL support" FORCE)
-set(WITH_LIBEVENT OFF CACHE BOOL "Disable libevent support" FORCE)
-
-# Enable only C++ library build
-set(BUILD_CPP ON CACHE BOOL "Enable C++ library build" FORCE)
 
 
 set(THRIFT_INCLUDE_DIR 
