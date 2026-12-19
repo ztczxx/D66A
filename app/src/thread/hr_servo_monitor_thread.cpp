@@ -92,6 +92,8 @@ namespace hr::thread
                     LERROR("Servo " + std::to_string(id) + " GetRealtimeTorque failed Error:(" + modbus_strerror(res) + ")");
                     continue;
                 }
+                LINFO("FUN {} L {} Servo {} GetRealtimeTorque {}", __FUNCTION__, __LINE__, id, servo_status.torque);
+
                 hr::store::StoreFactory::GetCache()->SetServoWorkCount(id, true);
                 std::this_thread::sleep_for(std::chrono::milliseconds(5));
                 LDEBUG("Servo " + std::to_string(id) + " GetDi");

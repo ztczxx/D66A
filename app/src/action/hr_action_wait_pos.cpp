@@ -978,6 +978,23 @@ namespace hr::action
         return std::make_pair(ret, std::string());
     }
 
+    // 等电池夹爪到关卡扣闭合点（走位置）
+    std::pair<int, std::string> ActionSetPos::WaitBatteryGripperToHandleClose(std::string param, uint64_t timeout) const {
+        uint16_t id = uav_config_.battery_gripper_id;
+        int32_t position = uav_config_.battery_gripper.handle_close_pos;
+        uint16_t tolerance = uav_config_.battery_gripper_tolerance;
+        LINFO("id {} position {} tolerance {}", id, position, tolerance);
+        LINFO("FUN {} L {} 等电池夹爪到关卡扣闭合点 位置{}", __FUNCTION__, __LINE__, position);
+        int ret = hr::device::ServoUtil::WaitServoPosition(id,
+                                                           position,
+                                                           tolerance,
+                                                           uav_config_.retry_count,
+                                                           timeout,
+                                                           signal);
+        LINFO("FUN {} L {} 等电池夹爪到关卡扣闭合点 结束结果为 {}", __FUNCTION__, __LINE__, ret);
+        return std::make_pair(ret, std::string());
+    }
+
     // 等电池夹爪夹紧电池（走力矩）
     std::pair<int, std::string> ActionSetPos::WaitBatteryGripperClamp(std::string param, uint64_t timeout) const {
         uint16_t id = uav_config_.battery_gripper_id;

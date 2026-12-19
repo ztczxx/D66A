@@ -61,6 +61,7 @@ namespace hr::config {
         struct BatteryGripperPos {
             int32_t open_pos; // 张开位置（即原点）
             int32_t near_pos; // 夹到电池附近位置（走位置）
+            int32_t handle_close_pos; // 关卡扣闭合点（走位置）
             int16_t clamp_torque; // 夹紧力矩（走力矩，单位%，范围 -100~100）
         }; // 电池夹爪相关
 

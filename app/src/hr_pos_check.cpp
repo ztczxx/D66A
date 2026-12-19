@@ -300,6 +300,10 @@ namespace hr
             key = "servo_pos:battery_gripper_near";
             value = IsPosition(uav_config.battery_gripper.near_pos, position, uav_config.battery_gripper_tolerance) ? "1" : "0";
             cache->Set(key, value, timeout_ms);
+            // 关卡扣闭合点
+            key = "servo_pos:battery_gripper_handle_close";
+            value = IsPosition(uav_config.battery_gripper.handle_close_pos, position, uav_config.battery_gripper_tolerance) ? "1" : "0";
+            cache->Set(key, value, timeout_ms);
 
             // 机械臂左右 pickupB（读 RobotStateCache TCP，随夹爪监控一起刷新上报）
             {

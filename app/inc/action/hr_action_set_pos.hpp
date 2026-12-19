@@ -182,6 +182,9 @@ namespace hr::action
         // 电池夹爪到电池附近（走位置）
         std::pair<int, std::string> BatteryGripperToNear(std::string param, uint64_t timeout) const;
 
+        // 电池夹爪到关卡扣闭合点（走位置）
+        std::pair<int, std::string> BatteryGripperToHandleClose(std::string param, uint64_t timeout) const;
+
         // 电池夹爪夹紧电池（走力矩）
         std::pair<int, std::string> BatteryGripperClamp(std::string param, uint64_t timeout) const;
 
@@ -404,6 +407,9 @@ namespace hr::action
 
         // 等电池夹爪到电池附近（走位置）
         std::pair<int, std::string> WaitBatteryGripperToNear(std::string param, uint64_t timeout) const;
+
+        // 等电池夹爪到关卡扣闭合点（走位置）
+        std::pair<int, std::string> WaitBatteryGripperToHandleClose(std::string param, uint64_t timeout) const;
 
         // 等电池夹爪夹紧电池（走力矩）
         std::pair<int, std::string> WaitBatteryGripperClamp(std::string param, uint64_t timeout) const;

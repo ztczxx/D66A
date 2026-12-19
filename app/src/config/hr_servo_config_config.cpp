@@ -135,6 +135,8 @@ namespace hr::config
             // 张开位置（即原点）
             near_pos : battery_gripper["near_pos"].as<int32_t>(),
             // 夹到电池附近位置（走位置）
+            handle_close_pos : battery_gripper["handle_close_pos"].as<int32_t>(),
+            // 关卡扣闭合点（走位置）
             clamp_torque : battery_gripper["clamp_torque"].as<int16_t>(),
             // 夹紧力矩（走力矩，单位%，范围 -100~100）
         };
