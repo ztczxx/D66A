@@ -1,11 +1,13 @@
 #include "hr_action_robot.hpp"
 
 #include "hr_config.hpp"
+#include "hr_control_board_util.hpp"
 #include "hr_error.hpp"
 #include "hr_robot_logger.hpp"
 #include "hr_robot_state_cache.hpp"
 #include "hr_robot_zmq_client.hpp"
 #include "hr_servo_config_config.hpp"
+#include "hr_store.hpp"
 
 #include <array>
 #include <cctype>
@@ -56,6 +58,47 @@ namespace hr::action
             return mode == hr::robot::RobotMode::PowerOff ||
                    mode == hr::robot::RobotMode::Idle ||
                    mode == hr::robot::RobotMode::Running;
+        }
+
+        // 急停 DI：本口电平与常见 WaitDI 相反；监控缓存已取反，故 cache '0' = 急停。
+        // 只返错，不 ClearActiveTask / 不停机械臂任务。
+        constexpr const char *kEmergencyStopPort = "EmergencyStopFeedback";
+
+        bool IsEmergencyStopActive()
+        {
+            auto board_cfg = hr::config::ConfigFactory::GetControlBoard();
+            if (board_cfg)
+            {
+                const auto &ports = board_cfg->DiscreteInputs().ports;
+                const auto it = ports.find(kEmergencyStopPort);
+                if (it != ports.end())
+                {
+                    auto cache = hr::store::StoreFactory::GetCache();
+                    auto [di_ptr, code] = cache->Get("digital_input");
+                    if (code >= 0 && di_ptr != nullptr)
+                    {
+                        const size_t idx = it->second.index;
+                        if (idx < di_ptr->size())
+                        {
+                            return (*di_ptr)[idx] == '0';
+                        }
+                    }
+                }
+            }
+
+            bool value = false;
+            const int ret = hr::device::ControlBoardUtil::ReadDI(kEmergencyStopPort, value, 1);
+            if (ret != 0)
+            {
+                return false;
+            }
+            return value == true;
+        }
+
+        std::pair<int, std::string> EmergencyStopError(const char *where)
+        {
+            LERROR("FUN {} 检测到急停传感器 EmergencyStopFeedback", where);
+            return {hr::error::HR_STOP_SIGNAL_CODE, "emergency stop feedback"};
         }
 
         constexpr double kDiArrayEps = 1e-8;
@@ -194,6 +237,11 @@ namespace hr::action
             return {ready_rc, ready_msg};
         }
 
+        if (IsEmergencyStopActive())
+        {
+            return EmergencyStopError(__FUNCTION__);
+        }
+
         // 下发前读监控缓存：三道门都过才 Execute，否则直接失败（不轮询）
         auto snap = hr::robot::RobotStateCache::Instance().GetState();
         // 监控还没拉到有效状态（未连上 / 连续查询失败被清空）
@@ -225,6 +273,11 @@ namespace hr::action
             LERROR("FUN {} task_status not allowed status={}", __FUNCTION__,
                    snap.task_status.has_value() ? *snap.task_status : "unset");
             return {hr::error::HR_ROBOT_TASK_STATUS_NOT_ALLOWED, "robot task_status not allowed"};
+        }
+
+        if (IsEmergencyStopActive())
+        {
+            return EmergencyStopError(__FUNCTION__);
         }
 
         // 任务号带毫秒时间戳，避免和上一次重名
@@ -417,6 +470,11 @@ namespace hr::action
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
         for (;;)
         {
+            if (IsEmergencyStopActive())
+            {
+                return EmergencyStopError(__FUNCTION__);
+            }
+
             auto snap = hr::robot::RobotStateCache::Instance().GetState();
             if (snap.valid)
             {
@@ -1514,6 +1572,11 @@ namespace hr::action
 
         for (;;)
         {
+            if (IsEmergencyStopActive())
+            {
+                return EmergencyStopError(__FUNCTION__);
+            }
+
             auto snap = hr::robot::RobotStateCache::Instance().GetState();
             if (snap.valid)
             {
@@ -1580,6 +1643,11 @@ namespace hr::action
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
         for (;;)
         {
+            if (IsEmergencyStopActive())
+            {
+                return EmergencyStopError(__FUNCTION__);
+            }
+
             auto snap = hr::robot::RobotStateCache::Instance().GetState();
             // 在线：状态缓存有效；无 Pending/Running；程序已停；位姿在安全点误差内
             if (snap.valid)
@@ -1752,6 +1820,11 @@ namespace hr::action
         const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeout);
         for (;;)
         {
+            if (IsEmergencyStopActive())
+            {
+                return EmergencyStopError(__FUNCTION__);
+            }
+
             auto snap = hr::robot::RobotStateCache::Instance().GetState();
             if (snap.valid)
             {
