@@ -564,3 +564,9 @@ robot_tolerance_joint:
   j4_tolerance: 0.01
   j5_tolerance: 0.01
   j6_tolerance: 0.01
+
+# 回准备点 pickupB 安全窗（米）：相对左右 pickupB 只比 xyz
+safe_return_pickup_b:
+  x_tolerance: 0.20  # x ±200mm
+  y_tolerance: 0.20  # y ±200mm
+  z_tolerance: 0.05  # z ±50mm

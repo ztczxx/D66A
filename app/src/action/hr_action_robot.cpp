@@ -171,16 +171,15 @@ namespace hr::action
                    std::fabs(p[5] - target.rz) <= tol.rz_tolerance;
         }
 
-        // 回原点安全窗：相对 pickup B 仅比 xyz（米，xy±200mm、z±50mm）
+        // 回原点安全窗：相对 pickup B 仅比 xyz，范围来自 servo_config.yaml safe_return_pickup_b
         bool WithinPickupBSafeOriginXyz(const hr::robot::RobotPose &pose,
-                                        const hr::config::ServoConfig::robot_pos_cartesian &target)
+                                        const hr::config::ServoConfig::robot_pos_cartesian &target,
+                                        const hr::config::ServoConfig::safe_return_pickup_b &tol)
         {
-            constexpr double kXyTol = 0.20;
-            constexpr double kZTol = 0.05;
             const auto &p = pose.tcp_pose;
-            return std::fabs(p[0] - target.x) <= kXyTol &&
-                   std::fabs(p[1] - target.y) <= kXyTol &&
-                   std::fabs(p[2] - target.z) <= kZTol;
+            return std::fabs(p[0] - target.x) <= tol.x_tolerance &&
+                   std::fabs(p[1] - target.y) <= tol.y_tolerance &&
+                   std::fabs(p[2] - target.z) <= tol.z_tolerance;
         }
 
         bool FindCartesianTargetByVariable(const hr::config::ServoConfig::UavConfig &uav,
@@ -1817,12 +1816,13 @@ namespace hr::action
         {
             return false;
         }
+        const auto &uav = servo_cfg->GetUavConfig();
         hr::config::ServoConfig::robot_pos_cartesian target{};
-        if (!FindCartesianTargetByVariable(servo_cfg->GetUavConfig(), "v_pick_up_left_slot_b", target))
+        if (!FindCartesianTargetByVariable(uav, "v_pick_up_left_slot_b", target))
         {
             return false;
         }
-        return WithinPickupBSafeOriginXyz(pose, target);
+        return WithinPickupBSafeOriginXyz(pose, target, uav.safe_return_pickup_b_tol);
     }
 
     bool ActionRobot::IsSafeReturnOriginRightPickupB(const hr::robot::RobotPose &pose)
@@ -1832,12 +1832,13 @@ namespace hr::action
         {
             return false;
         }
+        const auto &uav = servo_cfg->GetUavConfig();
         hr::config::ServoConfig::robot_pos_cartesian target{};
-        if (!FindCartesianTargetByVariable(servo_cfg->GetUavConfig(), "v_pick_up_right_slot_b", target))
+        if (!FindCartesianTargetByVariable(uav, "v_pick_up_right_slot_b", target))
         {
             return false;
         }
-        return WithinPickupBSafeOriginXyz(pose, target);
+        return WithinPickupBSafeOriginXyz(pose, target, uav.safe_return_pickup_b_tol);
     }
 
     std::pair<int, std::string> ActionRobot::CheckSafeReturnOriginLeftPickupB(std::string param, uint64_t timeout)

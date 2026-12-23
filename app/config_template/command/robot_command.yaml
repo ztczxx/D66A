@@ -4406,7 +4406,7 @@ commands:
           timeout: 8000
           fundesc: "等待机械臂任务结束"
 
-  # 先确认夹爪无电池、电池挡杆未触发，再判相对 pickupB 的 xyz 安全窗（xy±200mm、z±50mm），失败返回 212345699；通过后才回准备点
+  # 先确认夹爪无电池、电池挡杆未触发，再判相对 pickupB 的 xyz 安全窗（范围见 servo_config.yaml safe_return_pickup_b），失败返回 212345699；通过后才回准备点
   - command: "CmdToSafeReturnLeftPickupB"
     desc: "安全回左准备点pickupB"
     seq_grp:

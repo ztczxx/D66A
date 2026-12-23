@@ -98,6 +98,11 @@ namespace hr::config {
             float j5_tolerance; // j5轴误差范围
             float j6_tolerance; // j6轴误差范围
         }; // 关节模式误差范围
+        struct safe_return_pickup_b {
+            float x_tolerance; // 相对 pickupB 回准备点 x 安全范围（米）
+            float y_tolerance; // 相对 pickupB 回准备点 y 安全范围（米）
+            float z_tolerance; // 相对 pickupB 回准备点 z 安全范围（米）
+        }; // 回准备点 pickupB 安全窗，仅比 xyz
 
         struct RobotTask {
             int32_t task_id; // 任务id
@@ -165,6 +170,7 @@ namespace hr::config {
             uint16_t battery_gripper_torque_tolerance; // 16 电池夹爪力矩误差（夹紧判定用，≈±%）
             robot_tolerance_cartesian cartesian_tolerance; // 笛卡尔模式误差范围
             robot_tolerance_joint joint_tolerance; // 关节模式误差范围
+            safe_return_pickup_b safe_return_pickup_b_tol; // 回准备点 pickupB 安全窗
 
         };
 

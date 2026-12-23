@@ -256,6 +256,14 @@ namespace hr::config
                 j6_tolerance : tol["j6_tolerance"].as<float>(),
             };
         }
+        {
+            const YAML::Node &tol = node["safe_return_pickup_b"];
+            uav_config_.safe_return_pickup_b_tol = safe_return_pickup_b{
+                x_tolerance : tol["x_tolerance"].as<float>(),
+                y_tolerance : tol["y_tolerance"].as<float>(),
+                z_tolerance : tol["z_tolerance"].as<float>(),
+            };
+        }
 
     }
 }
