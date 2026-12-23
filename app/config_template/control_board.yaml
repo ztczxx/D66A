@@ -1,0 +1,313 @@
+serial_name: serial0
+slave_id: 0x01
+# 离散输入配置
+discrete_inputs:
+  base_address: 0
+  port_count: 64
+  ports:
+    - name: "ACPowerFeedback"
+      index: 0
+      notes: "空调上电反馈"
+      is_enable: true
+    - name: "TopCoverHeatFeedback" 
+      index: 1
+      notes: "顶盖加热反馈"
+      is_enable: true
+    - name: "GroundStationFeedback"
+      index: 3
+      notes: "地面站上电反馈"
+      is_enable: true
+    - name: "ChargingBayRightFeedback"
+      index: 4
+      notes: "右充电仓上电反馈"
+      is_enable: true
+    - name: "ChargingBayLeftFeedback"
+      index: 5
+      notes: "左充电仓上电反馈"
+      is_enable: true
+    - name: "SixAxisMachinePowerFeedback"
+      index: 6
+      notes: "6轴机械手上电反馈"
+      is_enable: true
+    - name: "ServoPowerFeedback"
+      index: 7
+      notes: "伺服供电反馈"
+      is_enable: true
+    - name: "MainsPowerFeedback"
+      index: 8
+      notes: "市电反馈"
+      is_enable: true
+    - name: "LOGOFeedback"
+      index: 9
+      notes: "LOGO字灯开关反馈"
+      is_enable: true
+    - name: "FireExtinguisherFeedback"
+      index: 10
+      notes: "灭火装置喷洒反馈"
+      is_enable: true
+    - name: "StationLightPowerFeedback" 
+      index: 11
+      notes: "站内灯上电反馈"
+      is_enable: true
+    - name: "LongGreenLightPowerFeedback" 
+      index: 12
+      notes: "长条灯绿上电反馈"
+      is_enable: true
+    - name: "LongBlueLightPowerFeedback" 
+      index: 13
+      notes: "长条灯蓝上电反馈"
+      is_enable: true
+    - name: "LongRedLightPowerFeedback" 
+      index: 14
+      notes: "长条灯红上电反馈"
+      is_enable: true
+    - name: "EmergencyStopFeedback" 
+      index: 15
+      notes: "急停反馈"
+      is_enable: true
+# 顶盖单元
+    - name: "TopCoverBOriginFeedback"
+      index: 16
+      notes: "无人机B顶盖原点反馈"
+      is_enable: true
+    - name: "TopCoverAOriginFeedback"
+      index: 17
+      notes: "左顶盖原点反馈"
+      is_enable: true
+    - name: "FrontRearClampOriginFeedback"
+      index: 18
+      notes: "前后井字夹原点反馈"
+      is_enable: true
+    - name: "LeftClampOriginFeedback"
+      index: 19
+      notes: "左井字夹原点反馈"
+      is_enable: true  
+    - name: "RightClampOriginFeedback"
+      index: 20
+      notes: "右井字夹原点反馈"
+      is_enable: true
+# 无人机B升降平台单元
+    - name: "PlatformBOriginFeedback"
+      index: 21
+      notes: "右升降平台原点反馈"
+      is_enable: true
+    - name: "RetractBladeLifterBOriginFeedback"
+      index: 22
+      notes: "无人机B收桨叶升降伺服原点反馈"
+      is_enable: true
+    - name: "RetractBladeRotateBOriginFeedback"
+      index: 23
+      notes: "无人机B收桨叶旋转伺服原点反馈"
+      is_enable: true
+    - name: "FrontHookHandBOriginFeedback"
+      index: 24
+      notes: "无人机B前勾手原点反馈"
+      is_enable: true
+    - name: "BackHookHandBOriginFeedback"
+      index: 25
+      notes: "无人机B后勾手原点反馈"
+      is_enable: true
+# 无人机A升降平台单元
+    - name: "PlatformAOriginFeedback"
+      index: 26
+      notes: "左升降平台原点反馈"
+      is_enable: true
+    - name: "RetractBladeLifterAOriginFeedback"
+      index: 27
+      notes: "无人机A收桨叶升降伺服原点反馈"
+      is_enable: true
+    - name: "RetractBladeRotateAOriginFeedback"
+      index: 28
+      notes: "无人机A收桨叶旋转伺服原点反馈"
+      is_enable: true
+    - name: "FrontHookHandAOriginFeedback"
+      index: 29
+      notes: "无人机A前勾手原点反馈"
+      is_enable: true
+    - name: "BackHookHandAOriginFeedback"
+      index: 30
+      notes: "无人机A后勾手原点反馈"
+      is_enable: true
+    - name: "MachineClampOriginFeedback"
+      index: 31
+      notes: "机械夹爪原点反馈"
+      is_enable: true
+    - name: "AircraftBattPoleDetectBFeedback"
+      index: 32
+      notes: "无人机B电池杆检测反馈-无"
+      is_enable: true
+    - name: "PlatformHaveUavBFeedback"
+      index: 33
+      notes: "平台有无人机B反馈"
+      is_enable: true
+    - name: "AircraftBattPoleDetectAFeedback"
+      index: 34
+      notes: "无人机A电池杆检测反馈-无"
+      is_enable: true
+    - name: "PlatformHaveUavAFeedback"
+      index: 35
+      notes: "平台有无人机A反馈"
+      is_enable: true
+#
+    - name: "RTTaskInProgressFeedback"
+      index: 36
+      notes: "RT任务进行中反馈"
+      is_enable: true
+    - name: "RTBrakeReleasedFeedback"
+      index: 37
+      notes: "RT抱闸已释放反馈"
+      is_enable: true
+    - name: "RTPowerOnFeedback"
+      index: 38
+      notes: "RT本体上电反馈"
+      is_enable: true
+    - name: "Reserved2Feedback"
+      index: 39
+      notes: "备用2"
+      is_enable: true
+    - name: "VisionCameraPowerOnFeedback"
+      index: 40
+      notes: "视觉相机上电反馈"
+      is_enable: true
+    - name: "RightBatteryBayHeatPowerOnFeedback"
+      index: 41
+      notes: "右充电电池仓加热上电反馈"
+      is_enable: true
+    - name: "LeftBatteryBayHeatPowerOnFeedback"
+      index: 42
+      notes: "左充电电池仓加热上电反馈"
+      is_enable: true
+    - name: "AircraftBattPoleDetectFeedback"
+      index: 43
+      notes: "电池杆检测反馈"
+      is_enable: true
+    - name: "MachineClampClampFeedback"
+      index: 44
+      notes: "夹爪内有电池反馈"
+      is_enable: true
+    - name: "Reserved3Feedback"
+      index: 45
+      notes: "备用3"
+      is_enable: true
+    - name: "Reserved4Feedback"
+      index: 46
+      notes: "备用4"
+      is_enable: true
+    - name: "Reserved5Feedback"
+      index: 47
+      notes: "备用5"
+      is_enable: true
+
+
+coils: # 线圈配置
+  base_address: 0
+  port_count: 32
+  ports:
+    - name: "ACPower"
+      index: 8
+      default_value: false
+      notes: "空调电源"
+      is_enable: true
+    - name: "TopCoverHeatPower"
+      index: 9
+      default_value: false
+      notes: "顶盖加热电源"
+      is_enable: true
+    - name: "GroundStationPower"
+      index: 11
+      default_value: false
+      notes: "地面站上电"
+      is_enable: true
+    - name: "BatteryBayRightPower"
+      index: 12
+      default_value: false
+      notes: "右充电仓上电"
+      is_enable: true
+    - name: "BatteryBayLeftPower"
+      index: 13
+      default_value: false
+      notes: "左充电仓上电"
+      is_enable: true
+    - name: "SixAxisMachinePower"
+      index: 14
+      default_value: false
+      notes: "六轴机械手上电"
+      is_enable: true
+    - name: "ServoPower"
+      index: 15
+      default_value: false
+      notes: "伺服电源"
+      is_enable: true
+    - name: "StationLightSwitch"
+      index: 16
+      default_value: false
+      notes: "站内灯开关"
+      is_enable: true
+    - name: "LOGOLightSwitch"
+      index: 17
+      default_value: false
+      notes: "LOGO字灯开关"
+      is_enable: true
+    - name: "LongGreenLightSwitch"
+      index: 18
+      default_value: false
+      notes: "长条绿灯开关"
+      is_enable: true
+    - name: "LongBlueLightSwitch"
+      index: 19
+      default_value: false
+      notes: "长条蓝灯开关"
+      is_enable: true
+    - name: "LongRedLightSwitch"
+      index: 20
+      default_value: false
+      notes: "长条红灯开关"
+      is_enable: true
+    - name: "SixAxisMachineRemoteStart"
+      index: 21
+      default_value: false
+      notes: "六轴机械手远程启动"
+      is_enable: true
+    - name: "SixAxisMachineRemoteBrakeRelease"
+      index: 22
+      default_value: false
+      notes: "六轴机械手远程抱闸释放"
+      is_enable: true
+    - name: "SixAxisMachineRemotePowerOn"
+      index: 23
+      default_value: false
+      notes: "六轴机械手远程本体上电"
+      is_enable: true
+    - name: "VisionCameraPowerOn"
+      index: 24
+      default_value: false
+      notes: "视觉相机上电"
+      is_enable: true
+    - name: "RightBatteryBayHeatPowerOn"
+      index: 25
+      default_value: false
+      notes: "右充电电池仓加热上电"
+      is_enable: true
+    - name: "LeftBatteryBayHeatPowerOn"
+      index: 26
+      default_value: false
+      notes: "左充电电池仓加热上电"
+      is_enable: true
+
+input_registers:
+ base_address: 0
+ register_count: 2
+ registers:
+ - name: "DistanceSensor"
+   register_index: 0
+   size: 2
+   is_enable: true
+   notes: "测距传感器1"
+ - name: "DistanceSensor2"
+   register_index: 2
+   size: 2
+   is_enable: true
+   notes: "测距传感器2"
+
+## 保持寄存器配置
+#holding_registers:

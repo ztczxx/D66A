@@ -1,0 +1,6 @@
+- id: 1
+  name: "kt1"
+  port_type: "Serial"
+  serial_name: "serial10"
+  slave_id: 0x01
+  is_enable: true

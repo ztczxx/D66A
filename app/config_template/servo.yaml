@@ -1,0 +1,126 @@
+# serial1 顶盖（A/B顶盖 + 井字夹）
+# serial3 无人机A平台（左平台）
+# serial4 无人机B平台（右平台）
+#
+# 抱闸电机：
+#   顶盖：1无人机A顶盖，2无人机B顶盖，3前后夹
+#   平台A：6无人机A平台升降，7无人机A拨桨升降，8无人机A拨桨旋转，9无人机A前勾手，10无人机A后勾手
+#   平台B：11无人机B平台升降，12无人机B拨桨升降，13无人机B拨桨旋转，14无人机B前勾手，15无人机B后勾手
+#   serial5：16电池夹爪
+
+# 顶盖部分
+- id: 1
+  name: "TopCoverAServo"
+  port_type: "Serial"
+  port_name: "serial1"
+  slave_id: 0x01
+  is_enable: true
+  notes: "无人机A顶盖（左顶盖，带抱闸）"
+- id: 2
+  name: "TopCoverBServo"
+  port_type: "Serial"
+  port_name: "serial1"
+  slave_id: 0x02
+  is_enable: true
+  notes: "无人机B顶盖（右顶盖，带抱闸）"
+- id: 3
+  name: "FrontRearClampServo"
+  port_type: "Serial"
+  port_name: "serial1"
+  slave_id: 0x03
+  is_enable: true
+  notes: "前后夹"
+- id: 4
+  name: "LeftClampServo"
+  port_type: "Serial"
+  port_name: "serial1"
+  slave_id: 0x04
+  is_enable: true
+  notes: "左夹"
+- id: 5
+  name: "RightClampServo"
+  port_type: "Serial"
+  port_name: "serial1"
+  slave_id: 0x05
+  is_enable: true
+  notes: "右夹"
+# 无人机A平台部分（左平台）
+- id: 6
+  name: "PlatformAServo"
+  port_type: "Serial"
+  port_name: "serial4"
+  slave_id: 0x06
+  is_enable: true
+  notes: "无人机A平台升降（左平台，带抱闸）"
+- id: 7
+  name: "RetractBladeLifterAServo"
+  port_type: "Serial"
+  port_name: "serial4"
+  slave_id: 0x07
+  is_enable: true
+  notes: "无人机A拨桨升降（左平台上，带抱闸）"
+- id: 8
+  name: "RetractBladeRotateAServo"
+  port_type: "Serial"
+  port_name: "serial4"
+  slave_id: 0x08
+  is_enable: true
+  notes: "无人机A拨桨旋转（左平台上，带抱闸）"
+- id: 9
+  name: "LeftHookHandAServo"
+  port_type: "Serial"
+  port_name: "serial4"
+  slave_id: 0x09
+  is_enable: true
+  notes: "无人机A前勾手（左平台上，带抱闸）"
+- id: 10
+  name: "RightHookHandAServo"
+  port_type: "Serial"
+  port_name: "serial4"
+  slave_id: 0x0A
+  is_enable: true
+  notes: "无人机A后勾手（左平台上，带抱闸）"
+# 无人机B平台部分（右平台）
+- id: 11
+  name: "PlatformBServo"
+  port_type: "Serial"
+  port_name: "serial3"
+  slave_id: 0x0B
+  is_enable: true
+  notes: "无人机B平台升降（右平台，带抱闸）"
+- id: 12
+  name: "RetractBladeLifterBServo"
+  port_type: "Serial"
+  port_name: "serial3"
+  slave_id: 0x0C
+  is_enable: true
+  notes: "无人机B拨桨升降（右平台上，带抱闸）"
+- id: 13
+  name: "RetractBladeRotateBServo"
+  port_type: "Serial"
+  port_name: "serial3"
+  slave_id: 0x0D
+  is_enable: true
+  notes: "无人机B拨桨旋转（右平台上，带抱闸）"
+- id: 14
+  name: "LeftHookHandBServo"
+  port_type: "Serial"
+  port_name: "serial3"
+  slave_id: 0x0E
+  is_enable: true
+  notes: "无人机B前勾手（右平台上，带抱闸）"
+- id: 15
+  name: "RightHookHandBServo"
+  port_type: "Serial"
+  port_name: "serial3"
+  slave_id: 0x0F
+  is_enable: true
+  notes: "无人机B后勾手（右平台上，带抱闸）"
+# 电池夹爪部分
+- id: 16
+  name: "BatteryGripperServo"
+  port_type: "Serial"
+  port_name: "serial5"
+  slave_id: 0x10
+  is_enable: true
+  notes: "电池夹爪（带抱闸）"

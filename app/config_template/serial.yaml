@@ -1,0 +1,99 @@
+#
+# 串口配置
+# `N` for none `E` for even `O` for odd
+- name: serial0
+  device: /dev/ttyS0
+  baud: 115200
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial1 # 1 2
+  device: /dev/ttyS1 #/dev/ttyACM0
+  baud: 57600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial3 # 3 4
+  device: /dev/ttyS3 #/dev/ttyACM1
+  baud: 57600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial4 # 5 6
+  device: /dev/ttyS4 #/dev/ttyACM2
+  baud: 57600
+  data_bits: 8
+  stop_bits: 1
+  parity: N # `N` for none `E` for even `O` for odd
+  is_modbus: true
+  is_enable: true
+- name: serial5 # 7 8
+  device: /dev/ttyS5
+  baud: 57600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial7 # 11 12
+  device: /dev/ttyS7
+  baud: 57600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial8 # 13 14
+  device: /dev/ttyS8
+  baud: 9600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial9 # 15 16
+  device: /dev/ttyS9
+  baud: 9600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial10 # 17 18
+  device: /dev/ttyACM0
+  baud: 9600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial11 # 19 20
+  device: /dev/ttyACM1
+  baud: 9600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial12
+  device: /dev/ttyACM2
+  baud: 9600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true
+- name: serial13
+  device: /dev/ttyACM3
+  baud: 9600
+  data_bits: 8
+  stop_bits: 1
+  parity: N
+  is_modbus: true
+  is_enable: true

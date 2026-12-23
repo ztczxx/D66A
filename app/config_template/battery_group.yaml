@@ -1,0 +1,44 @@
+- id: 1
+  name: "battery_group1"
+  serial_name: "serial11"
+  slave_id: 0x06
+  register_address: 0x2000
+  is_enable: true
+  batteries:
+    - id: 1
+      name: battery1
+      is_enable: true
+      owners:
+        - left
+    - id: 2
+      name: battery2
+      is_enable: true
+      owners:
+        - left
+    - id: 3
+      name: battery3
+      is_enable: true
+      owners:
+        - left
+- id: 2
+  name: "battery_group2"
+  serial_name: "serial11"
+  slave_id: 0x08
+  register_address: 0x2000
+  is_enable: true
+  batteries:
+    - id: 4
+      name: battery4
+      is_enable: true
+      owners:
+        - right
+    - id: 5
+      name: battery5
+      is_enable: true
+      owners:
+        - right
+    - id: 6
+      name: battery6
+      is_enable: true
+      owners:
+        - right

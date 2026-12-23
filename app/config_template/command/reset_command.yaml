@@ -1,0 +1,37 @@
+version": "1.0"
+# timeout : ms
+commands:
+  - command: "CmdToArmToOriginCheck"
+    desc: "机械手回原点检查"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitNoMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手没有电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等没有飞机电池杆检测反馈"
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 8000
+          fundesc: "等压紧板原点反馈"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "等压板运动到原点位置"
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等定位电机原点反馈"
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "等定位电机运动到原点位置"
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等把手定位原点反馈"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "等把手定位电机运动到原点位置"
+        - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+        - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"

@@ -1,0 +1,321 @@
+# D66A 1.0
+version: 1  
+
+retry_count: 5  # 重试次数
+
+# 顶盖机构原点
+top_origin:
+  left_top_cover_origin_pos: 0  # 左仓门顶盖原点位置
+  right_top_cover_origin_pos: 0  # 右仓门顶盖原点位置
+  front_back_clamp_origin_pos: 0  # 前后井字夹原点位置
+  left_clamp_origin_pos: 0  # 左井字夹原点位置
+  right_clamp_origin_pos: 0  # 右井字夹原点位置
+
+# 左顶盖机构位置
+top_left:
+  top_cover_pos: 0  # 仓门顶盖关闭位置
+  top_cover_middle_pos: 0  # 仓门顶盖中间位置
+  front_back_clamp_pos: 393500  # 前后井字夹夹持位置
+  left_clamp_pos: 332000  # 左井字夹夹持位置
+  right_clamp_pos: 1635000  # 右井字夹夹持位置
+  left_clamp_repush_pos: 0  # 左井字夹复推位置
+  right_clamp_repush_pos: 0  # 右井字夹复推位置
+
+# 右顶盖机构位置
+top_right:
+  top_cover_pos: 0  # 仓门顶盖关闭位置
+  top_cover_middle_pos: 0  # 仓门顶盖中间位置
+  front_back_clamp_pos: 0  # 前后井字夹夹持位置
+  left_clamp_pos: 0  # 左井字夹夹持位置
+  right_clamp_pos: 0  # 右井字夹夹持位置
+  left_clamp_repush_pos: 0  # 左井字夹复推位置
+  right_clamp_repush_pos: 0  # 右井字夹复推位置
+
+# 升降机构原点
+lifter_origin:
+  left_platform_origin_pos: 0  # 左升降平台原点位置
+  left_retract_blade_lifter_origin_pos: 0  # 左收桨叶升降伺服原点位置
+  left_retract_blade_rotate_origin_pos: 0  # 左收桨叶旋转伺服原点位置
+  right_platform_origin_pos: 0  # 右升降平台原点位置
+  right_retract_blade_lifter_origin_pos: 0  # 右收桨叶升降伺服原点位置
+  right_retract_blade_rotate_origin_pos: 0  # 右收桨叶旋转伺服原点位置
+  a_left_hook_hand_origin_pos: 0  # 无人机A前勾手原点位置
+  a_right_hook_hand_origin_pos: 0  # 无人机A后勾手原点位置
+  b_left_hook_hand_origin_pos: 0  # 无人机B前勾手原点位置
+  b_right_hook_hand_origin_pos: 0  # 无人机B后勾手原点位置
+
+# 无人机A升降机构位置
+lifter_a:
+  platform_top_pos: 0  # 平台到收桨叶位置
+  platform_pos: 3572000  # 升降平台位置
+  retract_blade_lifter_pos: 1443000  # 收桨叶升降伺服位置
+  retract_blade_rotate_pos: 69300  # 收桨叶旋转伺服位置
+  retract_blade_lifter_middle_pos: 1100000  # 收桨叶升降伺服升中间位置
+  retract_blade_rotate_middle_pos: 0  # 收桨叶旋转伺服旋转中间位置
+  retract_blade_lifter_first_pos: 900000  # 收桨叶升降伺服首次升起位置
+  retract_blade_rotate_first_pos: -3000  # 收桨叶旋转伺服首次旋转位置
+  left_hook_hand_pos: 24000  # 前勾手位置
+  right_hook_hand_pos: 24000  # 后勾手位置
+# 无人机B升降机构位置
+lifter_b:
+  platform_top_pos: 0  # 平台到收桨叶位置
+  platform_pos: 3572000  # 升降平台位置
+  retract_blade_lifter_pos: 0  # 收桨叶升降伺服位置
+  retract_blade_rotate_pos: 0  # 收桨叶旋转伺服位置
+  retract_blade_lifter_middle_pos: 0  # 收桨叶升降伺服升中间位置
+  retract_blade_rotate_middle_pos: 0  # 收桨叶旋转伺服旋转中间位置
+  retract_blade_lifter_first_pos: 0  # 收桨叶升降伺服首次升起位置
+  retract_blade_rotate_first_pos: 0  # 收桨叶旋转伺服首次旋转位置
+  left_hook_hand_pos: 0  # 前勾手位置
+  right_hook_hand_pos: 0  # 后勾手位置
+
+# 电池夹爪位置
+battery_gripper:
+  open_pos: 0  # 张开位置（即原点）
+  near_pos: 234446  # 夹到电池附近位置（走位置）
+  clamp_torque: 0  # 夹紧力矩（走力矩，单位%，范围 -100~100）
+
+# 速度（id = servo.yaml slave_id 十进制）
+go_to_speed:
+  - id: 1  # 0x01 无人机A顶盖
+    speed: 1200
+    acc_time: 1500
+  - id: 2  # 0x02 无人机B顶盖
+    speed: 600
+    acc_time: 1000
+  - id: 3  # 0x03 前后夹
+    speed: 600
+    acc_time: 1000
+  - id: 4  # 0x04 左夹
+    speed: 600
+    acc_time: 1000
+  - id: 5  # 0x05 右夹
+    speed: 2000
+    acc_time: 1000
+  - id: 6  # 0x06 无人机A平台升降
+    speed: 2000
+    acc_time: 1000
+  - id: 7  # 0x07 无人机A拨桨升降
+    speed: 1000
+    acc_time: 1000
+  - id: 8  # 0x08 无人机A拨桨旋转
+    speed: 150
+    acc_time: 500
+  - id: 9  # 0x09 无人机A前勾手
+    speed: 50
+    acc_time: 100
+  - id: 10  # 0x0A 无人机A后勾手
+    speed: 50
+    acc_time: 100
+  - id: 11  # 0x0B 无人机B平台升降
+    speed: 2000
+    acc_time: 1000
+  - id: 12  # 0x0C 无人机B拨桨升降
+    speed: 1000
+    acc_time: 1000
+  - id: 13  # 0x0D 无人机B拨桨旋转
+    speed: 150
+    acc_time: 500
+  - id: 14  # 0x0E 无人机B前勾手
+    speed: 50
+    acc_time: 100
+  - id: 15  # 0x0F 无人机B后勾手
+    speed: 50
+    acc_time: 100
+  - id: 16  # 0x10 电池夹爪
+    speed: 50
+    acc_time: 100
+
+# 伺服ID（与 servo.yaml slave_id 十进制一致）
+servo_id:
+  acover_id: 1  # 0x01 无人机A顶盖
+  bcover_id: 2  # 0x02 无人机B顶盖
+  frontbackclamp_id: 3  # 0x03 前后夹
+  leftclamp_id: 4  # 0x04 左夹
+  rightclamp_id: 5  # 0x05 右夹
+  aliftcolumn_id: 6  # 0x06 无人机A平台升降
+  a_retract_blade_lifter_id: 7  # 0x07 无人机A拨桨升降
+  a_retract_blade_rotate_id: 8  # 0x08 无人机A拨桨旋转
+  a_left_hook_hand_id: 9  # 0x09 无人机A前勾手
+  a_right_hook_hand_id: 10  # 0x0A 无人机A后勾手
+  bliftcolumn_id: 11  # 0x0B 无人机B平台升降
+  b_retract_blade_lifter_id: 12  # 0x0C 无人机B拨桨升降
+  b_retract_blade_rotate_id: 13  # 0x0D 无人机B拨桨旋转
+  b_left_hook_hand_id: 14  # 0x0E 无人机B前勾手
+  b_right_hook_hand_id: 15  # 0x0F 无人机B后勾手
+  battery_gripper_id: 16  # 0x10 电池夹爪
+
+# 误差范围（顺序与 servo_id 相同）
+servo_tolerance:
+  acover_tolerance: 1000  # 1 无人机A顶盖
+  bcover_tolerance: 500  # 2 无人机B顶盖
+  frontbackclamp_tolerance: 500  # 3 前后夹
+  leftclamp_tolerance: 500  # 4 左夹
+  rightclamp_tolerance: 1000  # 5 右夹
+  aliftcolumn_tolerance: 1000  # 6 无人机A平台升降
+  a_retract_blade_lifter_tolerance: 500  # 7 无人机A拨桨升降
+  a_retract_blade_rotate_tolerance: 500  # 8 无人机A拨桨旋转
+  a_left_hook_hand_tolerance: 1000  # 9 无人机A前勾手
+  a_right_hook_hand_tolerance: 1000  # 10 无人机A后勾手
+  bliftcolumn_tolerance: 1000  # 11 无人机B平台升降
+  b_retract_blade_lifter_tolerance: 500  # 12 无人机B拨桨升降
+  b_retract_blade_rotate_tolerance: 500  # 13 无人机B拨桨旋转
+  b_left_hook_hand_tolerance: 1000  # 14 无人机B前勾手
+  b_right_hook_hand_tolerance: 1000  # 15 无人机B后勾手
+  battery_gripper_tolerance: 1000  # 16 电池夹爪位置误差
+  battery_gripper_torque_tolerance: 10  # 16 电池夹爪力矩误差（夹紧判定用，10 约对应 ±10%）
+  
+# 机械臂任务（task_id 为 map 键；sport_type: 0=笛卡尔, 1=关节）
+robot_tasks:
+  - task_id: 1
+    task_path: test_di.task  
+    sport_type: 0
+    robot_pos_cartesian: { x: -0.23296, y: 0.59904, z: 0.60651, rx: -3.07527, ry: 1.0e-5, rz: -1.0e-5 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 2
+    task_path: test_di2.task  
+    sport_type: 0
+    robot_pos_cartesian: { x: -0.02545, y: 0.6013, z: 0.60651, rx: -3.07527, ry: 1.0e-5, rz: -1.0e-5 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 3
+    task_path: robot_task3  
+    sport_type: 0
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 4
+    task_path: robot_task4  
+    sport_type: 1
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 5
+    task_path: robot_task5  
+    sport_type: 0
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 6
+    task_path: robot_task6  
+    sport_type: 1
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 7
+    task_path: robot_task7  
+    sport_type: 0
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 8
+    task_path: robot_task8  
+    sport_type: 1
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 9
+    task_path: robot_task9  
+    sport_type: 0
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 10
+    task_path: robot_task10  
+    sport_type: 1
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 11
+    task_path: t_move_to_home  # 移动机械臂到复位点
+    sport_type: 1  # 关节
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 12
+    task_path: t_move_to_left_prepare  # 移动机械臂到左侧准备点
+    sport_type: 1  # 关节
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 13
+    task_path: t_move_to_right_prepare  # 移动机械臂到右侧准备点
+    sport_type: 1  # 关节
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 14
+    task_path: t_move_to_left_slot_a  # 移动机械臂到左侧电池槽位 A（对位）
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: -0.23453, y: 0.5986, z: 0.41173, rx: -3.09485, ry: -0.00853, rz: -0.00405 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 15
+    task_path: t_move_to_left_slot_b  # 移动机械臂到左侧电池槽位 B（对位）
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 16
+    task_path: t_move_to_left_slot_c  # 移动机械臂到左侧电池槽位 C（对位）
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 17
+    task_path: t_pick_up_left_slot_a  # 从左侧电池槽位 A 拔出
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 18
+    task_path: t_pick_up_left_slot_b  # 从左侧电池槽位 B 拔出
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 19
+    task_path: t_pick_up_left_slot_c  # 从左侧电池槽位 C 拔出
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 20
+    task_path: t_move_to_right_slot_a  # 移动机械臂到右侧电池槽位 A（对位）
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 21
+    task_path: t_move_to_right_slot_b  # 移动机械臂到右侧电池槽位 B（对位）
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 22
+    task_path: t_move_to_right_slot_c  # 移动机械臂到右侧电池槽位 C（对位）
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 23
+    task_path: t_pick_up_right_slot_a  # 从右侧电池槽位 A 拔出
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 24
+    task_path: t_pick_up_right_slot_b  # 从右侧电池槽位 B 拔出
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 25
+    task_path: t_pick_up_right_slot_c  # 从右侧电池槽位 C 拔出
+    sport_type: 0  # 笛卡尔
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 26
+    task_path: t_move_to_left_plane  # 移动机械臂到左侧飞机目标点
+    sport_type: 1  # 关节
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+  - task_id: 27
+    task_path: t_move_to_right_plane  # 移动机械臂到右侧飞机目标点
+    sport_type: 1  # 关节
+    robot_pos_cartesian: { x: 0.0, y: 0.0, z: 0.0, rx: 0.0, ry: 0.0, rz: 0.0 }
+    robot_pos_joint: { j1: 0.0, j2: 0.0, j3: 0.0, j4: 0.0, j5: 0.0, j6: 0.0 }
+
+# 机械臂误差（全局一份）
+robot_tolerance_cartesian:
+  x_tolerance: 0.01
+  y_tolerance: 0.01
+  z_tolerance: 0.01
+  rx_tolerance: 0.01
+  ry_tolerance: 0.01
+  rz_tolerance: 0.01
+
+robot_tolerance_joint:
+  j1_tolerance: 0.01
+  j2_tolerance: 0.01
+  j3_tolerance: 0.01
+  j4_tolerance: 0.01
+  j5_tolerance: 0.01
+  j6_tolerance: 0.01

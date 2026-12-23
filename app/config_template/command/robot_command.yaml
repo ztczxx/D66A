@@ -1,0 +1,4493 @@
+# 机械臂命令序列（经本地 elibot_control ZMQ；task 在 servo_config.yaml robot_tasks）
+# sport_type: 0=笛卡尔, 1=关节（与 servo_config 一致）
+version: "1.0"
+commands:
+  - command: "CmdToRobotTask1"
+    desc: "机械臂执行任务1(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask1"
+          timeout: 8000
+          fundesc: "执行机械臂任务1"
+      - - cmd: "WaitRobotTask1"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务1点位"
+
+
+  - command: "CmdToRobotTask2"
+    desc: "机械臂执行任务2(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask2"
+          timeout: 8000
+          fundesc: "执行机械臂任务2"
+      - - cmd: "WaitRobotTask2"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务2点位"
+
+
+  - command: "CmdToRobotTask3"
+    desc: "机械臂执行任务3(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask3"
+          timeout: 8000
+          fundesc: "执行机械臂任务3"
+      - - cmd: "WaitRobotTask3"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务3点位"
+
+
+  - command: "CmdToRobotTask4"
+    desc: "机械臂执行任务4(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask4"
+          timeout: 8000
+          fundesc: "执行机械臂任务4"
+      - - cmd: "WaitRobotTask4"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务4点位"
+
+
+
+  - command: "CmdToRobotTask5"
+    desc: "机械臂执行任务5(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask5"
+          timeout: 8000
+          fundesc: "执行机械臂任务5"
+      - - cmd: "WaitRobotTask5"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务5点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask6"
+    desc: "机械臂执行任务6(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask6"
+          timeout: 8000
+          fundesc: "执行机械臂任务6"
+      - - cmd: "WaitRobotTask6"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务6点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+
+  - command: "CmdToRobotTask7"
+    desc: "机械臂执行任务7(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask7"
+          timeout: 8000
+          fundesc: "执行机械臂任务7"
+      - - cmd: "WaitRobotTask7"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务7点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+
+  - command: "CmdToRobotTask8"
+    desc: "机械臂执行任务8(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask8"
+          timeout: 8000
+          fundesc: "执行机械臂任务8"
+      - - cmd: "WaitRobotTask8"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务8点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+
+  - command: "CmdToRobotTask9"
+    desc: "机械臂执行任务9(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask9"
+          timeout: 8000
+          fundesc: "执行机械臂任务9"
+      - - cmd: "WaitRobotTask9"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务9点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+
+  - command: "CmdToRobotTask10"
+    desc: "机械臂执行任务10(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask10"
+          timeout: 8000
+          fundesc: "执行机械臂任务10"
+      - - cmd: "WaitRobotTask10"
+          timeout: 60000
+          fundesc: "等待机械臂到达任务10点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask11"
+    desc: "右侧电池槽位B拔出/收回(t_pick_up_right_slot_b)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask12"
+    desc: "右侧电池槽位B对位(t_move_to_right_slot_b)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask12"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_b"
+      - - cmd: "WaitRobotTask12"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask13"
+    desc: "右侧向飞机推入电池(t_right_to_plane_push_buttery)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask13"
+          timeout: 8000
+          fundesc: "执行t_right_to_plane_push_buttery"
+      - - cmd: "WaitRobotTask13"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask14"
+    desc: "右侧飞机上准备点(t_right_plane_up_prepare)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask15"
+    desc: "右侧飞机开机(t_right_power_on_plane)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask15"
+          timeout: 8000
+          fundesc: "执行t_right_power_on_plane"
+      - - cmd: "WaitRobotTask15"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_on_plane_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask16"
+    desc: "右侧飞机关机(t_right_power_off_plane)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask16"
+          timeout: 8000
+          fundesc: "执行t_right_power_off_plane"
+      - - cmd: "WaitRobotTask16"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_g_d_read"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask17"
+    desc: "右侧打开电池仓(T_right_open_buttery)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask17"
+          timeout: 8000
+          fundesc: "执行T_right_open_buttery"
+      - - cmd: "WaitRobotTask17"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask18"
+    desc: "右侧从飞机取电池(T_right_get_buttery_plane)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask18"
+          timeout: 8000
+          fundesc: "执行T_right_get_buttery_plane"
+      - - cmd: "WaitRobotTask18"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_orign"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask19"
+    desc: "右侧向下取电池抬起(t_right_down_get_buttery_up)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask19"
+          timeout: 8000
+          fundesc: "执行t_right_down_get_buttery_up"
+      - - cmd: "WaitRobotTask19"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask20"
+    desc: "左侧电池槽位B拔出/收回(t_pick_up_left_slot_b)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask21"
+    desc: "左侧电池槽位B对位(t_move_to_left_slot_b)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask21"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_b"
+      - - cmd: "WaitRobotTask21"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask22"
+    desc: "左侧向飞机推入电池(t_move_left_plane_push_buttery)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask22"
+          timeout: 8000
+          fundesc: "执行t_move_left_plane_push_buttery"
+      - - cmd: "WaitRobotTask22"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_point_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask23"
+    desc: "左侧飞机上准备点(t_left_plane_up_prepare)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask23"
+          timeout: 8000
+          fundesc: "执行t_left_plane_up_prepare"
+      - - cmd: "WaitRobotTask23"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask24"
+    desc: "左侧飞机开机(t_left_power_on_plane)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask24"
+          timeout: 8000
+          fundesc: "执行t_left_power_on_plane"
+      - - cmd: "WaitRobotTask24"
+          timeout: 60000
+          fundesc: "等待到达v_left_plane_turn_step_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask25"
+    desc: "左侧退回准备点(t_left_move_back_prepare)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask25"
+          timeout: 8000
+          fundesc: "执行t_left_move_back_prepare"
+      - - cmd: "WaitRobotTask25"
+          timeout: 60000
+          fundesc: "等待到达v_left_butty_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask26"
+    desc: "左侧飞机关机(t_left_power_off_plane)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask26"
+          timeout: 8000
+          fundesc: "执行t_left_power_off_plane"
+      - - cmd: "WaitRobotTask26"
+          timeout: 60000
+          fundesc: "等待到达v_left_plane_turn_step_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask27"
+    desc: "左侧打开飞机电池仓(t_open_left_plane_battery_bay)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask27"
+          timeout: 8000
+          fundesc: "执行t_open_left_plane_battery_bay"
+      - - cmd: "WaitRobotTask27"
+          timeout: 60000
+          fundesc: "等待到达v_left_get_plane_batty"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask28"
+    desc: "左侧从飞机取出电池(t_remove_buttery_1)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask28"
+          timeout: 8000
+          fundesc: "执行t_remove_buttery_1"
+      - - cmd: "WaitRobotTask28"
+          timeout: 60000
+          fundesc: "等待到达v_left_remove_battery_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask29"
+    desc: "左侧取回电池送回槽位B(t_remove_battery_return_left_slot_b)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask29"
+          timeout: 8000
+          fundesc: "执行t_remove_battery_return_left_slot_b"
+      - - cmd: "WaitRobotTask29"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask30"
+    desc: "右侧操作电池把手下压(t_right_operate_buttery_handle)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask30"
+          timeout: 8000
+          fundesc: "执行t_right_operate_buttery_handle"
+      - - cmd: "WaitRobotTask30"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_on_plane_7"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask31"
+    desc: "右侧操作飞机电源键(t_right_operate_plane_power_key)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask31"
+          timeout: 8000
+          fundesc: "执行t_right_operate_plane_power_key"
+      - - cmd: "WaitRobotTask31"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_on_plane_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask32"
+    desc: "右侧飞机关机plane_8(t_right_power_off_plane)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask32"
+          timeout: 8000
+          fundesc: "执行t_right_power_off_plane"
+      - - cmd: "WaitRobotTask32"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_on_plane_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask33"
+    desc: "右侧关机复位高点(t_right_power_off_reset_high)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask33"
+          timeout: 8000
+          fundesc: "执行t_right_power_off_reset_high"
+      - - cmd: "WaitRobotTask33"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask34"
+    desc: "左侧操作电池把手下压(t_left_operate_buttery_handle)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask34"
+          timeout: 8000
+          fundesc: "执行t_left_operate_buttery_handle"
+      - - cmd: "WaitRobotTask34"
+          timeout: 60000
+          fundesc: "等待到达v_left_plane_turn_step_7"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask35"
+    desc: "左侧飞机上方操作电池开关机按键(t_left_operate_plane_power_key → v_left_operate_buttery_2)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask35"
+          timeout: 8000
+          fundesc: "执行t_left_operate_plane_power_key"
+      - - cmd: "WaitRobotTask35"
+          timeout: 60000
+          fundesc: "等待到达v_left_operate_buttery_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask36"
+    desc: "右侧槽位准备到飞机上方开关机(t_right_slot_prepare_operate_plane_buttery)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask36"
+          timeout: 8000
+          fundesc: "执行t_right_slot_prepare_operate_plane_buttery"
+      - - cmd: "WaitRobotTask36"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_on_plane_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask37"
+    desc: "右侧飞机开关机后回槽位准备点(t_right_plane_to_slot_prepare)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask37"
+          timeout: 8000
+          fundesc: "执行t_right_plane_to_slot_prepare"
+      - - cmd: "WaitRobotTask37"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask38"
+    desc: "左侧槽位准备到飞机上方开关机(t_left_slot_prepare_operate_plane_buttery)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask38"
+          timeout: 8000
+          fundesc: "执行t_left_slot_prepare_operate_plane_buttery"
+      - - cmd: "WaitRobotTask38"
+          timeout: 60000
+          fundesc: "等待到达v_left_plane_turn_step_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask39"
+    desc: "左侧拔电池到准备移动高度(t_left_get_buttery_up)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask39"
+          timeout: 8000
+          fundesc: "执行t_left_get_buttery_up"
+      - - cmd: "WaitRobotTask39"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask40"
+    desc: "左侧电池槽位A拔出/收回(t_pick_up_left_slot_a)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask40"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_a"
+      - - cmd: "WaitRobotTask40"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask41"
+    desc: "左侧电池槽位A对位(t_move_to_left_slot_a)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask41"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_a"
+      - - cmd: "WaitRobotTask41"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask42"
+    desc: "左侧电池槽位C拔出/收回(t_pick_up_left_slot_c)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask42"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_c"
+      - - cmd: "WaitRobotTask42"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask43"
+    desc: "左侧电池槽位C对位(t_move_to_left_slot_c)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask43"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_c"
+      - - cmd: "WaitRobotTask43"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask44"
+    desc: "右侧电池槽位A拔出/收回(t_pick_up_right_slot_a)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask44"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_a"
+      - - cmd: "WaitRobotTask44"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask45"
+    desc: "右侧电池槽位A对位(t_move_to_right_slot_a)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask45"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_a"
+      - - cmd: "WaitRobotTask45"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask46"
+    desc: "右侧电池槽位C拔出/收回(t_pick_up_right_slot_c)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask46"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_c"
+      - - cmd: "WaitRobotTask46"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask47"
+    desc: "右侧电池槽位C对位(t_move_to_right_slot_c)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask47"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_c"
+      - - cmd: "WaitRobotTask47"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask48"
+    desc: "左安全点到右安全点(t_left_to_right)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask48"
+          timeout: 8000
+          fundesc: "执行t_left_to_right"
+      - - cmd: "WaitRobotTask48"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask49"
+    desc: "右安全点到左安全点(t_right_to_left)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask49"
+          timeout: 8000
+          fundesc: "执行t_right_to_left"
+      - - cmd: "WaitRobotTask49"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask50"
+    desc: "左侧打开飞机电池仓不关机(t_open_left_plane_battery_bay_no_power)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask50"
+          timeout: 8000
+          fundesc: "执行t_open_left_plane_battery_bay_no_power"
+      - - cmd: "WaitRobotTask50"
+          timeout: 60000
+          fundesc: "等待到达v_left_get_plane_batty"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask51"
+    desc: "检测左侧飞机上方把手拉起状态(t_left_check_handle_status)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask51"
+          timeout: 8000
+          fundesc: "执行t_left_check_handle_status"
+      - - cmd: "WaitRobotTask51"
+          timeout: 60000
+          fundesc: "等待到达v_left_get_plane_batty_5"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask52"
+    desc: "继续推起左侧飞机电池把手(t_left_open_handle_continue)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask52"
+          timeout: 8000
+          fundesc: "执行t_left_open_handle_continue"
+      - - cmd: "WaitRobotTask52"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask53"
+    desc: "右侧关卡扣后操作电源键开机(t_right_after_operate_handle_operate_key)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask53"
+          timeout: 8000
+          fundesc: "执行t_right_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask53"
+          timeout: 60000
+          fundesc: "等待到达v_r_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask54"
+    desc: "右侧直接操作电源键关机(t_right_operate_plane_power_key → v_right_operate_buttery_2)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask54"
+          timeout: 8000
+          fundesc: "执行t_right_operate_plane_power_key"
+      - - cmd: "WaitRobotTask54"
+          timeout: 60000
+          fundesc: "等待到达v_right_operate_buttery_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask55"
+    desc: "检测右侧飞机上方把手拉起状态(t_right_check_handle_status)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask55"
+          timeout: 8000
+          fundesc: "执行t_right_check_handle_status"
+      - - cmd: "WaitRobotTask55"
+          timeout: 60000
+          fundesc: "等待到达v_right_open_buttery_5"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask56"
+    desc: "继续推起右侧飞机电池把手(t_right_open_handle_continue)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask56"
+          timeout: 8000
+          fundesc: "执行t_right_open_handle_continue"
+      - - cmd: "WaitRobotTask56"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask57"
+    desc: "左侧关卡扣后操作电源键开机(t_left_after_operate_handle_operate_key)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask57"
+          timeout: 8000
+          fundesc: "执行t_left_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask57"
+          timeout: 60000
+          fundesc: "等待到达v_l_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask58"
+    desc: "左侧仓位A再推(t_left_repush_a)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask58"
+          timeout: 8000
+          fundesc: "执行t_left_repush_a"
+      - - cmd: "WaitRobotTask58"
+          timeout: 60000
+          fundesc: "等待到达v_left_repush_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask59"
+    desc: "左侧仓位B再推(t_left_repush_b)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask59"
+          timeout: 8000
+          fundesc: "执行t_left_repush_b"
+      - - cmd: "WaitRobotTask59"
+          timeout: 60000
+          fundesc: "等待到达v_left_repush_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask60"
+    desc: "左侧仓位C再推(t_left_repush_c)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask60"
+          timeout: 8000
+          fundesc: "执行t_left_repush_c"
+      - - cmd: "WaitRobotTask60"
+          timeout: 60000
+          fundesc: "等待到达v_left_repush_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask61"
+    desc: "右侧仓位A再推(t_right_repush_a)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask61"
+          timeout: 8000
+          fundesc: "执行t_right_repush_a"
+      - - cmd: "WaitRobotTask61"
+          timeout: 60000
+          fundesc: "等待到达v_right_repush_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask62"
+    desc: "右侧仓位B再推(t_right_repush_b)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask62"
+          timeout: 8000
+          fundesc: "执行t_right_repush_b"
+      - - cmd: "WaitRobotTask62"
+          timeout: 60000
+          fundesc: "等待到达v_right_repush_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRobotTask63"
+    desc: "右侧仓位C再推(t_right_repush_c)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask63"
+          timeout: 8000
+          fundesc: "执行t_right_repush_c"
+      - - cmd: "WaitRobotTask63"
+          timeout: 60000
+          fundesc: "等待到达v_right_repush_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToClearRobotActiveTask"
+    desc: "清除机械臂已结束活跃任务"
+    seq_grp:
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+
+  - command: "CmdToGetRobotVariable"
+    desc: "读取机械臂变量(param: name)"
+    seq_grp:
+      - - cmd: "GetRobotVariable"
+          timeout: 5000
+          param: "name"
+          fundesc: "读取机械臂变量"
+
+  - command: "CmdToSetRobotVariable"
+    desc: "设置机械臂变量(param: name=value)"
+    seq_grp:
+      - - cmd: "SetRobotVariable"
+          timeout: 5000
+          param: "name=value"
+          fundesc: "设置机械臂变量"
+
+
+  # 右侧槽位B取电池 → 放入飞机 → 开机
+  # 1. 开爪
+  # 2. 任务11 到槽位B拔出/收回点 v_pick_up_right_slot_b
+  # 3. 任务12 到槽位B对位点 v_move_to_right_slot_b
+  # 4. 夹爪到附近（含电池）
+  # 5. 任务11 带着电池从槽位收回 v_pick_up_right_slot_b
+  # 6. 任务13 推入飞机 v_right_buttery_push_2
+  # 7. 开爪，放下电池
+  # 8. 任务14 到飞机准备点 v_right_buttery_prepare
+  # 9. 夹爪到附近
+  # 10. 任务15 开机 v_right_power_on_plane_8
+  - command: "CmdToGetRightSlotBBatteryAndPowerOn"
+    desc: "右侧槽位B取电池放入飞机并开机"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 开爪
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到槽位B拔出/收回点（任务11 / v_pick_up_right_slot_b）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 到槽位B对位点取电池（任务12 / v_move_to_right_slot_b）
+      - - cmd: "ExecuteRobotTask12"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_b"
+      - - cmd: "WaitRobotTask12"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 夹爪到附近，含住电池
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 5. 带着电池从槽位收回（任务11 / v_pick_up_right_slot_b）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 6. 推入飞机（任务13 / v_right_buttery_push_2）
+      - - cmd: "ExecuteRobotTask13"
+          timeout: 8000
+          fundesc: "执行t_right_to_plane_push_buttery"
+      - - cmd: "WaitRobotTask13"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 7. 开爪，把电池留在飞机上
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 8. 到飞机准备点（任务14 / v_right_buttery_prepare）
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 9. 夹爪到附近，准备开机
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 10. 开机（任务15 / v_right_power_on_plane_8）
+      - - cmd: "ExecuteRobotTask15"
+          timeout: 8000
+          fundesc: "执行t_right_power_on_plane"
+      - - cmd: "WaitRobotTask15"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_on_plane_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  # 右侧关机 → 从飞机取回电池
+  # 1. 任务11 到槽位B拔出/收回点 v_pick_up_right_slot_b
+  # 2. 任务14 到飞机准备点 v_right_buttery_prepare
+  # 3. 任务16 关机 v_right_power_g_d_read，到位后开爪
+  # 4. 任务14 回到飞机准备点 v_right_buttery_prepare
+  # 5. 任务17 打开电池仓 v_right_buttery_push_1
+  # 6. 任务18 从飞机取出电池 v_right_buttery_orign
+  # 7. 任务19 向下取电池抬起 v_right_buttery_prepare
+  # 8. 任务11 带着电池回到槽位B拔出/收回点 v_pick_up_right_slot_b
+  - command: "CmdToPowerOffRightAndGetBattery"
+    desc: "右侧关机并取回电池"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 0. 开爪
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 1. 到槽位B拔出/收回点（任务11 / v_pick_up_right_slot_b）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 到飞机准备点（任务14 / v_right_buttery_prepare）
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 3. 关机（任务16 / v_right_power_g_d_read），到位后开爪
+      - - cmd: "ExecuteRobotTask16"
+          timeout: 8000
+          fundesc: "执行t_right_power_off_plane"
+      - - cmd: "WaitRobotTask16"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_g_d_read"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 4. 回到飞机准备点（任务14 / v_right_buttery_prepare）
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 5. 打开电池仓（任务17 / v_right_buttery_push_1）
+      - - cmd: "ExecuteRobotTask17"
+          timeout: 8000
+          fundesc: "执行T_right_open_buttery"
+      - - cmd: "WaitRobotTask17"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 6. 从飞机取出电池（任务18 / v_right_buttery_orign）
+      - - cmd: "ExecuteRobotTask18"
+          timeout: 8000
+          fundesc: "执行T_right_get_buttery_plane"
+      - - cmd: "WaitRobotTask18"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_orign"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 7. 夹爪到附近，准备开机
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 8. 向下取电池抬起（任务19 / v_right_buttery_prepare）
+      - - cmd: "ExecuteRobotTask19"
+          timeout: 8000
+          fundesc: "执行t_right_down_get_buttery_up"
+      - - cmd: "WaitRobotTask19"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 9. 带着电池回到槽位B拔出/收回点（任务11 / v_pick_up_right_slot_b）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  # 左侧槽位B取电池 → 放入飞机 → 开机
+  # 1. 任务20 到槽位B拔出/收回点 v_pick_up_left_slot_b，到位后开爪
+  # 2. 任务21 到槽位B对位点 v_move_to_left_slot_b，到位后合爪拿电池
+  # 3. 任务20 带着电池收回 v_pick_up_left_slot_b
+  # 4. 任务22 推入飞机 v_move_left_plane_point_2，到位后开爪
+  # 5. 任务23 到飞机准备点 v_move_left_plane_prepare，到位后合爪
+  # 6. 任务24 开机 v_left_plane_turn_step_8
+  # 7. 任务25 退回准备点 v_left_butty_prepare
+  - command: "CmdToGetLeftSlotBBatteryAndPowerOn"
+    desc: "左侧槽位B取电池放入飞机并开机"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 到槽位B拔出/收回点（任务20 / v_pick_up_left_slot_b），到位后开爪
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到槽位B对位点（任务21 / v_move_to_left_slot_b），到位后合爪拿电池
+      - - cmd: "ExecuteRobotTask21"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_b"
+      - - cmd: "WaitRobotTask21"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 3. 带着电池收回（任务20 / v_pick_up_left_slot_b）
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 推入飞机（任务22 / v_move_left_plane_point_2），到位后开爪
+      - - cmd: "ExecuteRobotTask22"
+          timeout: 8000
+          fundesc: "执行t_move_left_plane_push_buttery"
+      - - cmd: "WaitRobotTask22"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_point_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 5. 到飞机准备点（任务23 / v_move_left_plane_prepare），到位后合爪
+      - - cmd: "ExecuteRobotTask23"
+          timeout: 8000
+          fundesc: "执行t_left_plane_up_prepare"
+      - - cmd: "WaitRobotTask23"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 6. 开机（任务24 / v_left_plane_turn_step_8）
+      - - cmd: "ExecuteRobotTask24"
+          timeout: 8000
+          fundesc: "执行t_left_power_on_plane"
+      - - cmd: "WaitRobotTask24"
+          timeout: 60000
+          fundesc: "等待到达v_left_plane_turn_step_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 7. 退回准备点（任务25 / v_left_butty_prepare）
+      - - cmd: "ExecuteRobotTask25"
+          timeout: 8000
+          fundesc: "执行t_left_move_back_prepare"
+      - - cmd: "WaitRobotTask25"
+          timeout: 60000
+          fundesc: "等待到达v_left_butty_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  # 左侧飞机关机 → 取出电池送回槽位B
+  # 1. 任务20 到槽位B拔出/收回点 v_pick_up_left_slot_b，到位后开爪
+  # 2. 任务23 到飞机准备点 v_move_left_plane_prepare，到位后夹爪到附近
+  # 3. 任务26 关机 v_left_plane_turn_step_8
+  # 4. 任务51 检测把手拉起 → 等电池杆传感器 → 任务52 继续推起把手，到位后开爪
+  # 5. 任务28 取出电池 v_left_remove_battery_1，到位后夹爪到附近
+  # 6. 任务29 送回槽位B v_move_to_left_slot_b
+  - command: "CmdToPowerOffLeftAndGetBattery"
+    desc: "左侧飞机关机并取回电池"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 到槽位B拔出/收回点（任务20 / v_pick_up_left_slot_b），到位后开爪
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到飞机准备点（任务23 / v_move_left_plane_prepare），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask23"
+          timeout: 8000
+          fundesc: "执行t_left_plane_up_prepare"
+      - - cmd: "WaitRobotTask23"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 3. 关机（任务26 / v_left_plane_turn_step_8）
+      - - cmd: "ExecuteRobotTask26"
+          timeout: 8000
+          fundesc: "执行t_left_power_off_plane"
+      - - cmd: "WaitRobotTask26"
+          timeout: 60000
+          fundesc: "等待到达v_left_plane_turn_step_8"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 检测把手（任务51）→ 等电池杆传感器触发 → 继续推起（任务52），到位后开爪
+      - - cmd: "ExecuteRobotTask51"
+          timeout: 8000
+          fundesc: "执行t_left_check_handle_status"
+      - - cmd: "WaitRobotTask51"
+          timeout: 60000
+          fundesc: "等待到达v_left_get_plane_batty_5"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池杆检测反馈（把手拉起）"
+      - - cmd: "ExecuteRobotTask52"
+          timeout: 8000
+          fundesc: "执行t_left_open_handle_continue"
+      - - cmd: "WaitRobotTask52"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 5. 取出电池（任务28 / v_left_remove_battery_1），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask28"
+          timeout: 8000
+          fundesc: "执行t_remove_buttery_1"
+      - - cmd: "WaitRobotTask28"
+          timeout: 60000
+          fundesc: "等待到达v_left_remove_battery_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 6. 送回槽位B（任务29 / v_move_to_left_slot_b）
+      - - cmd: "ExecuteRobotTask29"
+          timeout: 8000
+          fundesc: "执行t_remove_battery_return_left_slot_b"
+      - - cmd: "WaitRobotTask29"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 7. 到槽位B拔出/收回点（任务20 / v_pick_up_left_slot_b）
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  # 电池仓取放。左ABC=_1/2/3，右ABC=_4/5/6。
+  # 取：开爪 → 到槽位上方 → 伸入仓位 → 夹爪到附近 → 收回
+  # 放：到槽位上方 → 伸入仓位 → 开爪放下 → 收回
+  - command: "CmdToGetSlotBattery_1"
+    desc: "取左侧1电池仓电池"
+    seq_grp:
+      # 0. 先确认夹爪内无电池（传感器不触发）
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 先开爪
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到槽位上方（任务40）
+      - - cmd: "ExecuteRobotTask40"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_a"
+      - - cmd: "WaitRobotTask40"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 伸入仓位（任务41），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask41"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_a"
+      - - cmd: "WaitRobotTask41"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 4. 带着电池收回（任务40）
+      - - cmd: "ExecuteRobotTask40"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_a"
+      - - cmd: "WaitRobotTask40"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToGetSlotBattery_2"
+    desc: "取左侧2电池仓电池"
+    seq_grp:
+      # 0. 先确认夹爪内无电池（传感器不触发）
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 先开爪
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到槽位上方（任务20）
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 伸入仓位（任务21），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask21"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_b"
+      - - cmd: "WaitRobotTask21"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 4. 带着电池收回（任务20）
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToGetSlotBattery_3"
+    desc: "取左侧3电池仓电池"
+    seq_grp:
+      # 0. 先确认夹爪内无电池（传感器不触发）
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 先开爪
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到槽位上方（任务42）
+      - - cmd: "ExecuteRobotTask42"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_c"
+      - - cmd: "WaitRobotTask42"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 伸入仓位（任务43），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask43"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_c"
+      - - cmd: "WaitRobotTask43"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 4. 带着电池收回（任务42）
+      - - cmd: "ExecuteRobotTask42"
+          timeout: 8000 
+          fundesc: "执行t_pick_up_left_slot_c"
+      - - cmd: "WaitRobotTask42"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToPutSlotBattery_1"
+    desc: "放左侧1电池仓电池"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 到槽位上方（任务40）
+      - - cmd: "ExecuteRobotTask40"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_a"
+      - - cmd: "WaitRobotTask40"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 伸入仓位（任务41），到位后开爪放下
+      - - cmd: "ExecuteRobotTask41"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_a"
+      - - cmd: "WaitRobotTask41"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "ExecuteRobotTask58"
+          timeout: 8000
+          fundesc: "执行t_left_repush_a"
+      - - cmd: "WaitRobotTask58"
+          timeout: 60000
+          fundesc: "等待到达v_left_repush_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 带着电池收回（任务40）
+      - - cmd: "ExecuteRobotTask40"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_a"
+      - - cmd: "WaitRobotTask40"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 回到左侧安全点（任务20 / v_pick_up_left_slot_b）
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToPutSlotBattery_2"
+    desc: "放左侧2电池仓电池"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 到槽位上方（任务20）
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 伸入仓位（任务21），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask21"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_b"
+      - - cmd: "WaitRobotTask21"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "ExecuteRobotTask59"
+          timeout: 8000
+          fundesc: "执行t_left_repush_b"
+      - - cmd: "WaitRobotTask59"
+          timeout: 60000
+          fundesc: "等待到达v_left_repush_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 带着电池收回（任务20）
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToPutSlotBattery_3"
+    desc: "放左侧3电池仓电池"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 到槽位上方（任务42）
+      - - cmd: "ExecuteRobotTask42"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_c"
+      - - cmd: "WaitRobotTask42"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 伸入仓位（任务43），到位后开爪放下
+      - - cmd: "ExecuteRobotTask43"
+          timeout: 8000
+          fundesc: "执行t_move_to_left_slot_c"
+      - - cmd: "WaitRobotTask43"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_left_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "ExecuteRobotTask60"
+          timeout: 8000
+          fundesc: "执行t_left_repush_c"
+      - - cmd: "WaitRobotTask60"
+          timeout: 60000
+          fundesc: "等待到达v_left_repush_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 带着电池收回（任务42）
+      - - cmd: "ExecuteRobotTask42"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_c"
+      - - cmd: "WaitRobotTask42"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 回到左侧安全点（任务20 / v_pick_up_left_slot_b）
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToGetSlotBattery_4"
+    desc: "取右侧4电池仓电池"
+    seq_grp:
+      # 0. 先确认夹爪内无电池（传感器不触发）
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 先开爪
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到槽位上方（任务44）
+      - - cmd: "ExecuteRobotTask44"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_a"
+      - - cmd: "WaitRobotTask44"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 伸入仓位（任务45），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask45"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_a"
+      - - cmd: "WaitRobotTask45"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 4. 带着电池收回（任务44）
+      - - cmd: "ExecuteRobotTask44"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_a"
+      - - cmd: "WaitRobotTask44"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToGetSlotBattery_5"
+    desc: "取右侧5电池仓电池"
+    seq_grp:
+      # 0. 先确认夹爪内无电池（传感器不触发）
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 先开爪
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到槽位上方（任务11）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 伸入仓位（任务12），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask12"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_b"
+      - - cmd: "WaitRobotTask12"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"    
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 4. 带着电池收回（任务11）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToGetSlotBattery_6"
+    desc: "取右侧6电池仓电池"
+    seq_grp:
+      # 0. 先确认夹爪内无电池（传感器不触发）
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 先开爪
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 到槽位上方（任务46）
+      - - cmd: "ExecuteRobotTask46"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_c"
+      - - cmd: "WaitRobotTask46"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 伸入仓位（任务47），到位后夹爪到附近
+      - - cmd: "ExecuteRobotTask47"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_c"
+      - - cmd: "WaitRobotTask47"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 4. 带着电池收回（任务46）
+      - - cmd: "ExecuteRobotTask46"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_c"
+      - - cmd: "WaitRobotTask46"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToPutSlotBattery_4"
+    desc: "放右侧4电池仓电池"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 到槽位上方（任务44）
+      - - cmd: "ExecuteRobotTask44"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_a"
+      - - cmd: "WaitRobotTask44"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 伸入仓位（任务45），到位后开爪放下
+      - - cmd: "ExecuteRobotTask45"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_a"
+      - - cmd: "WaitRobotTask45"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "ExecuteRobotTask61"
+          timeout: 8000
+          fundesc: "执行t_right_repush_a"
+      - - cmd: "WaitRobotTask61"
+          timeout: 60000
+          fundesc: "等待到达v_right_repush_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 收回（任务44）
+      - - cmd: "ExecuteRobotTask44"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_a"
+      - - cmd: "WaitRobotTask44"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_a"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 回到右侧安全点（任务11 / v_pick_up_right_slot_b）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToPutSlotBattery_5"
+    desc: "放右侧5电池仓电池"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 到槽位上方（任务11）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 伸入仓位（任务12），到位后开爪放下
+      - - cmd: "ExecuteRobotTask12"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_b"
+      - - cmd: "WaitRobotTask12"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "ExecuteRobotTask62"
+          timeout: 8000
+          fundesc: "执行t_right_repush_b"
+      - - cmd: "WaitRobotTask62"
+          timeout: 60000
+          fundesc: "等待到达v_right_repush_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 收回（任务11）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToPutSlotBattery_6"
+    desc: "放右侧6电池仓电池"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 到槽位上方（任务46）
+      - - cmd: "ExecuteRobotTask46"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_c"
+      - - cmd: "WaitRobotTask46"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 伸入仓位（任务47），到位后开爪放下
+      - - cmd: "ExecuteRobotTask47"
+          timeout: 8000
+          fundesc: "执行t_move_to_right_slot_c"
+      - - cmd: "WaitRobotTask47"
+          timeout: 60000
+          fundesc: "等待到达v_move_to_right_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "ExecuteRobotTask63"
+          timeout: 8000
+          fundesc: "执行t_right_repush_c"
+      - - cmd: "WaitRobotTask63"
+          timeout: 60000
+          fundesc: "等待到达v_right_repush_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 收回（任务46）
+      - - cmd: "ExecuteRobotTask46"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_c"
+      - - cmd: "WaitRobotTask46"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_c"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 回到右侧安全点（任务11 / v_pick_up_right_slot_b）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  # ============================================================
+  # 文档《右侧放入电池并开机》流程（结合仓位 B 取放操作，单独一组）
+  # 复用已有 (task_path, variable_path)；仅新增缺失点 30–35
+  # ============================================================
+
+  # 右侧放入电池并开机：开机处分前半 / 再次开关机 / 后半
+  - command: "CmdToPutBatteryBeforePowerOn_2"
+    desc: "右侧取电池放入飞机至关卡扣（开机前半，第一次开机任务53）"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认右侧前后勾手已勾住飞机
+      - - cmd: "WaitBRightUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B前勾手勾住"
+        - cmd: "WaitBRightUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B后勾手勾住"
+      # 放飞机前确认夹爪内有电池
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 推入飞机（任务13），到位后开爪
+      - - cmd: "ExecuteRobotTask13"
+          timeout: 8000
+          fundesc: "执行t_right_to_plane_push_buttery"
+      - - cmd: "WaitRobotTask13"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 升到高点准备（任务14），到位后夹合
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToHandleClose"
+          timeout: 8000
+          fundesc: "电池夹爪到关卡扣闭合点"
+        - cmd: "WaitBatteryGripperToHandleClose"
+          timeout: 60000
+          fundesc: "等电池夹爪到关卡扣闭合点"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 3. 关卡扣（任务30）
+      - - cmd: "ExecuteRobotTask30"
+          timeout: 8000
+          fundesc: "执行t_right_operate_buttery_handle"
+      - - cmd: "WaitRobotTask30"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_on_plane_7"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 第一次开机也用任务53（与重试同一路径）
+      - - cmd: "ExecuteRobotTask53"
+          timeout: 8000
+          fundesc: "执行t_right_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask53"
+          timeout: 60000
+          fundesc: "等待到达v_r_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToOperatePowerKey_2"
+    desc: "右侧再次开机（任务53，t_right_after_operate_handle_operate_key → v_r_af_hd_pow_3）"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask53"
+          timeout: 8000
+          fundesc: "执行t_right_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask53"
+          timeout: 60000
+          fundesc: "等待到达v_r_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToReturnAfterPowerOn_2"
+    desc: "右侧开机后回准备点再回槽位上方（开机后半）"
+    seq_grp:
+      # 1. 退回准备点（任务14）
+
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 回槽位上方（任务11）
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+          
+  - command: "CmdToPutBatteryNoPowerOn_2"
+    desc: "右侧取电池放入飞机（不开机）"
+    seq_grp:
+      # 放飞机前确认夹爪内有电池
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+     # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认右侧前后勾手已勾住飞机
+      - - cmd: "WaitBRightUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B前勾手勾住"
+        - cmd: "WaitBRightUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B后勾手勾住"
+      # 1. 推入飞机（任务13），到位后开爪
+      - - cmd: "ExecuteRobotTask13"
+          timeout: 8000
+          fundesc: "执行t_right_to_plane_push_buttery"
+      - - cmd: "WaitRobotTask13"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 升到高点准备（任务14），到位后夹合
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToHandleClose"
+          timeout: 8000
+          fundesc: "电池夹爪到关卡扣闭合点"
+        - cmd: "WaitBatteryGripperToHandleClose"
+          timeout: 60000
+          fundesc: "等电池夹爪到关卡扣闭合点"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 3. 关卡扣（任务30）
+      - - cmd: "ExecuteRobotTask30"
+          timeout: 8000
+          fundesc: "执行t_right_operate_buttery_handle"
+      - - cmd: "WaitRobotTask30"
+          timeout: 60000
+          fundesc: "等待到达v_right_power_on_plane_7"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 退回准备点（任务14）
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 5. 回槽位上方（任务11）
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+
+  # 右侧关机并取回：关机处分前半 / 关机 / 重试(CmdToRightOperatePowerKey) / 后半
+  - command: "CmdToPowerOffBeforeKey_2"
+    desc: "右侧关机前到位（槽位上方→准备点，第一次关机任务54）"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认右侧前后勾手已勾住飞机
+      - - cmd: "WaitBRightUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B前勾手勾住"
+        - cmd: "WaitBRightUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B后勾手勾住"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 到槽位上方（任务11）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 升到准备点（任务14）
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+    #   - - cmd: "BatteryGripperToNear"
+    #       timeout: 8000
+    #       fundesc: "电池夹爪到电池附近"
+    #     - cmd: "WaitBatteryGripperToNear"
+    #       timeout: 60000
+    #       fundesc: "等电池夹爪到电池附近"
+    #   - - cmd: "SleepMs"
+    #       timeout: 1000
+    #       fundesc: "延时1s"
+    #   - - cmd: "BatteryGripperformServoDisable"
+    #       timeout: 8000
+    #       fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 第一次关机也用任务54（与重试同一路径）
+      - - cmd: "ExecuteRobotTask54"
+          timeout: 8000
+          fundesc: "执行t_right_operate_plane_power_key"
+      - - cmd: "WaitRobotTask54"
+          timeout: 60000
+          fundesc: "等待到达v_right_operate_buttery_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToPowerOffPlane_2"
+    desc: "右侧再次关机（任务54，t_right_operate_plane_power_key → v_right_operate_buttery_2）"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask54"
+          timeout: 8000
+          fundesc: "执行t_right_operate_plane_power_key"
+      - - cmd: "WaitRobotTask54"
+          timeout: 60000
+          fundesc: "等待到达v_right_operate_buttery_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRetrieveAfterPowerOff_2"
+    desc: "右侧关机后取回电池回槽位上方"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认右侧前后勾手已勾住飞机
+      - - cmd: "WaitBRightUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B前勾手勾住"
+        - cmd: "WaitBRightUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B后勾手勾住"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 复位高点（任务33），到点开爪
+      - - cmd: "ExecuteRobotTask33"
+          timeout: 8000
+          fundesc: "执行t_right_power_off_reset_high"
+      - - cmd: "WaitRobotTask33"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 再上高度（任务14）
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 检测把手（任务55）→ 等电池杆传感器 → 继续推起（任务56）
+      - - cmd: "ExecuteRobotTask55"
+          timeout: 8000
+          fundesc: "执行t_right_check_handle_status"
+      - - cmd: "WaitRobotTask55"
+          timeout: 60000
+          fundesc: "等待到达v_right_open_buttery_5"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池杆检测反馈（把手拉起）"
+      - - cmd: "ExecuteRobotTask56"
+          timeout: 8000
+          fundesc: "执行t_right_open_handle_continue"
+      - - cmd: "WaitRobotTask56"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 飞机上取电池准备（任务18）
+      - - cmd: "ExecuteRobotTask18"
+          timeout: 8000
+          fundesc: "执行t_right_get_buttery_plane"
+      - - cmd: "WaitRobotTask18"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_orign"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 5. 向下取电池抬起（任务19）
+      - - cmd: "ExecuteRobotTask19"
+          timeout: 8000
+          fundesc: "执行t_right_down_get_buttery_up"
+      - - cmd: "WaitRobotTask19"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRetrieveBatteryNoPowerOff_2"
+    desc: "右侧取回飞机上电池（不关机）"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认右侧前后勾手已勾住飞机
+      - - cmd: "WaitBRightUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B前勾手勾住"
+        - cmd: "WaitBRightUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机B后勾手勾住"
+      # 取飞机前确认夹爪内无电池、电池挡杆未触发
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池挡杆未触发"
+      # 1. 到槽位上方（任务11）
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 升到准备点（任务14）
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 检测把手（任务55）→ 等电池杆传感器 → 继续推起（任务56）
+      - - cmd: "ExecuteRobotTask55"
+          timeout: 8000
+          fundesc: "执行t_right_check_handle_status"
+      - - cmd: "WaitRobotTask55"
+          timeout: 60000
+          fundesc: "等待到达v_right_open_buttery_5"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池杆检测反馈（把手拉起）"
+      - - cmd: "ExecuteRobotTask56"
+          timeout: 8000
+          fundesc: "执行t_right_open_handle_continue"
+      - - cmd: "WaitRobotTask56"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_push_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 飞机上取电池准备（任务18）
+      - - cmd: "ExecuteRobotTask18"
+          timeout: 8000
+          fundesc: "执行t_right_get_buttery_plane"
+      - - cmd: "WaitRobotTask18"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_orign"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 5. 向下取电池抬起（任务19）
+      - - cmd: "ExecuteRobotTask19"
+          timeout: 8000
+          fundesc: "执行t_right_down_get_buttery_up"
+      - - cmd: "WaitRobotTask19"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+
+  # 左侧放入电池并开机：开机处分前半 / 再次开关机 / 后半（后半只回任务25）
+  - command: "CmdToPutBatteryBeforePowerOn_1"
+    desc: "左侧取电池放入飞机至关卡扣（开机前半，第一次开机任务57）" #todo 改
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认左侧前后勾手已勾住飞机
+      - - cmd: "WaitALeftUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A前勾手勾住"
+        - cmd: "WaitALeftUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A后勾手勾住"
+      # 放飞机前确认夹爪内有电池
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 推入飞机（任务22），到位后开爪
+      - - cmd: "ExecuteRobotTask22"
+          timeout: 8000
+          fundesc: "执行t_move_left_plane_push_buttery"
+      - - cmd: "WaitRobotTask22"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_point_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 升到准备点（任务23），到位后夹合
+      - - cmd: "ExecuteRobotTask23"
+          timeout: 8000
+          fundesc: "执行t_left_plane_up_prepare"
+      - - cmd: "WaitRobotTask23"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToHandleClose"
+          timeout: 8000
+          fundesc: "电池夹爪到关卡扣闭合点"
+        - cmd: "WaitBatteryGripperToHandleClose"
+          timeout: 60000
+          fundesc: "等电池夹爪到关卡扣闭合点"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 3. 关卡扣（任务34）
+      - - cmd: "ExecuteRobotTask34"
+          timeout: 8000
+          fundesc: "执行t_left_operate_buttery_handle"
+      - - cmd: "WaitRobotTask34"
+          timeout: 60000
+          fundesc: "等待到达v_left_plane_turn_step_7"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 第一次开机也用任务57（与重试同一路径）
+      - - cmd: "ExecuteRobotTask57"
+          timeout: 8000
+          fundesc: "执行t_left_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask57"
+          timeout: 60000
+          fundesc: "等待到达v_l_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToOperatePowerKey_1"
+    desc: "左侧再次开机（任务57，t_left_after_operate_handle_operate_key → v_l_af_hd_pow_3）"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask57"
+          timeout: 8000
+          fundesc: "执行t_left_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask57"
+          timeout: 60000
+          fundesc: "等待到达v_l_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToReturnAfterPowerOn_1"
+    desc: "左侧开机后退回准备点（任务25）"
+    seq_grp:
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+      - - cmd: "ExecuteRobotTask25"
+          timeout: 8000
+          fundesc: "执行t_left_move_back_prepare"
+      - - cmd: "WaitRobotTask25"
+          timeout: 60000
+          fundesc: "等待到达v_left_butty_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+          
+
+          
+  - command: "CmdToPutBatteryNoPowerOn_1"
+    desc: "左侧取电池放入飞机（不开机）"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认左侧前后勾手已勾住飞机
+      - - cmd: "WaitALeftUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A前勾手勾住"
+        - cmd: "WaitALeftUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A后勾手勾住"
+      # 放飞机前确认夹爪内有电池
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      # 1. 推入飞机（任务22），到位后开爪
+      - - cmd: "ExecuteRobotTask22"
+          timeout: 8000
+          fundesc: "执行t_move_left_plane_push_buttery"
+      - - cmd: "WaitRobotTask22"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_point_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 升到准备点（任务23），到位后夹合
+      - - cmd: "ExecuteRobotTask23"
+          timeout: 8000
+          fundesc: "执行t_left_plane_up_prepare"
+      - - cmd: "WaitRobotTask23"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToHandleClose"
+          timeout: 8000
+          fundesc: "电池夹爪到关卡扣闭合点"
+        - cmd: "WaitBatteryGripperToHandleClose"
+          timeout: 60000
+          fundesc: "等电池夹爪到关卡扣闭合点"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 3. 关卡扣（任务34）
+      - - cmd: "ExecuteRobotTask34"
+          timeout: 8000
+          fundesc: "执行t_left_operate_buttery_handle"
+      - - cmd: "WaitRobotTask34"
+          timeout: 60000
+          fundesc: "等待到达v_left_plane_turn_step_7"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 4. 退回准备点（任务25，不开机）
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+      - - cmd: "ExecuteRobotTask25"
+          timeout: 8000
+          fundesc: "执行t_left_move_back_prepare"
+      - - cmd: "WaitRobotTask25"
+          timeout: 60000
+          fundesc: "等待到达v_left_butty_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+          
+  # 左侧关机并取回：关机处分前半 / 关机 / 重试(CmdToLeftOperatePowerKey) / 后半
+  - command: "CmdToPowerOffBeforeKey_1"
+    desc: "左侧关机前到位（槽位上方→准备点夹合→任务35第一次关机）"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认左侧前后勾手已勾住飞机
+      - - cmd: "WaitALeftUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A前勾手勾住"
+        - cmd: "WaitALeftUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A后勾手勾住"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 开爪 → 槽位上方（任务20）
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 升到准备点（任务23），到位后夹合
+      - - cmd: "ExecuteRobotTask23"
+          timeout: 8000
+          fundesc: "执行t_left_plane_up_prepare"
+      - - cmd: "WaitRobotTask23"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+    #   - - cmd: "BatteryGripperToNear"
+    #       timeout: 8000
+    #       fundesc: "电池夹爪到电池附近"
+    #     - cmd: "WaitBatteryGripperToNear"
+    #       timeout: 60000
+    #       fundesc: "等电池夹爪到电池附近"
+    #   - - cmd: "SleepMs"
+    #       timeout: 1000
+    #       fundesc: "延时1s"
+    #   - - cmd: "BatteryGripperformServoDisable"
+    #       timeout: 8000
+    #       fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 第一次关机也用任务35（与重试同一路径）
+      - - cmd: "ExecuteRobotTask35"
+          timeout: 8000
+          fundesc: "执行t_left_operate_plane_power_key"
+      - - cmd: "WaitRobotTask35"
+          timeout: 60000
+          fundesc: "等待到达v_left_operate_buttery_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToPowerOffPlane_1"
+    desc: "左侧再次关机（任务35，t_left_operate_plane_power_key → v_left_operate_buttery_2）"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask35"
+          timeout: 8000
+          fundesc: "执行t_left_operate_plane_power_key"
+      - - cmd: "WaitRobotTask35"
+          timeout: 60000
+          fundesc: "等待到达v_left_operate_buttery_2"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRetrieveAfterPowerOff_1"
+    desc: "左侧关机后开仓取回电池送回槽位"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认左侧前后勾手已勾住飞机
+      - - cmd: "WaitALeftUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A前勾手勾住"
+        - cmd: "WaitALeftUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A后勾手勾住"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      # 1. 检测把手（任务51）→ 等电池杆传感器 → 继续推起（任务52），到位后开爪
+      - - cmd: "ExecuteRobotTask51"
+          timeout: 8000
+          fundesc: "执行t_left_check_handle_status"
+      - - cmd: "WaitRobotTask51"
+          timeout: 60000
+          fundesc: "等待到达v_left_get_plane_batty_5"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池杆检测反馈（把手拉起）"
+      - - cmd: "ExecuteRobotTask52"
+          timeout: 8000
+          fundesc: "执行t_left_open_handle_continue"
+      - - cmd: "WaitRobotTask52"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 2. 取出电池（任务28），到位后合爪
+      - - cmd: "ExecuteRobotTask28"
+          timeout: 8000
+          fundesc: "执行t_remove_battery_1"
+      - - cmd: "WaitRobotTask28"
+          timeout: 60000
+          fundesc: "等待到达v_left_remove_battery_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 3. 拔出电池到准备移动高度（任务39）
+      - - cmd: "ExecuteRobotTask39"
+          timeout: 8000
+          fundesc: "执行t_left_get_buttery_up"
+      - - cmd: "WaitRobotTask39"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRetrieveBatteryNoPowerOff_1"
+    desc: "左侧取回飞机上电池（不关机）"
+    seq_grp:
+      # 两侧升降平台须在原点（动一侧也要两边都在）
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      # 确认左侧前后勾手已勾住飞机
+      - - cmd: "WaitALeftUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A前勾手勾住"
+        - cmd: "WaitALeftUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "等无人机A后勾手勾住"
+      # 取飞机前确认夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池挡杆未触发"
+      # 1. 开爪 → 槽位上方（任务20）
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 2. 升到准备点（任务23），到位后夹合
+      - - cmd: "ExecuteRobotTask23"
+          timeout: 8000
+          fundesc: "执行t_left_plane_up_prepare"
+      - - cmd: "WaitRobotTask23"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 3. 检测把手（任务51）→ 等电池杆传感器 → 继续推起（任务52），到位后开爪（跳过关机）
+      - - cmd: "ExecuteRobotTask51"
+          timeout: 8000
+          fundesc: "执行t_left_check_handle_status"
+      - - cmd: "WaitRobotTask51"
+          timeout: 60000
+          fundesc: "等待到达v_left_get_plane_batty_5"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池杆检测反馈（把手拉起）"
+      - - cmd: "ExecuteRobotTask52"
+          timeout: 8000
+          fundesc: "执行t_left_open_handle_continue"
+      - - cmd: "WaitRobotTask52"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+#      - - cmd: "BatteryGripperToOrigin"
+#          timeout: 8000
+#          fundesc: "电池夹爪回原点"
+#        - cmd: "WaitBatteryGripperToOrigin"
+#          timeout: 60000
+#          fundesc: "等电池夹爪回原点"
+#      - - cmd: "WaitBatteryGripperOriginFeedback"
+#          timeout: 8000
+#          fundesc: "等电池夹爪原点反馈"
+#      - - cmd: "SleepMs"
+#          timeout: 500
+#          fundesc: "延时500ms"
+#      - - cmd: "BatteryGripperformServoDisable"
+#          timeout: 8000
+#          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      # 4. 取出电池（任务28），到位后合爪
+      - - cmd: "ExecuteRobotTask28"
+          timeout: 8000
+          fundesc: "执行t_remove_battery_1"
+      - - cmd: "WaitRobotTask28"
+          timeout: 60000
+          fundesc: "等待到达v_left_remove_battery_1"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 100
+          fundesc: "延时100ms"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池（走力矩）"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1000ms"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池（力矩到达）"
+      # 5. 拔出电池到准备移动高度（任务39）
+      - - cmd: "ExecuteRobotTask39"
+          timeout: 8000
+          fundesc: "执行t_left_get_buttery_up"
+      - - cmd: "WaitRobotTask39"
+          timeout: 60000
+          fundesc: "等待到达v_move_left_plane_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+
+  - command: "CmdToOperatePowerFromPrepare_2"
+    desc: "右侧从准备点执行开关机"
+    seq_grp:
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      - - cmd: "WaitRightSafePoint"
+          timeout: 8000
+          fundesc: "等待右安全点v_pick_up_right_slot_b"
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      - - cmd: "ExecuteRobotTask53"
+          timeout: 8000
+          fundesc: "执行t_right_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask53"
+          timeout: 60000
+          fundesc: "等待到达v_r_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToOperatePowerFromPrepare_1"
+    desc: "左侧从准备点执行开关机"
+    seq_grp:
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      - - cmd: "WaitLeftSafePoint"
+          timeout: 8000
+          fundesc: "等待左安全点v_pick_up_left_slot_b"
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      - - cmd: "ExecuteRobotTask57"
+          timeout: 8000
+          fundesc: "执行t_left_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask57"
+          timeout: 60000
+          fundesc: "等待到达v_l_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToOperatePowerFromPrepareReturn_2"
+    desc: "右侧从准备点开关机后回准备点再回安全点"
+    seq_grp:
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      - - cmd: "WaitRightSafePoint"
+          timeout: 8000
+          fundesc: "等待右安全点v_pick_up_right_slot_b"
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      - - cmd: "ExecuteRobotTask53"
+          timeout: 8000
+          fundesc: "执行t_right_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask53"
+          timeout: 60000
+          fundesc: "等待到达v_r_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 取电池放飞机第三步：退回准备点（任务14）
+      - - cmd: "ExecuteRobotTask14"
+          timeout: 8000
+          fundesc: "执行t_right_plane_up_prepare"
+      - - cmd: "WaitRobotTask14"
+          timeout: 60000
+          fundesc: "等待到达v_right_buttery_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 回槽位上方（任务11 / v_pick_up_right_slot_b）
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToOperatePowerFromPrepareReturn_1"
+    desc: "左侧从准备点开关机后退回准备点"
+    seq_grp:
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      - - cmd: "WaitLeftSafePoint"
+          timeout: 8000
+          fundesc: "等待左安全点v_pick_up_left_slot_b"
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      - - cmd: "ExecuteRobotTask57"
+          timeout: 8000
+          fundesc: "执行t_left_after_operate_handle_operate_key"
+      - - cmd: "WaitRobotTask57"
+          timeout: 60000
+          fundesc: "等待到达v_l_af_hd_pow_3"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+      # 取电池放飞机第三步：退回准备点（任务25）
+      - - cmd: "ExecuteRobotTask25"
+          timeout: 8000
+          fundesc: "执行t_left_move_back_prepare"
+      - - cmd: "WaitRobotTask25"
+          timeout: 60000
+          fundesc: "等待到达v_left_butty_prepare"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "WaitLeftSafePoint"
+    desc: "等待左安全点(v_pick_up_left_slot_b，在线且无任务)"
+    seq_grp:
+      - - cmd: "WaitLeftSafePoint"
+          timeout: 8000
+          fundesc: "等待左安全点v_pick_up_left_slot_b"
+
+  - command: "WaitRightSafePoint"
+    desc: "等待右安全点(v_pick_up_right_slot_b，在线且无任务)"
+    seq_grp:
+      - - cmd: "WaitRightSafePoint"
+          timeout: 8000
+          fundesc: "等待右安全点v_pick_up_right_slot_b"
+
+  - command: "WaitEitherSafePoint"
+    desc: "等待左或右安全点(任一到位即可)"
+    seq_grp:
+      - - cmd: "WaitEitherSafePoint"
+          timeout: 8000
+          fundesc: "等待左或右安全点任一到位"
+
+  - command: "CmdToLeftSafeToRightSafe"
+    desc: "左安全点到右安全点"
+    seq_grp:
+      # 夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      - - cmd: "WaitLeftSafePoint"
+          timeout: 8000
+          fundesc: "等待左安全点v_pick_up_left_slot_b"
+      # start
+        - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+      - - cmd: "ExecuteRobotTask48"
+          timeout: 8000
+          fundesc: "执行t_left_to_right"
+      - - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+        - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 60000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitRobotTask48"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToRightSafeToLeftSafe"
+    desc: "右安全点到左安全点"
+    seq_grp:
+      # 夹爪内无电池
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+      - - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等左升降平台回原点"
+        - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等右升降平台回原点"
+        - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      - - cmd: "WaitRightSafePoint"
+          timeout: 8000
+          fundesc: "等待右安全点v_pick_up_right_slot_b"
+        # start
+        - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+      - - cmd: "ExecuteRobotTask49"
+          timeout: 8000
+          fundesc: "执行t_right_to_left"
+      - - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+        - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 60000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+      - - cmd: "WaitRobotTask49"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  # 先确认夹爪无电池、电池挡杆未触发，再判相对 pickupB 的 xyz 安全窗（xy±200mm、z±50mm），失败返回 212345699；通过后才回准备点
+  - command: "CmdToSafeReturnLeftPickupB"
+    desc: "安全回左准备点pickupB"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池挡杆未触发"
+      - - cmd: "CheckSafeReturnOriginLeftPickupB"
+          timeout: 8000
+          fundesc: "判断相对左pickupB回准备点是否安全"
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToSafeReturnRightPickupB"
+    desc: "安全回右准备点pickupB"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperNoClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内无电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等电池挡杆未触发"
+      - - cmd: "CheckSafeReturnOriginRightPickupB"
+          timeout: 8000
+          fundesc: "判断相对右pickupB回准备点是否安全"
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  # 不判断安全窗，直接回准备点pickupB
+  - command: "CmdToReturnLeftPickupB"
+    desc: "直接回左准备点pickupB（不判安全）"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask20"
+          timeout: 8000
+          fundesc: "执行t_pick_up_left_slot_b"
+      - - cmd: "WaitRobotTask20"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_left_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  - command: "CmdToReturnRightPickupB"
+    desc: "直接回右准备点pickupB（不判安全）"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask11"
+          timeout: 8000
+          fundesc: "执行t_pick_up_right_slot_b"
+      - - cmd: "WaitRobotTask11"
+          timeout: 60000
+          fundesc: "等待到达v_pick_up_right_slot_b"
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 8000
+          fundesc: "等待机械臂任务结束"
+
+  

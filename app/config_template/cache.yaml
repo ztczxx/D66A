@@ -1,0 +1,8 @@
+host: "127.0.0.1" #             Required.
+port: 6379 #                   Optional. The default port is 6379.
+password: "RvC0PVws3DeyU62M" # Optional. No password by default.
+db: 0 #                        // Optional. Use the 0th database by default.
+socket_timeout_ms: 1000
+pool_size: 100 #; // Pool size, i.e. max number of connections.
+pool_wait_timeout_ms: 100
+pool_connection_lifetime_sec: 600 # std::chrono::minutes(10);

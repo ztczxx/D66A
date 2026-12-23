@@ -1,0 +1,32 @@
+- logger_name: std_log # 日志名称需要和程序对上，不要随意修改
+  log_path: console  # 日志路径为 console 打印到控制台并忽略文件名
+  filename: std.log
+  level: info # trace debug info wran err critical off n_levels
+  pattern: "%^[%Y-%m-%d %H:%M:%S.%e] [%-8l] %v%$"
+  max_file_size: 52428800 # 50MB
+  max_files: 20
+  rotate_on_open: false
+- logger_name: std_file_log
+  log_path: /home/xlink/D66/logs/
+  filename: action.log
+  level: info # trace debug info wran err critical off n_levels
+  pattern: "%^[%Y-%m-%d %H:%M:%S.%e] [%-8l] %v%$"
+  max_file_size: 52428800 # 50MB
+  max_files: 20
+  rotate_on_open: false
+- logger_name: modbus_log
+  log_path: /home/xlink/D66/logs/
+  filename: modbus_log.log
+  level: info # trace debug info wran err critical off n_levels
+  pattern: "%^[%Y-%m-%d %H:%M:%S.%e] [%-8l] %v%$"
+  max_file_size: 52428800 # 50MB
+  max_files: 20
+  rotate_on_open: false
+- logger_name: robot_log
+  log_path: /home/xlink/D66/logs/
+  filename: robot.log
+  level: info # trace debug info wran err critical off n_levels
+  pattern: "%^[%Y-%m-%d %H:%M:%S.%e] [%-8l] %v%$"
+  max_file_size: 52428800 # 50MB
+  max_files: 20
+  rotate_on_open: false

@@ -1,0 +1,6 @@
+# 机械臂本地代理（elibot_control ControlService），机巢只走 ZMQ，不直连臂
+enabled: true
+endpoint: "tcp://127.0.0.1:5556"
+poll_cycle_ms: 500          # 状态轮询周期
+recv_timeout_ms: 1000       # 单次 ZMQ 收包超时
+retry_count: 3              # 连续失败次数；达到后才清缓存（单次超时不立刻当掉线）

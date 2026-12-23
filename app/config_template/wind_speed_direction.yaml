@@ -1,0 +1,10 @@
+# - id: 1
+#   name: "A"
+#   port_name: "serial9"
+#   slave_id: 0x01
+#   notes: "风速1"
+# - id: 2
+#   name: "B"
+#   port_name: "serial9"
+#   slave_id: 0x02
+#   notes: "风向1"

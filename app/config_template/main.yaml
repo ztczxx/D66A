@@ -1,0 +1,4 @@
+command_bind_context_num: 5
+command_bind_address: tcp://0.0.0.0:9998
+service_ip_address: 0.0.0.0
+service_ip_port: 9999

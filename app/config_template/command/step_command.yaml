@@ -1,0 +1,1065 @@
+version: "1.0"
+# timeout : ms
+commands:
+  - command: "StepOpenLeftCabinDoor"
+    desc: "开左顶盖门"
+    seq_grp: # TopDoorOpen
+      - - cmd: "ALeftTopCoverToOrigin"
+          timeout: 8000
+          fundesc: "左仓门顶盖回原点"
+        - cmd: "WaitALeftTopCoverToOrigin"
+          timeout: 60000
+          fundesc: "等左仓门顶盖回原点"
+      - - cmd: "WaitTopCoverAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左顶盖原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ACoverformServoDisable"
+          timeout: 8000
+          fundesc: "左顶盖伺服失能"
+
+  - command: "StepOpenRightCabinDoor"
+    desc: "开右顶盖门"
+    seq_grp: # TopDoorOpen
+      - - cmd: "BRightTopCoverToOrigin"
+          timeout: 8000
+          fundesc: "右仓门顶盖回原点"
+        - cmd: "WaitBRightTopCoverToOrigin"
+          timeout: 60000
+          fundesc: "等右仓门顶盖回原点"
+      - - cmd: "WaitTopCoverBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右顶盖原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BCoverformServoDisable"
+          timeout: 8000
+          fundesc: "右顶盖伺服失能"
+
+  - command: "StepFrontBackClampToOrigin"
+    desc: "前后井字夹回原点"
+    seq_grp:  # FrontBackClampToOrigin
+      - - cmd: "FrontBackClampToOrigin"
+          timeout: 8000
+          fundesc: "前后井字夹回原点"
+        - cmd: "WaitFrontBackClampToOrigin"
+          timeout: 60000  
+          fundesc: "等前后井字夹回原点"
+      - - cmd: "WaitFrontRearClampOriginFeedback"
+          timeout: 8000
+          fundesc: "等前后井字夹原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "FrontBackClampformServoDisable"
+          timeout: 8000
+          fundesc: "前后井字夹伺服失能"
+
+  - command: "StepLeftClampToOrigin"
+    desc: "左井字夹回原点"
+    seq_grp:  # LeftClampToOrigin
+      - - cmd: "LeftClampToOrigin"
+          timeout: 8000
+          fundesc: "左井字夹回原点"
+        - cmd: "WaitLeftClampToOrigin"
+          timeout: 60000
+          fundesc: "等左井字夹回原点"
+      - - cmd: "WaitLeftClampOriginFeedback"
+          timeout: 8000
+          fundesc: "等左井字夹原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "LeftClampformServoDisable"
+          timeout: 8000
+          fundesc: "左井字夹伺服失能"
+
+  - command: "StepRightClampToOrigin"
+    desc: "右井字夹回原点"
+    seq_grp:  # RightClampToOrigin
+      - - cmd: "RightClampToOrigin"
+          timeout: 8000
+          fundesc: "右井字夹回原点"
+        - cmd: "WaitRightClampToOrigin"
+          timeout: 60000
+          fundesc: "等右井字夹回原点"
+      - - cmd: "WaitRightClampOriginFeedback"
+          timeout: 8000
+          fundesc: "等右井字夹原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "RightClampformServoDisable"
+          timeout: 8000
+          fundesc: "右夹伺服失能"
+
+  - command: "StepALeftTopCoverClose"
+    desc: "左仓门顶盖关闭"
+    seq_grp:  # ALeftTopCoverClose
+      - - cmd: "ALeftTopCoverClose"
+          timeout: 8000
+          fundesc: "左仓门顶盖关闭"
+        - cmd: "WaitALeftTopCoverClose"
+          timeout: 60000
+          fundesc: "等左仓门顶盖关闭"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ACoverformServoDisable"
+          timeout: 8000
+          fundesc: "左顶盖伺服失能"
+
+  - command: "StepALeftTopCoverToMiddle"
+    desc: "左仓门顶盖到中间位置"
+    seq_grp:  # ALeftTopCoverToMiddle
+      - - cmd: "ALeftTopCoverToMiddle"
+          timeout: 8000
+          fundesc: "左仓门顶盖到中间位置"
+        - cmd: "WaitALeftTopCoverToMiddle"
+          timeout: 60000
+          fundesc: "等左仓门顶盖到中间位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ACoverformServoDisable"
+          timeout: 8000
+          fundesc: "左顶盖伺服失能"
+
+  - command: "StepALeftUavFrontBackClamp"
+    desc: "A_前后井字夹夹持"
+    seq_grp:  # ALeftUavFrontBackClamp
+      - - cmd: "ALeftUavFrontBackClamp"
+          timeout: 8000
+          fundesc: "左飞机前后井字夹夹持"
+        - cmd: "WaitALeftUavFrontBackClamp"
+          timeout: 60000
+          fundesc: "等左飞机前后井字夹夹持"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "FrontBackClampformServoDisable"
+          timeout: 8000
+          fundesc: "前后井字夹伺服失能"
+
+  - command: "StepALeftUavLeftClamp"
+    desc: "A_左井字夹夹持"
+    seq_grp:  # ALeftUavLeftClamp
+      - - cmd: "ALeftUavLeftClamp"
+          timeout: 8000
+          fundesc: "左飞机左井字夹夹持"
+        - cmd: "WaitALeftUavLeftClamp"
+          timeout: 60000
+          fundesc: "等左飞机左井字夹夹持"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "LeftClampformServoDisable"
+          timeout: 8000
+          fundesc: "左井字夹伺服失能"
+
+  - command: "StepALeftUavRightClamp"
+    desc: "A_右井字夹夹持"
+    seq_grp:  # ALeftUavRightClamp
+      - - cmd: "ALeftUavRightClamp"
+          timeout: 8000
+          fundesc: "左飞机右井字夹夹持"
+        - cmd: "WaitALeftUavRightClamp"
+          timeout: 60000
+          fundesc: "等左飞机右井字夹夹持"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "RightClampformServoDisable"
+          timeout: 8000
+          fundesc: "右夹伺服失能"
+
+  - command: "StepAUavLeftClampRePush"
+    desc: "A_左井字夹复推"
+    seq_grp:  # AUavLeftClampRePush
+      - - cmd: "AUavLeftClampRePush"
+          timeout: 8000
+          fundesc: "左飞机左井字夹复推"
+        - cmd: "WaitAUavLeftClampRePush"
+          timeout: 60000
+          fundesc: "等左飞机左井字夹复推"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "LeftClampformServoDisable"
+          timeout: 8000
+          fundesc: "左井字夹伺服失能"
+
+#  - command: "StepAUavRightClampRePush"
+#    desc: "A_右井字夹复推"
+#    seq_grp:  # AUavRightClampRePush
+#      - - cmd: "AUavRightClampRePush"
+#          timeout: 8000
+#          fundesc: "左飞机右井字夹复推"
+#        - cmd: "WaitAUavRightClampRePush"
+#          timeout: 60000
+#          fundesc: "等左飞机右井字夹复推"
+#      - - cmd: "SleepMs"
+#          timeout: 500
+#          fundesc: "延时500ms"
+#      - - cmd: "RightClampformServoDisable"
+#          timeout: 8000
+#          fundesc: "右夹伺服失能"
+
+  - command: "StepBRightTopCoverClose"
+    desc: "右仓门顶盖关闭"
+    seq_grp:  # BRightTopCoverClose
+      - - cmd: "BRightTopCoverClose"
+          timeout: 8000
+          fundesc: "右仓门顶盖关闭"
+        - cmd: "WaitBRightTopCoverClose"
+          timeout: 60000
+          fundesc: "等右仓门顶盖关闭"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BCoverformServoDisable"
+          timeout: 8000
+          fundesc: "右顶盖伺服失能"
+
+  - command: "StepBRightTopCoverToMiddle"
+    desc: "右仓门顶盖到中间位置"
+    seq_grp:  # BRightTopCoverToMiddle
+      - - cmd: "BRightTopCoverToMiddle"
+          timeout: 8000
+          fundesc: "右仓门顶盖到中间位置"
+        - cmd: "WaitBRightTopCoverToMiddle"
+          timeout: 60000
+          fundesc: "等右仓门顶盖到中间位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BCoverformServoDisable"
+          timeout: 8000
+          fundesc: "右顶盖伺服失能"
+
+  - command: "StepBRightUavFrontBackClamp"
+    desc: "B_前后井字夹夹持"
+    seq_grp:  # BRightUavFrontBackClamp
+      - - cmd: "BRightUavFrontBackClamp"
+          timeout: 8000
+          fundesc: "右飞机前后井字夹夹持"
+        - cmd: "WaitBRightUavFrontBackClamp"
+          timeout: 60000
+          fundesc: "等右飞机前后井字夹夹持"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "FrontBackClampformServoDisable"
+          timeout: 8000
+          fundesc: "前后井字夹伺服失能"
+
+  - command: "StepBRightUavLeftClamp"
+    desc: "B_左井字夹夹持"
+    seq_grp:  # BRightUavLeftClamp
+      - - cmd: "BRightUavLeftClamp"
+          timeout: 8000
+          fundesc: "右飞机左井字夹夹持"
+        - cmd: "WaitBRightUavLeftClamp"
+          timeout: 60000
+          fundesc: "等右飞机左井字夹夹持"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "LeftClampformServoDisable"
+          timeout: 8000
+          fundesc: "左井字夹伺服失能"
+
+  - command: "StepBRightUavRightClamp"
+    desc: "B_右井字夹夹持"
+    seq_grp:  # BRightUavRightClamp
+      - - cmd: "BRightUavRightClamp"
+          timeout: 8000
+          fundesc: "右飞机右井字夹夹持"
+        - cmd: "WaitBRightUavRightClamp"
+          timeout: 60000
+          fundesc: "等右飞机右井字夹夹持"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "RightClampformServoDisable"
+          timeout: 8000
+          fundesc: "右夹伺服失能"
+
+#  - command: "StepBUavLeftClampRePush"
+#    desc: "B_左井字夹复推"
+#    seq_grp:  # BUavLeftClampRePush
+#      - - cmd: "BUavLeftClampRePush"
+#          timeout: 8000
+#          fundesc: "右飞机左井字夹复推"
+#        - cmd: "WaitBUavLeftClampRePush"
+#          timeout: 60000
+#          fundesc: "等右飞机左井字夹复推"
+#      - - cmd: "SleepMs"
+#          timeout: 500
+#          fundesc: "延时500ms"
+#      - - cmd: "LeftClampformServoDisable"
+#          timeout: 8000
+#          fundesc: "左井字夹伺服失能"
+
+  - command: "StepBUavRightClampRePush"
+    desc: "B_右井字夹复推"
+    seq_grp:  # BUavRightClampRePush
+      - - cmd: "BUavRightClampRePush"
+          timeout: 8000
+          fundesc: "右飞机右井字夹复推"
+        - cmd: "WaitBUavRightClampRePush"
+          timeout: 60000
+          fundesc: "等右飞机右井字夹复推"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "RightClampformServoDisable"
+          timeout: 8000
+          fundesc: "右夹伺服失能"
+
+  #平台机构回原点
+  - command: "StepALeftPlatformToOrigin"
+    desc: "左升降平台回原点"
+    seq_grp:
+      - - cmd: "ALeftPlatformToOrigin"
+          timeout: 8000
+          fundesc: "左升降平台回原点"
+        - cmd: "WaitALeftPlatformToOrigin"
+          timeout: 120000
+          fundesc: "等左升降平台回原点"
+      - - cmd: "WaitPlatformAOriginFeedback"
+          timeout: 8000
+          fundesc: "等左升降平台原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "APlatformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A平台升降伺服失能"
+
+  - command: "StepBRightPlatformToOrigin"
+    desc: "右升降平台回原点"
+    seq_grp:
+      - - cmd: "BRightPlatformToOrigin"
+          timeout: 8000
+          fundesc: "右升降平台回原点"
+        - cmd: "WaitBRightPlatformToOrigin"
+          timeout: 120000
+          fundesc: "等右升降平台回原点"
+      - - cmd: "WaitPlatformBOriginFeedback"
+          timeout: 8000
+          fundesc: "等右升降平台原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BPlatformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B平台升降伺服失能"
+
+  - command: "StepALeftRetractBladeLifterToOrigin"
+    desc: "A_收桨叶升降回原点"
+    seq_grp:
+      - - cmd: "ALeftRetractBladeLifterToOrigin"
+          timeout: 8000
+          fundesc: "左收桨叶升降回原点"
+        - cmd: "WaitALeftRetractBladeLifterToOrigin"
+          timeout: 60000
+          fundesc: "等左收桨叶升降回原点"
+      - - cmd: "WaitRetractBladeLifterAOriginFeedback"
+          timeout: 8000
+          fundesc: "等无人机A收桨叶升降伺服原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARetractBladeLifterformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A拨桨升降伺服失能"
+
+  - command: "StepBRightRetractBladeLifterToOrigin"
+    desc: "B_收桨叶升降回原点"
+    seq_grp:
+      - - cmd: "BRightRetractBladeLifterToOrigin"
+          timeout: 8000
+          fundesc: "右收桨叶升降回原点"
+        - cmd: "WaitBRightRetractBladeLifterToOrigin"
+          timeout: 60000
+          fundesc: "等右收桨叶升降回原点"
+      - - cmd: "WaitRetractBladeLifterBOriginFeedback"
+          timeout: 8000
+          fundesc: "等无人机B收桨叶升降伺服原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRetractBladeLifterformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B拨桨升降伺服失能"
+
+  - command: "StepALeftRetractBladeRotateToOrigin"
+    desc: "A_收桨叶旋转回原点"
+    seq_grp:
+      - - cmd: "ALeftRetractBladeRotateToOrigin"
+          timeout: 8000
+          fundesc: "左收桨叶旋转回原点"
+        - cmd: "WaitALeftRetractBladeRotateToOrigin"
+          timeout: 60000
+          fundesc: "等左收桨叶旋转回原点"
+      - - cmd: "WaitRetractBladeRotateAOriginFeedback"
+          timeout: 8000
+          fundesc: "等无人机A收桨叶旋转伺服原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARetractBladeRotateformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A拨桨旋转伺服失能"
+
+  - command: "StepBRightRetractBladeRotateToOrigin"
+    desc: "B_收桨叶旋转回原点"
+    seq_grp:
+      - - cmd: "BRightRetractBladeRotateToOrigin"
+          timeout: 8000
+          fundesc: "右收桨叶旋转回原点"
+        - cmd: "WaitBRightRetractBladeRotateToOrigin"
+          timeout: 60000
+          fundesc: "等右收桨叶旋转回原点"
+      - - cmd: "WaitRetractBladeRotateBOriginFeedback"
+          timeout: 8000
+          fundesc: "等无人机B收桨叶旋转伺服原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRetractBladeRotateformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B拨桨旋转伺服失能"
+
+  - command: "StepALeftUavRightHookHandToOrigin"
+    desc: "A_后勾手回原点"
+    seq_grp:
+      - - cmd: "ARightHookHandToOrigin"
+          timeout: 8000
+          fundesc: "无人机A后勾手回原点"
+        - cmd: "WaitARightHookHandToOrigin"
+          timeout: 60000
+          fundesc: "等无人机A后勾手回原点"
+      - - cmd: "WaitARightHookHandOriginFeedback"
+          timeout: 8000
+          fundesc: "等无人机A后勾手原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARightHookHandformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A后勾手伺服失能"
+
+  - command: "StepALeftUavLeftHookHandToOrigin"
+    desc: "A_前勾手回原点"
+    seq_grp:
+      - - cmd: "ALeftHookHandToOrigin"
+          timeout: 8000
+          fundesc: "无人机A前勾手回原点"
+        - cmd: "WaitALeftHookHandToOrigin"
+          timeout: 60000
+          fundesc: "等无人机A前勾手回原点"
+      - - cmd: "WaitALeftHookHandOriginFeedback"
+          timeout: 8000
+          fundesc: "等无人机A前勾手原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ALeftHookHandformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A前勾手伺服失能"
+
+  - command: "StepBRightUavLeftHookHandToOrigin"
+    desc: "B_前勾手回原点"
+    seq_grp:
+      - - cmd: "BRightUavLeftHookHandToOrigin"
+          timeout: 8000
+          fundesc: "无人机B前勾手回原点"
+        - cmd: "WaitBRightUavLeftHookHandToOrigin"
+          timeout: 60000
+          fundesc: "等无人机B前勾手回原点"
+      - - cmd: "WaitLeftHookHandBOriginFeedback"
+          timeout: 8000
+          fundesc: "等无人机B前勾手原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BLeftHookHandformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B前勾手伺服失能"
+
+  - command: "StepBRightUavRightHookHandToOrigin"
+    desc: "B_后勾手回原点"
+    seq_grp:
+      - - cmd: "BRightUavRightHookHandToOrigin"
+          timeout: 8000
+          fundesc: "无人机B后勾手回原点"
+        - cmd: "WaitBRightUavRightHookHandToOrigin"
+          timeout: 60000
+          fundesc: "等无人机B后勾手回原点"
+      - - cmd: "WaitRightHookHandBOriginFeedback"
+          timeout: 8000
+          fundesc: "等无人机B后勾手原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRightHookHandformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B后勾手伺服失能"
+# 回原点  end 
+
+#无人机A平台相关  start
+  - command: "StepALeftPlatformToTop"
+    desc: "左升降平台到收桨叶位置"
+    seq_grp:
+      - - cmd: "ALeftPlatformToTop"
+          timeout: 8000
+          fundesc: "左升降平台到收桨叶位置"
+        - cmd: "WaitALeftPlatformToTop"
+          timeout: 120000
+          fundesc: "等左升降平台到收桨叶位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "APlatformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A平台升降伺服失能"
+
+  - command: "StepALeftPlatformToWaitUav"
+    desc: "左升降平台到接机位置"
+    seq_grp:
+      - - cmd: "ALeftPlatformToWaitUav"
+          timeout: 8000
+          fundesc: "左升降平台到接机位置"
+        - cmd: "WaitALeftPlatformToWaitUav"
+          timeout: 120000
+          fundesc: "等左升降平台到接机位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "APlatformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A平台升降伺服失能"
+
+  - command: "StepALeftRetractBladeLifterUp"
+    desc: "左收桨叶升降到最高点位置"
+    seq_grp:
+      - - cmd: "ALeftRetractBladeLifterUp"
+          timeout: 8000
+          fundesc: "左收桨叶升降到最高点位置"
+        - cmd: "WaitALeftRetractBladeLifterUp"
+          timeout: 60000
+          fundesc: "等左收桨叶升降到最高点位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARetractBladeLifterformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A拨桨升降伺服失能"
+
+  - command: "StepALeftRetractBladeRotateToRotating"
+    desc: "A_收桨叶旋转到收桨位置"
+    seq_grp:
+      - - cmd: "ALeftRetractBladeRotateToRotating"
+          timeout: 8000
+          fundesc: "左收桨叶旋转到收桨位置"
+        - cmd: "WaitALeftRetractBladeRotateToRotating"
+          timeout: 60000
+          fundesc: "等左收桨叶旋转到收桨位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARetractBladeRotateformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A拨桨旋转伺服失能"
+
+  - command: "StepALeftRetractBladeLifterMidUp"
+    desc: "A_收桨叶升降到中间位置"
+    seq_grp:
+      - - cmd: "ALeftRetractBladeLifterMidUp"
+          timeout: 8000
+          fundesc: "左收桨叶升降到中间位置"
+        - cmd: "WaitALeftRetractBladeLifterMidUp"
+          timeout: 60000
+          fundesc: "等左收桨叶升降到中间位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARetractBladeLifterformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A拨桨升降伺服失能"
+
+  - command: "StepALeftRetractBladeRotateToMidRotating"
+    desc: "A_收桨叶旋转到中间位置"
+    seq_grp:
+      - - cmd: "ALeftRetractBladeRotateToMidRotating"
+          timeout: 8000
+          fundesc: "左收桨叶旋转到中间位置"
+        - cmd: "WaitALeftRetractBladeRotateToMidRotating"
+          timeout: 60000
+          fundesc: "等左收桨叶旋转到中间位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARetractBladeRotateformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A拨桨旋转伺服失能"
+
+
+  - command: "StepALeftRetractBladeLifterFirstUp"
+    desc: "A_收桨叶升降到首次升起位置"
+    seq_grp:
+      - - cmd: "ALeftRetractBladeLifterFirstUp"
+          timeout: 8000
+          fundesc: "左收桨叶升降到首次升起位置"
+        - cmd: "WaitALeftRetractBladeLifterFirstUp"
+          timeout: 60000
+          fundesc: "等左收桨叶升降到首次升起位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARetractBladeLifterformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A拨桨升降伺服失能"
+
+  - command: "StepALeftRetractBladeRotateToFirstRotating"
+    desc: "A_收桨叶旋转首次旋转位置"
+    seq_grp:
+      - - cmd: "ALeftRetractBladeRotateToFirstRotating"
+          timeout: 8000
+          fundesc: "左收桨叶旋转首次旋转位置"
+        - cmd: "WaitALeftRetractBladeRotateToFirstRotating"
+          timeout: 60000
+          fundesc: "等左收桨叶旋转首次旋转位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARetractBladeRotateformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A拨桨旋转伺服失能"
+
+  - command: "StepALeftUavLeftHookHandAction"
+    desc: "无人机A_前勾手勾住"
+    seq_grp:
+      - - cmd: "ALeftUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "无人机A前勾手勾住"
+        - cmd: "WaitALeftUavLeftHookHandAction"
+          timeout: 60000
+          fundesc: "等无人机A前勾手勾住"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ALeftHookHandformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A前勾手伺服失能"
+
+  - command: "StepALeftUavRightHookHandAction"
+    desc: "无人机A_后勾手勾住"
+    seq_grp:
+      - - cmd: "ALeftUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "无人机A后勾手勾住"
+        - cmd: "WaitALeftUavRightHookHandAction"
+          timeout: 60000
+          fundesc: "等无人机A后勾手勾住"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "ARightHookHandformServoDisable"
+          timeout: 8000
+          fundesc: "无人机A后勾手伺服失能"
+#无人机A平台相关  end
+
+
+#无人机B平台相关  start
+  - command: "StepBRightPlatformToTop"
+    desc: "右升降平台到收桨叶位置"
+    seq_grp:
+      - - cmd: "BRightPlatformToTop"
+          timeout: 8000
+          fundesc: "右升降平台到收桨叶位置"
+        - cmd: "WaitBRightPlatformToTop"
+          timeout: 120000
+          fundesc: "等右升降平台到收桨叶位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BPlatformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B平台升降伺服失能"
+
+  - command: "StepBRightPlatformToWaitUav"
+    desc: "右升降平台到接机位置"
+    seq_grp:
+      - - cmd: "BRightPlatformToWaitUav"
+          timeout: 8000
+          fundesc: "右升降平台到接机位置"
+        - cmd: "WaitBRightPlatformToWaitUav"
+          timeout: 120000
+          fundesc: "等右升降平台到接机位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BPlatformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B平台升降伺服失能"
+
+  - command: "StepBRightRetractBladeLifterUp"
+    desc: "B_收桨叶升降到最高点位置"
+    seq_grp:
+      - - cmd: "BRightRetractBladeLifterUp"
+          timeout: 8000
+          fundesc: "右收桨叶升降到最高点位置"
+        - cmd: "WaitBRightRetractBladeLifterUp"
+          timeout: 60000
+          fundesc: "等右收桨叶升降到最高点位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRetractBladeLifterformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B拨桨升降伺服失能"
+
+  - command: "StepBRightRetractBladeRotateToRotating"
+    desc: "B_收桨叶旋转到收桨位置"
+    seq_grp:
+      - - cmd: "BRightRetractBladeRotateToRotating"
+          timeout: 8000
+          fundesc: "右收桨叶旋转到收桨位置"
+        - cmd: "WaitBRightRetractBladeRotateToRotating"
+          timeout: 60000
+          fundesc: "等右收桨叶旋转到收桨位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRetractBladeRotateformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B拨桨旋转伺服失能"
+
+  - command: "StepBRightRetractBladeLifterMidUp"
+    desc: "B_收桨叶升降到中间位置"
+    seq_grp:
+      - - cmd: "BRightRetractBladeLifterMidUp"
+          timeout: 8000
+          fundesc: "右收桨叶升降到中间位置"
+        - cmd: "WaitBRightRetractBladeLifterMidUp"
+          timeout: 60000
+          fundesc: "等右收桨叶升降到中间位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRetractBladeLifterformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B拨桨升降伺服失能"
+
+  - command: "StepBRightRetractBladeRotateToMidRotating"
+    desc: "B_收桨叶旋转到中间位置"
+    seq_grp:
+      - - cmd: "BRightRetractBladeRotateToMidRotating"
+          timeout: 8000
+          fundesc: "右收桨叶旋转到中间位置"
+        - cmd: "WaitBRightRetractBladeRotateToMidRotating"
+          timeout: 60000
+          fundesc: "等右收桨叶旋转到中间位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRetractBladeRotateformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B拨桨旋转伺服失能"
+
+
+  - command: "StepBRightRetractBladeLifterFirstUp"
+    desc: "B_收桨叶升降到首次升起位置"
+    seq_grp:
+      - - cmd: "BRightRetractBladeLifterFirstUp"
+          timeout: 8000
+          fundesc: "右收桨叶升降到首次升起位置"
+        - cmd: "WaitBRightRetractBladeLifterFirstUp"
+          timeout: 60000
+          fundesc: "等右收桨叶升降到首次升起位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRetractBladeLifterformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B拨桨升降伺服失能"
+
+  - command: "StepBRightRetractBladeRotateToFirstRotating"
+    desc: "B_收桨叶旋转首次旋转位置"
+    seq_grp:
+      - - cmd: "BRightRetractBladeRotateToFirstRotating"
+          timeout: 8000
+          fundesc: "右收桨叶旋转首次旋转位置"
+        - cmd: "WaitBRightRetractBladeRotateToFirstRotating"
+          timeout: 60000
+          fundesc: "等右收桨叶旋转首次旋转位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRetractBladeRotateformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B拨桨旋转伺服失能"
+
+  - command: "StepBRightUavLeftHookHandAction"
+    desc: "B_前勾手勾住"
+    seq_grp:
+      - - cmd: "BRightUavLeftHookHandAction"
+          timeout: 8000
+          fundesc: "无人机B前勾手勾住"
+        - cmd: "WaitBRightUavLeftHookHandAction"
+          timeout: 60000
+          fundesc: "等无人机B前勾手勾住"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BLeftHookHandformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B前勾手伺服失能"
+
+  - command: "StepBRightUavRightHookHandAction"
+    desc: "B_后勾手勾住"
+    seq_grp:
+      - - cmd: "BRightUavRightHookHandAction"
+          timeout: 8000
+          fundesc: "无人机B后勾手勾住"
+        - cmd: "WaitBRightUavRightHookHandAction"
+          timeout: 60000
+          fundesc: "等无人机B后勾手勾住"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BRightHookHandformServoDisable"
+          timeout: 8000
+          fundesc: "无人机B后勾手伺服失能"
+#无人机B平台相关  end
+
+#电池夹爪相关  start
+  - command: "StepBatteryGripperToOrigin"
+    desc: "电池夹爪回原点（张开）"
+    seq_grp:
+      - - cmd: "BatteryGripperToOrigin"
+          timeout: 8000
+          fundesc: "电池夹爪回原点"
+        - cmd: "WaitBatteryGripperToOrigin"
+          timeout: 60000
+          fundesc: "等电池夹爪回原点"
+      - - cmd: "WaitBatteryGripperOriginFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪原点反馈"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+
+  - command: "StepBatteryGripperToNear"
+    desc: "电池夹爪到电池附近"
+    seq_grp:
+      - - cmd: "BatteryGripperToNear"
+          timeout: 8000
+          fundesc: "电池夹爪到电池附近"
+        - cmd: "WaitBatteryGripperToNear"
+          timeout: 60000
+          fundesc: "等电池夹爪到电池附近"
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+          
+  - command: "StepBatteryGripperClamp"
+    desc: "电池夹爪夹紧电池（走力矩）"
+    seq_grp:
+      - - cmd: "WaitBatteryGripperClampFeedback"
+          timeout: 8000
+          fundesc: "等电池夹爪内有电池反馈"
+      - - cmd: "BatteryGripperClamp"
+          timeout: 8000
+          fundesc: "电池夹爪夹紧电池"
+        - cmd: "WaitBatteryGripperClamp"
+          timeout: 60000
+          fundesc: "等电池夹爪夹紧电池"
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时1s"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时500ms"
+      - - cmd: "BatteryGripperformServoDisable"
+          timeout: 8000
+          fundesc: "电池夹爪伺服失能（抱闸抱紧）"
+#电池夹爪相关  end
+
+#机械臂相关  start
+
+  - command: "StepWaitRobotTaskIdle"
+    desc: "等机械臂任务结束"
+    seq_grp:
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepClearRobotActiveTask"
+    desc: "清除机械臂已结束活跃任务"
+    seq_grp:
+      - - cmd: "ClearRobotActiveTask"
+          timeout: 5000
+          fundesc: "清除活跃任务"
+
+  - command: "StepGetRobotVariable"
+    desc: "读取机械臂变量(param: name)"
+    seq_grp:
+      - - cmd: "GetRobotVariable"
+          timeout: 5000
+          param: "name"
+          fundesc: "读取机械臂变量"
+
+  - command: "StepSetRobotVariable"
+    desc: "设置机械臂变量(param: name=value)"
+    seq_grp:
+      - - cmd: "SetRobotVariable"
+          timeout: 5000
+          param: "name=value"
+          fundesc: "设置机械臂变量"
+
+  - command: "StepExecuteRobotTask1"
+    desc: "机械臂执行任务1(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask1"
+          timeout: 60000
+          fundesc: "执行机械臂任务1"
+        - cmd: "WaitRobotTask1"
+          timeout: 180000
+          fundesc: "等机械臂到达任务1点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask2"
+    desc: "机械臂执行任务2(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask2"
+          timeout: 60000
+          fundesc: "执行机械臂任务2"
+        - cmd: "WaitRobotTask2"
+          timeout: 180000
+          fundesc: "等机械臂到达任务2点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask3"
+    desc: "机械臂执行任务3(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask3"
+          timeout: 60000
+          fundesc: "执行机械臂任务3"
+        - cmd: "WaitRobotTask3"
+          timeout: 180000
+          fundesc: "等机械臂到达任务3点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask4"
+    desc: "机械臂执行任务4(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask4"
+          timeout: 60000
+          fundesc: "执行机械臂任务4"
+        - cmd: "WaitRobotTask4"
+          timeout: 180000
+          fundesc: "等机械臂到达任务4点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask5"
+    desc: "机械臂执行任务5(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask5"
+          timeout: 60000
+          fundesc: "执行机械臂任务5"
+        - cmd: "WaitRobotTask5"
+          timeout: 180000
+          fundesc: "等机械臂到达任务5点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask6"
+    desc: "机械臂执行任务6(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask6"
+          timeout: 60000
+          fundesc: "执行机械臂任务6"
+        - cmd: "WaitRobotTask6"
+          timeout: 180000
+          fundesc: "等机械臂到达任务6点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask7"
+    desc: "机械臂执行任务7(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask7"
+          timeout: 60000
+          fundesc: "执行机械臂任务7"
+        - cmd: "WaitRobotTask7"
+          timeout: 180000
+          fundesc: "等机械臂到达任务7点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask8"
+    desc: "机械臂执行任务8(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask8"
+          timeout: 60000
+          fundesc: "执行机械臂任务8"
+        - cmd: "WaitRobotTask8"
+          timeout: 180000
+          fundesc: "等机械臂到达任务8点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask9"
+    desc: "机械臂执行任务9(笛卡尔)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask9"
+          timeout: 60000
+          fundesc: "执行机械臂任务9"
+        - cmd: "WaitRobotTask9"
+          timeout: 180000
+          fundesc: "等机械臂到达任务9点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+
+  - command: "StepExecuteRobotTask10"
+    desc: "机械臂执行任务10(关节)"
+    seq_grp:
+      - - cmd: "ExecuteRobotTask10"
+          timeout: 60000
+          fundesc: "执行机械臂任务10"
+        - cmd: "WaitRobotTask10"
+          timeout: 180000
+          fundesc: "等机械臂到达任务10点位"
+      - - cmd: "WaitRobotTaskIdle"
+          timeout: 180000
+          fundesc: "等机械臂任务结束"
+#机械臂相关  end

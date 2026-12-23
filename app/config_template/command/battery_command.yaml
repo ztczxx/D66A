@@ -1,0 +1,1612 @@
+version": "1.0"
+# timeout : ms
+commands:
+  - command: "CmdToGetBattery_1"
+    desc: "取1号电池仓电池"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+        - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"
+        - cmd: "WaitNoMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手没有电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等没有飞机电池杆检测反馈"
+        - cmd: "WaitBatteryChangeZAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Z轴原点反馈"
+        - cmd: "WaitSetZServoToOrigin"
+          timeout: 8000
+          fundesc: "等Z轴运动到原点位置"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "等压板运动到原点位置"          
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 8000
+          fundesc: "等压紧板原点反馈" 
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "等定位电机运动到原点位置"      
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等定位电机原点反馈"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "等把手定位电机运动到原点位置"  
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等把手定位原点反馈"          
+      # start
+      - - cmd: "SetSteer1ToHandPos"
+          timeout: 61000
+          fundesc: "1号舵机运动到把手卡位（1仓上）"
+        - cmd: "SetSteer2ToHandPos"
+          timeout: 61000
+          fundesc: "2号舵机运动到把手卡位（1仓下）"
+        - cmd: "SetSteer3ToHandPos"
+          timeout: 61000
+          fundesc: "3号舵机运动到把手卡位（2仓上）"
+        - cmd: "SetSteer4ToHandPos"
+          timeout: 61000
+          fundesc: "4号舵机运动到把手卡位（2仓下）"
+        - cmd: "SetSteer5ToHandPos"
+          timeout: 61000
+          fundesc: "5号舵机运动到把手卡位（3仓上）"
+        - cmd: "SetSteer6ToHandPos"
+          timeout: 61000
+          fundesc: "6号舵机运动到把手卡位（3仓下）"
+        - cmd: "SetSteer7ToHandPos"
+          timeout: 61000
+          fundesc: "7号舵机运动到把手卡位（4仓上）"
+        - cmd: "SetSteer8ToHandPos"
+          timeout: 61000
+          fundesc: "8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "WaitSetSteer1ToHandPos"
+          timeout: 60000
+          fundesc: "等1号舵机运动到把手卡位（1仓上）"
+        - cmd: "WaitSetSteer2ToHandPos"
+          timeout: 60000
+          fundesc: "等2号舵机运动到把手卡位（1仓下）"
+        - cmd: "WaitSetSteer3ToHandPos"
+          timeout: 60000
+          fundesc: "等3号舵机运动到把手卡位（2仓上）"
+        - cmd: "WaitSetSteer4ToHandPos"
+          timeout: 60000
+          fundesc: "等4号舵机运动到把手卡位（2仓下）"
+        - cmd: "WaitSetSteer5ToHandPos"
+          timeout: 60000
+          fundesc: "等5号舵机运动到把手卡位（3仓上）"
+        - cmd: "WaitSetSteer6ToHandPos"
+          timeout: 60000
+          fundesc: "等6号舵机运动到把手卡位（3仓下）"
+        - cmd: "WaitSetSteer7ToHandPos"
+          timeout: 60000
+          fundesc: "等7号舵机运动到把手卡位（4仓上）"
+        - cmd: "WaitSetSteer8ToHandPos"
+          timeout: 60000
+          fundesc: "等8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "SetXServoToBat1Pos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：X到电池位置"
+        - cmd: "WaitSetXServoToBat1Pos"
+          timeout: 600000
+          fundesc: "航站1号电池仓：等X轴运动到电池位置"
+      - - cmd: "SetYServoToBat1ReadyInsertPos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：y运动到准备插入点"
+        - cmd: "WaitSetYServoToBat1ReadyInsertPos"
+          timeout: 60000
+          fundesc: "航站1号电池仓：等y运动到准备插入点"
+      - - cmd: "SetZServoToBat1ReadyRisePos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：Z运动到准备抬起点"
+        - cmd: "WaitSetZServoToBat1ReadyRisePos"
+          timeout: 600000
+          fundesc: "航站1号电池仓：等Z运动到准备抬起点"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等飞机电池杆检测反馈"
+      - - cmd: "SetYServoToBat1InsertPos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：y运动到插入点"
+        - cmd: "WaitSetYServoToBat1InsertPos"
+          timeout: 60000
+          fundesc: "航站1号电池仓：等y运动到插入点"
+      - - cmd: "SetZServoToBat1RisePos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：Z运动到抬起点"
+        - cmd: "WaitSetZServoToBat1RisePos"
+          timeout: 60000
+          fundesc: "航站1号电池仓：等Z运动到抬起点"
+      - - cmd: "WaitMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手有电池反馈"
+      - - cmd: "SetHandlePositioningToBattery1"
+          timeout: 8000
+          fundesc: "把手定位电机运动到电池1把手位置"
+        - cmd: "WaitSetHandlePositioningToBattery1"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到电池1把手位置"
+      - - cmd: "SetSteer1ToOrigin"
+          timeout: 61000
+          fundesc: "1号舵机运动到原点（1仓上）"
+        - cmd: "SetSteer2ToOrigin"
+          timeout: 61000
+          fundesc: "2号舵机运动到原点（1仓下）"
+      - - cmd: "WaitSetSteer1ToOrigin"
+          timeout: 60000
+          fundesc: "等1号舵机运动到原点（1仓上）"
+        - cmd: "WaitRightBattBoxBlockingPole1Feedback"
+          timeout: 60000
+          fundesc: "等右电池仓挡杆1原点反馈"
+        - cmd: "WaitSetSteer2ToOrigin"
+          timeout: 60000
+          fundesc: "等2号舵机运动到原点（1仓下）"
+        - cmd: "WaitRightBattBoxBlockingPole2Feedback"
+          timeout: 60000
+          fundesc: "等右电池仓挡杆2原点反馈"
+      - - cmd: "SetPositioningServoToBattery1"
+          timeout: 8000
+          fundesc: "定位电机运动到电池1位置"
+        - cmd: "WaitSetPositioningServoToBattery1"
+          timeout: 60000
+          fundesc: "等定位电机运动到电池1位置"
+      - - cmd: "SetCompressBoardToBattery1"
+          timeout: 8000
+          fundesc: "压板运动到电池1位置"
+        - cmd: "WaitSetCompressBoardToBattery1"
+          timeout: 60000
+          fundesc: "等压板运动到电池1位置"
+      - - cmd: "SetZServoToBat1SafePos"
+          timeout: 8000
+          fundesc: "Z运动到安全点"
+        - cmd: "WaitSetZServoToBat1SafePos"
+          timeout: 60000
+          fundesc: "等Z运动到安全点"
+      - - cmd: "SetXServoToBat1ReadyPos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：x到取还电池安全点"
+        - cmd: "WaitSetXServoToBat1ReadyPos"
+          timeout: 60000
+          fundesc: "航站1号电池仓：等X轴运动到电池安全点位置"
+      - - cmd: "SetYServoToUavBatPos"
+          timeout: 8000
+          fundesc: "Y轴到飞机电池插入点(卡扣)"
+        - cmd: "WaitSetYServoToUavBatPos"
+          timeout: 60000
+          fundesc: "等Y轴到飞机电池插入点(卡扣)"
+      - - cmd: "ZformServoDisable"
+          timeout: 8000
+          fundesc: "Z伺服失能"
+        - cmd: "CompressBoardformServoDisable"
+          timeout: 8000
+          fundesc: "压板伺服失能"
+
+  - command: "CmdToGetBattery_2"
+    desc: "取2号电池仓电池"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+      - - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"
+        - cmd: "WaitNoMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手没有电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等没有飞机电池杆检测反馈"
+        - cmd: "WaitBatteryChangeZAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Z轴原点反馈"
+        - cmd: "WaitSetZServoToOrigin"
+          timeout: 8000
+          fundesc: "等Z轴运动到原点位置"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "等压板运动到原点位置"          
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 8000
+          fundesc: "等压紧板原点反馈" 
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "等定位电机运动到原点位置"      
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等定位电机原点反馈"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "等把手定位电机运动到原点位置"  
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等把手定位原点反馈"
+      # start
+      - - cmd: "SetSteer1ToHandPos"
+          timeout: 61000
+          fundesc: "1号舵机运动到把手卡位（1仓上）"
+        - cmd: "SetSteer2ToHandPos"
+          timeout: 61000
+          fundesc: "2号舵机运动到把手卡位（1仓下）"
+        - cmd: "SetSteer3ToHandPos"
+          timeout: 61000
+          fundesc: "3号舵机运动到把手卡位（2仓上）"
+        - cmd: "SetSteer4ToHandPos"
+          timeout: 61000
+          fundesc: "4号舵机运动到把手卡位（2仓下）"
+        - cmd: "SetSteer5ToHandPos"
+          timeout: 61000
+          fundesc: "5号舵机运动到把手卡位（3仓上）"
+        - cmd: "SetSteer6ToHandPos"
+          timeout: 61000
+          fundesc: "6号舵机运动到把手卡位（3仓下）"
+        - cmd: "SetSteer7ToHandPos"
+          timeout: 61000
+          fundesc: "7号舵机运动到把手卡位（4仓上）"
+        - cmd: "SetSteer8ToHandPos"
+          timeout: 61000
+          fundesc: "8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "WaitSetSteer1ToHandPos"
+          timeout: 60000
+          fundesc: "等1号舵机运动到把手卡位（1仓上）"
+        - cmd: "WaitSetSteer2ToHandPos"
+          timeout: 60000
+          fundesc: "等2号舵机运动到把手卡位（1仓下）"
+        - cmd: "WaitSetSteer3ToHandPos"
+          timeout: 60000
+          fundesc: "等3号舵机运动到把手卡位（2仓上）"
+        - cmd: "WaitSetSteer4ToHandPos"
+          timeout: 60000
+          fundesc: "等4号舵机运动到把手卡位（2仓下）"
+        - cmd: "WaitSetSteer5ToHandPos"
+          timeout: 60000
+          fundesc: "等5号舵机运动到把手卡位（3仓上）"
+        - cmd: "WaitSetSteer6ToHandPos"
+          timeout: 60000
+          fundesc: "等6号舵机运动到把手卡位（3仓下）"
+        - cmd: "WaitSetSteer7ToHandPos"
+          timeout: 60000
+          fundesc: "等7号舵机运动到把手卡位（4仓上）"
+        - cmd: "WaitSetSteer8ToHandPos"
+          timeout: 60000
+          fundesc: "等8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "SetXServoToBat2Pos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：X到电池位置"
+        - cmd: "WaitSetXServoToBat2Pos"
+          timeout: 600000
+          fundesc: "航站2号电池仓：等X轴运动到电池位置"
+      - - cmd: "SetYServoToBat2ReadyInsertPos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：y运动到准备插入点"
+        - cmd: "WaitSetYServoToBat2ReadyInsertPos"
+          timeout: 60000
+          fundesc: "航站2号电池仓：等y运动到准备插入点"
+      - - cmd: "SetZServoToBat2ReadyRisePos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：Z运动到准备抬起点"
+        - cmd: "WaitSetZServoToBat2ReadyRisePos"
+          timeout: 600000
+          fundesc: "航站2号电池仓：等Z运动到准备抬起点"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等飞机电池杆检测反馈"
+      - - cmd: "SetYServoToBat2InsertPos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：y运动到插入点"
+        - cmd: "WaitSetYServoToBat2InsertPos"
+          timeout: 60000
+          fundesc: "航站2号电池仓：等y运动到插入点"
+      - - cmd: "SetZServoToBat2RisePos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：Z运动到抬起点"
+        - cmd: "WaitSetZServoToBat2RisePos"
+          timeout: 60000
+          fundesc: "航站2号电池仓：等Z运动到抬起点"
+      - - cmd: "WaitMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手有电池反馈"
+      - - cmd: "SetHandlePositioningToBattery2"
+          timeout: 8000
+          fundesc: "把手定位电机运动到电池2把手位置"
+        - cmd: "WaitSetHandlePositioningToBattery2"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到电池2把手位置"
+      - - cmd: "SetSteer3ToOrigin"
+          timeout: 61000
+          fundesc: "3号舵机运动到原点（2仓上）"
+        - cmd: "SetSteer4ToOrigin"
+          timeout: 61000
+          fundesc: "4号舵机运动到原点（2仓下）"
+      - - cmd: "WaitSetSteer3ToOrigin"
+          timeout: 60000
+          fundesc: "等3号舵机运动到原点（2仓上）"
+        - cmd: "WaitRightBattBoxBlockingPole3Feedback"
+          timeout: 60000
+          fundesc: "等右电池仓挡杆3原点反馈"
+        - cmd: "WaitSetSteer4ToOrigin"
+          timeout: 60000
+          fundesc: "等4号舵机运动到原点（2仓下）"
+        - cmd: "WaitRightBattBoxBlockingPole4Feedback"
+          timeout: 60000
+          fundesc: "等右电池仓挡杆4原点反馈"
+      - - cmd: "SetPositioningServoToBattery2"
+          timeout: 8000
+          fundesc: "定位电机运动到电池2位置"
+        - cmd: "WaitSetPositioningServoToBattery2"
+          timeout: 60000
+          fundesc: "等定位电机运动到电池2位置"
+      - - cmd: "SetCompressBoardToBattery2"
+          timeout: 8000
+          fundesc: "压板运动到电池2位置"
+        - cmd: "WaitSetCompressBoardToBattery2"
+          timeout: 60000
+          fundesc: "等压板运动到电池2位置"
+      - - cmd: "SetZServoToBat1SafePos"
+          timeout: 8000
+          fundesc: "Z运动到安全点"
+        - cmd: "WaitSetZServoToBat1SafePos"
+          timeout: 600000
+          fundesc: "等Z运动到安全点"
+      - - cmd: "SetXServoToBat2ReadyPos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：x到取还电池安全点"
+        - cmd: "WaitSetXServoToBat2ReadyPos"
+          timeout: 60000
+          fundesc: "航站2号电池仓：等X轴运动到电池安全点位置"
+      - - cmd: "SetYServoToUavBatPos"
+          timeout: 8000
+          fundesc: "Y轴到飞机电池插入点(卡扣)"
+        - cmd: "WaitSetYServoToUavBatPos"
+          timeout: 60000
+          fundesc: "等Y轴到飞机电池插入点(卡扣)"
+      - - cmd: "ZformServoDisable"
+          timeout: 8000
+          fundesc: "Z伺服失能"
+        - cmd: "CompressBoardformServoDisable"
+          timeout: 8000
+          fundesc: "压板伺服失能"
+
+  - command: "CmdToGetBattery_3"
+    desc: "取3号电池仓电池"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+        - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"
+        - cmd: "WaitNoMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手没有电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等没有飞机电池杆检测反馈"
+        - cmd: "WaitBatteryChangeZAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Z轴原点反馈"
+        - cmd: "WaitSetZServoToOrigin"
+          timeout: 8000
+          fundesc: "等Z轴运动到原点位置"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "等压板运动到原点位置"          
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 8000
+          fundesc: "等压紧板原点反馈" 
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "等定位电机运动到原点位置"      
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等定位电机原点反馈"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "等把手定位电机运动到原点位置"  
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等把手定位原点反馈"
+      # start
+      - - cmd: "SetSteer1ToHandPos"
+          timeout: 61000
+          fundesc: "1号舵机运动到把手卡位（1仓上）"
+        - cmd: "SetSteer2ToHandPos"
+          timeout: 61000
+          fundesc: "2号舵机运动到把手卡位（1仓下）"
+        - cmd: "SetSteer3ToHandPos"
+          timeout: 61000
+          fundesc: "3号舵机运动到把手卡位（2仓上）"
+        - cmd: "SetSteer4ToHandPos"
+          timeout: 61000
+          fundesc: "4号舵机运动到把手卡位（2仓下）"
+        - cmd: "SetSteer5ToHandPos"
+          timeout: 61000
+          fundesc: "5号舵机运动到把手卡位（3仓上）"
+        - cmd: "SetSteer6ToHandPos"
+          timeout: 61000
+          fundesc: "6号舵机运动到把手卡位（3仓下）"
+        - cmd: "SetSteer7ToHandPos"
+          timeout: 61000
+          fundesc: "7号舵机运动到把手卡位（4仓上）"
+        - cmd: "SetSteer8ToHandPos"
+          timeout: 61000
+          fundesc: "8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "WaitSetSteer1ToHandPos"
+          timeout: 60000
+          fundesc: "等1号舵机运动到把手卡位（1仓上）"
+        - cmd: "WaitSetSteer2ToHandPos"
+          timeout: 60000
+          fundesc: "等2号舵机运动到把手卡位（1仓下）"
+        - cmd: "WaitSetSteer3ToHandPos"
+          timeout: 60000
+          fundesc: "等3号舵机运动到把手卡位（2仓上）"
+        - cmd: "WaitSetSteer4ToHandPos"
+          timeout: 60000
+          fundesc: "等4号舵机运动到把手卡位（2仓下）"
+        - cmd: "WaitSetSteer5ToHandPos"
+          timeout: 60000
+          fundesc: "等5号舵机运动到把手卡位（3仓上）"
+        - cmd: "WaitSetSteer6ToHandPos"
+          timeout: 60000
+          fundesc: "等6号舵机运动到把手卡位（3仓下）"
+        - cmd: "WaitSetSteer7ToHandPos"
+          timeout: 60000
+          fundesc: "等7号舵机运动到把手卡位（4仓上）"
+        - cmd: "WaitSetSteer8ToHandPos"
+          timeout: 60000
+          fundesc: "等8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "SetXServoToBat3Pos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：X到电池位置"
+        - cmd: "WaitSetXServoToBat3Pos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等X轴运动到电池位置"
+      - - cmd: "SetYServoToBat3ReadyInsertPos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：y运动到准备插入点"
+        - cmd: "WaitSetYServoToBat3ReadyInsertPos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等y运动到准备插入点"
+      - - cmd: "SetZServoToBat3ReadyRisePos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：Z运动到准备抬起点"
+        - cmd: "WaitSetZServoToBat3ReadyRisePos"
+          timeout: 600000
+          fundesc: "航站3号电池仓：等Z运动到准备抬起点"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等飞机电池杆检测反馈"
+      - - cmd: "SetYServoToBat3InsertPos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：y运动到插入点"
+        - cmd: "WaitSetYServoToBat3InsertPos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等y运动到插入点"
+      - - cmd: "SetZServoToBat3RisePos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：Z运动到抬起点"
+        - cmd: "WaitSetZServoToBat3RisePos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等Z运动到抬起点"
+      - - cmd: "WaitMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手有电池反馈"
+      - - cmd: "SetHandlePositioningToBattery3"
+          timeout: 8000
+          fundesc: "把手定位电机运动到电池3把手位置"
+        - cmd: "WaitSetHandlePositioningToBattery3"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到电池3把手位置"
+      - - cmd: "SetSteer5ToOrigin"
+          timeout: 61000
+          fundesc: "5号舵机运动到原点（3仓上）"
+        - cmd: "SetSteer6ToOrigin"
+          timeout: 61000
+          fundesc: "6号舵机运动到原点（3仓下）"
+      - - cmd: "WaitSetSteer5ToOrigin"
+          timeout: 60000
+          fundesc: "等5号舵机运动到原点（3仓上）"
+        - cmd: "WaitLeftBattBoxBlockingPole1Feedback"
+          timeout: 60000
+          fundesc: "等左电池仓挡杆1原点反馈"
+        - cmd: "WaitSetSteer6ToOrigin"
+          timeout: 60000
+          fundesc: "等6号舵机运动到原点（3仓下）"
+        - cmd: "WaitLeftBattBoxBlockingPole2Feedback"
+          timeout: 60000
+          fundesc: "等左电池仓挡杆2原点反馈"
+      - - cmd: "SetPositioningServoToBattery3"
+          timeout: 8000
+          fundesc: "定位电机运动到电池3位置"
+        - cmd: "WaitSetPositioningServoToBattery3"
+          timeout: 60000
+          fundesc: "等定位电机运动到电池3位置"
+      - - cmd: "SetCompressBoardToBattery3"
+          timeout: 8000
+          fundesc: "压板运动到电池3位置"
+        - cmd: "WaitSetCompressBoardToBattery3"
+          timeout: 60000
+          fundesc: "等压板运动到电池3位置"
+      - - cmd: "SetZServoToBat1SafePos"
+          timeout: 8000
+          fundesc: "Z运动到安全点"
+        - cmd: "WaitSetZServoToBat1SafePos"
+          timeout: 600000
+          fundesc: "等Z运动到安全点"
+      - - cmd: "SetXServoToBat3ReadyPos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：x到取还电池安全点"
+        - cmd: "WaitSetXServoToBat3ReadyPos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等X轴运动到电池安全点位置"
+      - - cmd: "SetYServoToUavBatPos"
+          timeout: 8000
+          fundesc: "Y轴到飞机电池插入点(卡扣)"
+        - cmd: "WaitSetYServoToUavBatPos"
+          timeout: 60000
+          fundesc: "等Y轴到飞机电池插入点(卡扣)"
+      - - cmd: "ZformServoDisable"
+          timeout: 8000
+          fundesc: "Z伺服失能"
+        - cmd: "CompressBoardformServoDisable"
+          timeout: 8000
+          fundesc: "压板伺服失能"
+
+  - command: "CmdToGetBattery_4"
+    desc: "取4号电池仓电池"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+        - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"
+        - cmd: "WaitNoMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手没有电池反馈"
+        - cmd: "WaitNoAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等没有飞机电池杆检测反馈"
+        - cmd: "WaitBatteryChangeZAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Z轴原点反馈"
+        - cmd: "WaitSetZServoToOrigin"
+          timeout: 8000
+          fundesc: "等Z轴运动到原点位置"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "等压板运动到原点位置"          
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 8000
+          fundesc: "等压紧板原点反馈" 
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "等定位电机运动到原点位置"      
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等定位电机原点反馈"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "等把手定位电机运动到原点位置"  
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 8000
+          fundesc: "等把手定位原点反馈"
+      # start
+      - - cmd: "SetSteer1ToHandPos"
+          timeout: 61000
+          fundesc: "1号舵机运动到把手卡位（1仓上）"
+        - cmd: "SetSteer2ToHandPos"
+          timeout: 61000
+          fundesc: "2号舵机运动到把手卡位（1仓下）"
+        - cmd: "SetSteer3ToHandPos"
+          timeout: 61000
+          fundesc: "3号舵机运动到把手卡位（2仓上）"
+        - cmd: "SetSteer4ToHandPos"
+          timeout: 61000
+          fundesc: "4号舵机运动到把手卡位（2仓下）"
+        - cmd: "SetSteer5ToHandPos"
+          timeout: 61000
+          fundesc: "5号舵机运动到把手卡位（3仓上）"
+        - cmd: "SetSteer6ToHandPos"
+          timeout: 61000
+          fundesc: "6号舵机运动到把手卡位（3仓下）"
+        - cmd: "SetSteer7ToHandPos"
+          timeout: 61000
+          fundesc: "7号舵机运动到把手卡位（4仓上）"
+        - cmd: "SetSteer8ToHandPos"
+          timeout: 61000
+          fundesc: "8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "WaitSetSteer1ToHandPos"
+          timeout: 60000
+          fundesc: "等1号舵机运动到把手卡位（1仓上）"
+        - cmd: "WaitSetSteer2ToHandPos"
+          timeout: 60000
+          fundesc: "等2号舵机运动到把手卡位（1仓下）"
+        - cmd: "WaitSetSteer3ToHandPos"
+          timeout: 60000
+          fundesc: "等3号舵机运动到把手卡位（2仓上）"
+        - cmd: "WaitSetSteer4ToHandPos"
+          timeout: 60000
+          fundesc: "等4号舵机运动到把手卡位（2仓下）"
+        - cmd: "WaitSetSteer5ToHandPos"
+          timeout: 60000
+          fundesc: "等5号舵机运动到把手卡位（3仓上）"
+        - cmd: "WaitSetSteer6ToHandPos"
+          timeout: 60000
+          fundesc: "等6号舵机运动到把手卡位（3仓下）"
+        - cmd: "WaitSetSteer7ToHandPos"
+          timeout: 60000
+          fundesc: "等7号舵机运动到把手卡位（4仓上）"
+        - cmd: "WaitSetSteer8ToHandPos"
+          timeout: 60000
+          fundesc: "等8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "SetXServoToBat4Pos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：X到电池位置"
+        - cmd: "WaitSetXServoToBat4Pos"
+          timeout: 600000
+          fundesc: "航站4号电池仓：等X轴运动到电池位置"
+      - - cmd: "SetYServoToBat4ReadyInsertPos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：y运动到准备插入点"
+        - cmd: "WaitSetYServoToBat4ReadyInsertPos"
+          timeout: 60000
+          fundesc: "航站4号电池仓：等y运动到准备插入点"
+      - - cmd: "SetZServoToBat4ReadyRisePos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：Z运动到准备抬起点"
+        - cmd: "WaitSetZServoToBat4ReadyRisePos"
+          timeout: 600000
+          fundesc: "航站4号电池仓：等Z运动到准备抬起点"
+      - - cmd: "WaitAircraftBattPoleDetectFeedback"
+          timeout: 8000
+          fundesc: "等飞机电池杆检测反馈"
+      - - cmd: "SetYServoToBat4InsertPos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：y运动到插入点"
+        - cmd: "WaitSetYServoToBat4InsertPos"
+          timeout: 60000
+          fundesc: "航站4号电池仓：等y运动到插入点"
+      - - cmd: "SetZServoToBat4RisePos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：Z运动到抬起点"
+        - cmd: "WaitSetZServoToBat4RisePos"
+          timeout: 60000
+          fundesc: "航站4号电池仓：等Z运动到抬起点"
+      - - cmd: "WaitMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手有电池反馈"
+      - - cmd: "SetHandlePositioningToBattery4"
+          timeout: 8000
+          fundesc: "把手定位电机运动到电池4把手位置"
+        - cmd: "WaitSetHandlePositioningToBattery4"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到电池4把手位置"
+      - - cmd: "SetSteer7ToOrigin"
+          timeout: 61000
+          fundesc: "7号舵机运动到原点（4仓上）"
+        - cmd: "SetSteer8ToOrigin"
+          timeout: 61000
+          fundesc: "8号舵机运动到原点（4仓下）"
+      - - cmd: "WaitSetSteer7ToOrigin"
+          timeout: 60000
+          fundesc: "等7号舵机运动到原点（4仓上）"
+        - cmd: "WaitLeftBattBoxBlockingPole3Feedback"
+          timeout: 60000
+          fundesc: "等左电池仓挡杆3原点反馈"
+        - cmd: "WaitSetSteer8ToOrigin"
+          timeout: 60000
+          fundesc: "等8号舵机运动到原点（4仓下）"
+        - cmd: "WaitLeftBattBoxBlockingPole4Feedback"
+          timeout: 60000
+          fundesc: "等左电池仓挡杆4原点反馈"
+      - - cmd: "SetPositioningServoToBattery4"
+          timeout: 8000
+          fundesc: "定位电机运动到电池4位置"
+        - cmd: "WaitSetPositioningServoToBattery4"
+          timeout: 60000
+          fundesc: "等定位电机运动到电池4位置"
+      - - cmd: "SetCompressBoardToBattery4"
+          timeout: 8000
+          fundesc: "压板运动到电池4位置"
+        - cmd: "WaitSetCompressBoardToBattery4"
+          timeout: 60000
+          fundesc: "等压板运动到电池4位置"
+      - - cmd: "SetZServoToBat1SafePos"
+          timeout: 8000
+          fundesc: "Z运动到安全点"
+        - cmd: "WaitSetZServoToBat1SafePos"
+          timeout: 600000
+          fundesc: "等Z运动到安全点"
+      - - cmd: "SetXServoToBat4ReadyPos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：x到取还电池安全点"
+        - cmd: "WaitSetXServoToBat4ReadyPos"
+          timeout: 60000
+          fundesc: "航站4号电池仓：等X轴运动到电池安全点位置"
+      - - cmd: "SetYServoToUavBatPos"
+          timeout: 8000
+          fundesc: "Y轴到飞机电池插入点(卡扣)"
+        - cmd: "WaitSetYServoToUavBatPos"
+          timeout: 60000
+          fundesc: "等Y轴到飞机电池插入点(卡扣)"
+      - - cmd: "ZformServoDisable"
+          timeout: 8000
+          fundesc: "Z伺服失能"
+        - cmd: "CompressBoardformServoDisable"
+          timeout: 8000
+          fundesc: "压板伺服失能"
+
+  - command: "CmdToSetBattery_1"
+    desc: "安装1号电池"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+        - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"
+        - cmd: "WaitMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手有电池反馈"
+        - cmd: "WaitSetZServoToBat1SafePos"
+          timeout: 8000
+          fundesc: "等Z运动到安全点"
+        - cmd: "WaitSetYServoToUavBatPos"
+          timeout: 8000
+          fundesc: "等Y轴到飞机电池插入点(卡扣)"     
+      # start
+      - - cmd: "SetSteer1ToOrigin"
+          timeout: 61000
+          fundesc: "1号舵机运动到原点（1仓上）"
+        - cmd: "WaitSetSteer1ToOrigin"
+          timeout: 60000
+          fundesc: "等1号舵机运动到原点（1仓上）"
+        - cmd: "WaitRightBattBoxBlockingPole1Feedback"
+          timeout: 60000
+          fundesc: "等右电池仓挡杆1原点反馈"
+        - cmd: "SetSteer2ToOrigin"
+          timeout: 61000
+          fundesc: "2号舵机运动到原点（1仓下）"
+        - cmd: "WaitSetSteer2ToOrigin"
+          timeout: 60000
+          fundesc: "等2号舵机运动到原点（1仓下）"
+        - cmd: "WaitRightBattBoxBlockingPole2Feedback"
+          timeout: 60000
+          fundesc: "等右电池仓挡杆2原点反馈"
+      - - cmd: "SetSteer3ToHandPos"
+          timeout: 61000
+          fundesc: "3号舵机运动到把手卡位（2仓上）"
+        - cmd: "SetSteer4ToHandPos"
+          timeout: 61000
+          fundesc: "4号舵机运动到把手卡位（2仓下）"
+        - cmd: "SetSteer5ToHandPos"
+          timeout: 61000
+          fundesc: "5号舵机运动到把手卡位（3仓上）"
+        - cmd: "SetSteer6ToHandPos"
+          timeout: 61000
+          fundesc: "6号舵机运动到把手卡位（3仓下）"
+        - cmd: "SetSteer7ToHandPos"
+          timeout: 61000
+          fundesc: "7号舵机运动到把手卡位（4仓上）"
+        - cmd: "SetSteer8ToHandPos"
+          timeout: 61000
+          fundesc: "8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "WaitSetSteer3ToHandPos"
+          timeout: 60000
+          fundesc: "等3号舵机运动到把手卡位（2仓上）"
+        - cmd: "WaitSetSteer4ToHandPos"
+          timeout: 60000
+          fundesc: "等4号舵机运动到把手卡位（2仓下）"
+        - cmd: "WaitSetSteer5ToHandPos"
+          timeout: 60000
+          fundesc: "等5号舵机运动到把手卡位（3仓上）"
+        - cmd: "WaitSetSteer6ToHandPos"
+          timeout: 60000
+          fundesc: "等6号舵机运动到把手卡位（3仓下）"
+        - cmd: "WaitSetSteer7ToHandPos"
+          timeout: 60000
+          fundesc: "等7号舵机运动到把手卡位（4仓上）"
+        - cmd: "WaitSetSteer8ToHandPos"
+          timeout: 60000
+          fundesc: "等8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "SetXServoToBat1ReadyPos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：x到取还电池安全点"
+        - cmd: "WaitSetXServoToBat1ReadyPos"
+          timeout: 60000
+          fundesc: "航站1号电池仓：等X轴运动到电池安全点位置"
+      - - cmd: "SetYServoToBat1InsertPos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：y运动到插入点"
+        - cmd: "WaitSetYServoToBat1InsertPos"
+          timeout: 60000
+          fundesc: "航站1号电池仓：等y运动到插入点"
+      - - cmd: "SetXServoToBat1Pos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：X到电池位置"
+        - cmd: "WaitSetXServoToBat1Pos"
+          timeout: 600000
+          fundesc: "航站1号电池仓：等X轴运动到电池位置"
+      - - cmd: "SetZServoToBat1StepPos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：Z轴到压板松开位置"
+        - cmd: "WaitSetZServoToBat1StepPos"
+          timeout: 600000
+          fundesc: "等航站1号电池仓：Z轴到压板松开位置"
+      - - cmd: "SetCompressBoardToReleaseBattery1"
+          timeout: 8000
+          fundesc: "压板到电池1抬起点"
+        - cmd: "WaitSetCompressBoardToReleaseBattery1"
+          timeout: 600000
+          fundesc: "等压板到电池1抬起点"
+      - - cmd: "SetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "把手定位电机运动到原点位置"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到原点位置"
+      # b
+      - - cmd: "SetZServoToBat1RisePos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：Z运动到抬起点"
+        - cmd: "WaitSetZServoToBat1RisePos"
+          timeout: 600000
+          fundesc: "等航站1号电池仓：等Z运动到抬起点"
+      # a
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时"
+      - - cmd: "SetCompressBoardToBattery1"
+          timeout: 8000
+          fundesc: "压板运动到电池1位置"
+        - cmd: "WaitSetCompressBoardToBattery1"
+          timeout: 60000
+          fundesc: "等压板运动到电池1位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时0.5s"
+
+      - - cmd: "SetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "压板运动到原点位置"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 60000
+          fundesc: "等压板运动到原点位置"
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 60000
+          fundesc: "等压紧板原点反馈"
+      - - cmd: "SetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "定位电机运动到原点位置"
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 60000
+          fundesc: "等定位电机运动到原点位置"
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 60000
+          fundesc: "等定位电机原点反馈"
+      - - cmd: "SetSteer1ToHandPos"
+          timeout: 61000
+          fundesc: "1号舵机运动到把手卡位（1仓上）"
+        - cmd: "SetSteer2ToHandPos"
+          timeout: 61000
+          fundesc: "2号舵机运动到把手卡位（1仓下）"
+        - cmd: "WaitSetSteer1ToHandPos"
+          timeout: 60000
+          fundesc: "等1号舵机运动到把手卡位（1仓上）"
+        - cmd: "WaitSetSteer2ToHandPos"
+          timeout: 60000
+          fundesc: "等2号舵机运动到把手卡位（1仓下）"
+      - - cmd: "SetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "把手定位电机运动到原点位置"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到原点位置"
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 60000
+          fundesc: "等把手定位原点反馈"
+      - - cmd: "SetZServoToBat1ReadyRisePos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：Z运动到准备抬起点"
+        - cmd: "WaitSetZServoToBat1ReadyRisePos"
+          timeout: 60000
+          fundesc: "航站1号电池仓：等Z运动到准备抬起点"
+      - - cmd: "SetYServoToBat1ReadyInsertPos"
+          timeout: 8000
+          fundesc: "航站1号电池仓：y运动到准备插入点"
+        - cmd: "WaitSetYServoToBat1ReadyInsertPos"
+          timeout: 60000
+          fundesc: "航站1号电池仓：等y运动到准备插入点"
+      - - cmd: "SetZServoToOrigin"
+          timeout: 8000
+          fundesc: "Z轴运动到原点位置"
+        - cmd: "WaitSetZServoToOrigin"
+          timeout: 600000
+          fundesc: "等Z轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeZAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Z轴原点反馈"
+      - - cmd: "SetYServoToOrigin"
+          timeout: 8000
+          fundesc: "Y轴运动到原点位置"
+        - cmd: "WaitSetYServoToOrigin"
+          timeout: 60000
+          fundesc: "等Y轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeYAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Y轴原点反馈"
+      - - cmd: "SetXServoToOrigin"
+          timeout: 8000
+          fundesc: "X轴运动到原点位置"
+        - cmd: "WaitSetXServoToOrigin"
+          timeout: 60000
+          fundesc: "等X轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeXAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电X轴原点反馈"
+      - - cmd: "ZformServoDisable"
+          timeout: 8000
+          fundesc: "Z伺服失能"
+        - cmd: "CompressBoardformServoDisable"
+          timeout: 8000
+          fundesc: "压板伺服失能"
+
+  - command: "CmdToSetBattery_2"
+    desc: "安装2号电池"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+        - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"
+        - cmd: "WaitMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手有电池反馈"
+        - cmd: "WaitSetZServoToBat1SafePos"
+          timeout: 8000
+          fundesc: "等Z运动到安全点"   
+        - cmd: "WaitSetYServoToUavBatPos"
+          timeout: 8000
+          fundesc: "等Y轴到飞机电池插入点(卡扣)"     
+      # start
+      - - cmd: "SetSteer3ToOrigin"
+          timeout: 61000
+          fundesc: "3号舵机运动到原点（2仓上）"
+        - cmd: "WaitSetSteer3ToOrigin"
+          timeout: 60000
+          fundesc: "等3号舵机运动到原点（2仓上）"
+        - cmd: "WaitRightBattBoxBlockingPole3Feedback"
+          timeout: 60000
+          fundesc: "等右电池仓挡杆3原点反馈"
+        - cmd: "SetSteer4ToOrigin"
+          timeout: 61000
+          fundesc: "4号舵机运动到原点（2仓下）"
+        - cmd: "WaitSetSteer4ToOrigin"
+          timeout: 60000
+          fundesc: "等4号舵机运动到原点（2仓下）"
+        - cmd: "WaitRightBattBoxBlockingPole4Feedback"
+          timeout: 60000
+          fundesc: "等右电池仓挡杆4原点反馈"
+      - - cmd: "SetSteer1ToHandPos"
+          timeout: 61000
+          fundesc: "1号舵机运动到把手卡位（1仓上）"
+        - cmd: "SetSteer2ToHandPos"
+          timeout: 61000
+          fundesc: "2号舵机运动到把手卡位（1仓下）"
+        - cmd: "SetSteer5ToHandPos"
+          timeout: 61000
+          fundesc: "5号舵机运动到把手卡位（3仓上）"
+        - cmd: "SetSteer6ToHandPos"
+          timeout: 61000
+          fundesc: "6号舵机运动到把手卡位（3仓下）"
+        - cmd: "SetSteer7ToHandPos"
+          timeout: 61000
+          fundesc: "7号舵机运动到把手卡位（4仓上）"
+        - cmd: "SetSteer8ToHandPos"
+          timeout: 61000
+          fundesc: "8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "WaitSetSteer1ToHandPos"
+          timeout: 60000
+          fundesc: "等1号舵机运动到把手卡位（1仓上）"
+        - cmd: "WaitSetSteer2ToHandPos"
+          timeout: 60000
+          fundesc: "等2号舵机运动到把手卡位（1仓下）"
+        - cmd: "WaitSetSteer5ToHandPos"
+          timeout: 60000
+          fundesc: "等5号舵机运动到把手卡位（3仓上）"
+        - cmd: "WaitSetSteer6ToHandPos"
+          timeout: 60000
+          fundesc: "等6号舵机运动到把手卡位（3仓下）"
+        - cmd: "WaitSetSteer7ToHandPos"
+          timeout: 60000
+          fundesc: "等7号舵机运动到把手卡位（4仓上）"
+        - cmd: "WaitSetSteer8ToHandPos"
+          timeout: 60000
+          fundesc: "等8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "SetXServoToBat2ReadyPos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：x到取还电池安全点"
+        - cmd: "WaitSetXServoToBat2ReadyPos"
+          timeout: 60000
+          fundesc: "航站2号电池仓：等X轴运动到电池安全点位置"
+      - - cmd: "SetYServoToBat2InsertPos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：y运动到插入点"
+        - cmd: "WaitSetYServoToBat2InsertPos"
+          timeout: 60000
+          fundesc: "航站2号电池仓：等y运动到插入点"
+      - - cmd: "SetXServoToBat2Pos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：X到电池位置"
+        - cmd: "WaitSetXServoToBat2Pos"
+          timeout: 600000
+          fundesc: "航站2号电池仓：等X轴运动到电池位置"
+      # a
+      - - cmd: "SetZServoToBat2StepPos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：Z轴到压板松开位置"
+        - cmd: "WaitSetZServoToBat2StepPos"
+          timeout: 600000
+          fundesc: "等航站2号电池仓：Z轴到压板松开位置"
+      - - cmd: "SetCompressBoardToReleaseBattery2"
+          timeout: 8000
+          fundesc: "压板到电池2抬起点"
+        - cmd: "WaitSetCompressBoardToReleaseBattery2"
+          timeout: 600000
+          fundesc: "等压板到电池2抬起点"
+      - - cmd: "SetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "把手定位电机运动到原点位置"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到原点位置"
+      # b
+      - - cmd: "SetZServoToBat2RisePos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：Z运动到抬起点"
+        - cmd: "WaitSetZServoToBat2RisePos"
+          timeout: 600000
+          fundesc: "等航站2号电池仓：等Z运动到抬起点"
+      # a
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时"
+      - - cmd: "SetCompressBoardToBattery2"
+          timeout: 8000
+          fundesc: "压板运动到电池2位置"
+        - cmd: "WaitSetCompressBoardToBattery2"
+          timeout: 60000
+          fundesc: "等压板运动到电池2位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时0.5s"
+      # b
+      - - cmd: "SetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "压板运动到原点位置"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 60000
+          fundesc: "等压板运动到原点位置"
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 60000
+          fundesc: "等压紧板原点反馈"
+      - - cmd: "SetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "定位电机运动到原点位置"
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 60000
+          fundesc: "等定位电机运动到原点位置"
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 60000
+          fundesc: "等定位电机原点反馈"
+      - - cmd: "SetSteer3ToHandPos"
+          timeout: 61000
+          fundesc: "3号舵机运动到把手卡位（2仓上）"
+        - cmd: "WaitSetSteer3ToHandPos"
+          timeout: 60000
+          fundesc: "等3号舵机运动到把手卡位（2仓上）"
+        - cmd: "SetSteer4ToHandPos"
+          timeout: 61000
+          fundesc: "4号舵机运动到把手卡位（2仓下）"
+        - cmd: "WaitSetSteer4ToHandPos"
+          timeout: 60000
+          fundesc: "等4号舵机运动到把手卡位（2仓下）"
+      - - cmd: "SetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "把手定位电机运动到原点位置"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到原点位置"
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 60000
+          fundesc: "等把手定位原点反馈"
+      - - cmd: "SetZServoToBat2ReadyRisePos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：Z运动到准备抬起点"
+        - cmd: "WaitSetZServoToBat2ReadyRisePos"
+          timeout: 60000
+          fundesc: "航站2号电池仓：等Z运动到准备抬起点"
+      - - cmd: "SetYServoToBat2ReadyInsertPos"
+          timeout: 8000
+          fundesc: "航站2号电池仓：y运动到准备插入点"
+        - cmd: "WaitSetYServoToBat2ReadyInsertPos"
+          timeout: 60000
+          fundesc: "航站2号电池仓：等y运动到准备插入点"
+      - - cmd: "SetZServoToOrigin"
+          timeout: 8000
+          fundesc: "Z轴运动到原点位置"
+        - cmd: "WaitSetZServoToOrigin"
+          timeout: 600000
+          fundesc: "等Z轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeZAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Z轴原点反馈"
+      - - cmd: "SetYServoToOrigin"
+          timeout: 8000
+          fundesc: "Y轴运动到原点位置"
+        - cmd: "WaitSetYServoToOrigin"
+          timeout: 60000
+          fundesc: "等Y轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeYAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Y轴原点反馈"
+      - - cmd: "SetXServoToOrigin"
+          timeout: 8000
+          fundesc: "X轴运动到原点位置"
+        - cmd: "WaitSetXServoToOrigin"
+          timeout: 60000
+          fundesc: "等X轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeXAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电X轴原点反馈"
+      - - cmd: "ZformServoDisable"
+          timeout: 8000
+          fundesc: "Z伺服失能"
+        - cmd: "CompressBoardformServoDisable"
+          timeout: 8000
+          fundesc: "压板伺服失能"
+
+  - command: "CmdToSetBattery_3"
+    desc: "安装3号电池"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+        - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"
+        - cmd: "WaitMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手有电池反馈"
+        - cmd: "WaitSetZServoToBat1SafePos"
+          timeout: 8000
+          fundesc: "等Z运动到安全点"   
+        - cmd: "WaitSetYServoToUavBatPos"
+          timeout: 8000
+          fundesc: "等Y轴到飞机电池插入点(卡扣)"
+      # start
+      - - cmd: "SetSteer5ToOrigin"
+          timeout: 61000
+          fundesc: "5号舵机运动到原点（3仓上）"
+        - cmd: "WaitSetSteer5ToOrigin"
+          timeout: 60000
+          fundesc: "等5号舵机运动到原点（3仓上）"
+        - cmd: "WaitLeftBattBoxBlockingPole1Feedback"
+          timeout: 60000
+          fundesc: "等左电池仓挡杆1原点反馈"
+        - cmd: "SetSteer6ToOrigin"
+          timeout: 61000
+          fundesc: "6号舵机运动到原点（3仓下）"
+        - cmd: "WaitSetSteer6ToOrigin"
+          timeout: 60000
+          fundesc: "等6号舵机运动到原点（3仓下）"
+        - cmd: "WaitLeftBattBoxBlockingPole2Feedback"
+          timeout: 60000
+          fundesc: "等左电池仓挡杆2原点反馈"
+      - - cmd: "SetSteer1ToHandPos"
+          timeout: 61000
+          fundesc: "1号舵机运动到把手卡位（1仓上）"
+        - cmd: "SetSteer2ToHandPos"
+          timeout: 61000
+          fundesc: "2号舵机运动到把手卡位（1仓下）"
+        - cmd: "SetSteer3ToHandPos"
+          timeout: 61000
+          fundesc: "3号舵机运动到把手卡位（2仓上）"
+        - cmd: "SetSteer4ToHandPos"
+          timeout: 61000
+          fundesc: "4号舵机运动到把手卡位（2仓下）"
+        - cmd: "SetSteer7ToHandPos"
+          timeout: 61000
+          fundesc: "7号舵机运动到把手卡位（4仓上）"
+        - cmd: "SetSteer8ToHandPos"
+          timeout: 61000
+          fundesc: "8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "WaitSetSteer1ToHandPos"
+          timeout: 60000
+          fundesc: "等1号舵机运动到把手卡位（1仓上）"
+        - cmd: "WaitSetSteer2ToHandPos"
+          timeout: 60000
+          fundesc: "等2号舵机运动到把手卡位（1仓下）"
+        - cmd: "WaitSetSteer3ToHandPos"
+          timeout: 60000
+          fundesc: "等3号舵机运动到把手卡位（2仓上）"
+        - cmd: "WaitSetSteer4ToHandPos"
+          timeout: 60000
+          fundesc: "等4号舵机运动到把手卡位（2仓下）"
+        - cmd: "WaitSetSteer7ToHandPos"
+          timeout: 60000
+          fundesc: "等7号舵机运动到把手卡位（4仓上）"
+        - cmd: "WaitSetSteer8ToHandPos"
+          timeout: 60000
+          fundesc: "等8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "SetXServoToBat3ReadyPos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：x到取还电池安全点"
+        - cmd: "WaitSetXServoToBat3ReadyPos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等X轴运动到电池安全点位置"
+      - - cmd: "SetYServoToBat3InsertPos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：y运动到插入点"
+        - cmd: "WaitSetYServoToBat3InsertPos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等y运动到插入点"
+      - - cmd: "SetXServoToBat3Pos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：X到电池位置"
+        - cmd: "WaitSetXServoToBat3Pos"
+          timeout: 600000
+          fundesc: "航站3号电池仓：等X轴运动到电池位置"
+        #a
+      - - cmd: "SetZServoToBat3StepPos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：Z轴到压板松开位置"
+        - cmd: "WaitSetZServoToBat3StepPos"
+          timeout: 600000
+          fundesc: "等航站3号电池仓：Z轴到压板松开位置"
+      - - cmd: "SetCompressBoardToReleaseBattery3"
+          timeout: 8000
+          fundesc: "压板到电池3抬起点"
+        - cmd: "WaitSetCompressBoardToReleaseBattery3"
+          timeout: 600000
+          fundesc: "等压板到电池3抬起点"
+      - - cmd: "SetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "把手定位电机运动到原点位置"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到原点位置"
+      # b
+      - - cmd: "SetZServoToBat3RisePos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：Z运动到抬起点"
+        - cmd: "WaitSetZServoToBat3RisePos"
+          timeout: 600000
+          fundesc: "等航站3号电池仓：等Z运动到抬起点"
+      # c
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时"
+      - - cmd: "SetCompressBoardToBattery3"
+          timeout: 8000
+          fundesc: "压板运动到电池3位置"
+        - cmd: "WaitSetCompressBoardToBattery3"
+          timeout: 60000
+          fundesc: "等压板运动到电池3位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时0.5s"
+
+      - - cmd: "SetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "压板运动到原点位置"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 60000
+          fundesc: "等压板运动到原点位置"
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 60000
+          fundesc: "等压紧板原点反馈"
+      - - cmd: "SetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "定位电机运动到原点位置"
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 60000
+          fundesc: "等定位电机运动到原点位置"
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 60000
+          fundesc: "等定位电机原点反馈"
+      - - cmd: "SetSteer5ToHandPos"
+          timeout: 61000
+          fundesc: "5号舵机运动到把手卡位（3仓上）"
+        - cmd: "WaitSetSteer5ToHandPos"
+          timeout: 60000
+          fundesc: "等5号舵机运动到把手卡位（3仓上）"
+        - cmd: "SetSteer6ToHandPos"
+          timeout: 61000
+          fundesc: "6号舵机运动到把手卡位（3仓下）"
+        - cmd: "WaitSetSteer6ToHandPos"
+          timeout: 60000
+          fundesc: "等6号舵机运动到把手卡位（3仓下）"
+      - - cmd: "SetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "把手定位电机运动到原点位置"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到原点位置"
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 60000
+          fundesc: "等把手定位原点反馈"
+      - - cmd: "SetZServoToBat3ReadyRisePos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：Z运动到准备抬起点"
+        - cmd: "WaitSetZServoToBat3ReadyRisePos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等Z运动到准备抬起点"
+      - - cmd: "SetYServoToBat3ReadyInsertPos"
+          timeout: 8000
+          fundesc: "航站3号电池仓：y运动到准备插入点"
+        - cmd: "WaitSetYServoToBat3ReadyInsertPos"
+          timeout: 60000
+          fundesc: "航站3号电池仓：等y运动到准备插入点"
+      - - cmd: "SetZServoToOrigin"
+          timeout: 8000
+          fundesc: "Z轴运动到原点位置"
+        - cmd: "WaitSetZServoToOrigin"
+          timeout: 600000
+          fundesc: "等Z轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeZAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Z轴原点反馈"
+      - - cmd: "SetYServoToOrigin"
+          timeout: 8000
+          fundesc: "Y轴运动到原点位置"
+        - cmd: "WaitSetYServoToOrigin"
+          timeout: 60000
+          fundesc: "等Y轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeYAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Y轴原点反馈"
+      - - cmd: "SetXServoToOrigin"
+          timeout: 8000
+          fundesc: "X轴运动到原点位置"
+        - cmd: "WaitSetXServoToOrigin"
+          timeout: 60000
+          fundesc: "等X轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeXAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电X轴原点反馈"
+      - - cmd: "ZformServoDisable"
+          timeout: 8000
+          fundesc: "Z伺服失能"
+        - cmd: "CompressBoardformServoDisable"
+          timeout: 8000
+          fundesc: "压板伺服失能"
+
+  - command: "CmdToSetBattery_4"
+    desc: "安装4号电池"
+    seq_grp:
+      # 检测
+      - - cmd: "WaitPlatformToOrigin"
+          timeout: 8000
+          fundesc: "等平台运动到原点"
+        - cmd: "WaitPlatformAircraftDetectFeedback"
+          timeout: 8000
+          fundesc: "等升降平台原点反馈"
+        - cmd: "WaitMachineHandHaveBattFeedback"
+          timeout: 8000
+          fundesc: "等机械手有电池反馈"
+        - cmd: "WaitSetZServoToBat1SafePos"
+          timeout: 8000
+          fundesc: "等Z运动到安全点"   
+        - cmd: "WaitSetYServoToUavBatPos"
+          timeout: 8000
+          fundesc: "等Y轴到飞机电池插入点(卡扣)"
+      # start
+      - - cmd: "SetSteer7ToOrigin"
+          timeout: 61000
+          fundesc: "7号舵机运动到原点（4仓上）"
+        - cmd: "WaitSetSteer7ToOrigin"
+          timeout: 60000
+          fundesc: "等7号舵机运动到原点（4仓上）"
+        - cmd: "WaitLeftBattBoxBlockingPole3Feedback"
+          timeout: 60000
+          fundesc: "等左电池仓挡杆3原点反馈"
+        - cmd: "SetSteer8ToOrigin"
+          timeout: 61000
+          fundesc: "8号舵机运动到原点（4仓下）"
+        - cmd: "WaitSetSteer8ToOrigin"
+          timeout: 60000
+          fundesc: "等8号舵机运动到原点（4仓下）"
+        - cmd: "WaitLeftBattBoxBlockingPole4Feedback"
+          timeout: 60000
+          fundesc: "等左电池仓挡杆4原点反馈"
+      - - cmd: "SetSteer1ToHandPos"
+          timeout: 61000
+          fundesc: "1号舵机运动到把手卡位（1仓上）"
+        - cmd: "SetSteer2ToHandPos"
+          timeout: 61000
+          fundesc: "2号舵机运动到把手卡位（1仓下）"
+        - cmd: "SetSteer3ToHandPos"
+          timeout: 61000
+          fundesc: "3号舵机运动到把手卡位（2仓上）"
+        - cmd: "SetSteer4ToHandPos"
+          timeout: 61000
+          fundesc: "4号舵机运动到把手卡位（2仓下）"
+        - cmd: "SetSteer5ToHandPos"
+          timeout: 61000
+          fundesc: "5号舵机运动到把手卡位（3仓上）"
+        - cmd: "SetSteer6ToHandPos"
+          timeout: 61000
+          fundesc: "6号舵机运动到把手卡位（3仓下）"
+      - - cmd: "WaitSetSteer1ToHandPos"
+          timeout: 60000
+          fundesc: "等1号舵机运动到把手卡位（1仓上）"
+        - cmd: "WaitSetSteer2ToHandPos"
+          timeout: 60000
+          fundesc: "等2号舵机运动到把手卡位（1仓下）"
+        - cmd: "WaitSetSteer3ToHandPos"
+          timeout: 60000
+          fundesc: "等3号舵机运动到把手卡位（2仓上）"
+        - cmd: "WaitSetSteer4ToHandPos"
+          timeout: 60000
+          fundesc: "等4号舵机运动到把手卡位（2仓下）"
+        - cmd: "WaitSetSteer5ToHandPos"
+          timeout: 60000
+          fundesc: "等5号舵机运动到把手卡位（3仓上）"
+        - cmd: "WaitSetSteer6ToHandPos"
+          timeout: 60000
+          fundesc: "等6号舵机运动到把手卡位（3仓下）"
+      - - cmd: "SetXServoToBat4ReadyPos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：x到取还电池安全点"
+        - cmd: "WaitSetXServoToBat4ReadyPos"
+          timeout: 60000
+          fundesc: "航站4号电池仓：等X轴运动到电池安全点位置"
+      - - cmd: "SetYServoToBat4InsertPos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：y运动到插入点"
+        - cmd: "WaitSetYServoToBat4InsertPos"
+          timeout: 60000
+          fundesc: "航站4号电池仓：等y运动到插入点"
+      - - cmd: "SetXServoToBat4Pos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：X到电池位置"
+        - cmd: "WaitSetXServoToBat4Pos"
+          timeout: 600000
+          fundesc: "航站4号电池仓：等X轴运动到电池位置"
+        #a
+      - - cmd: "SetZServoToBat4StepPos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：Z轴到压板松开位置"
+        - cmd: "WaitSetZServoToBat4StepPos"
+          timeout: 600000
+          fundesc: "等航站4号电池仓：Z轴到压板松开位置"
+      - - cmd: "SetCompressBoardToReleaseBattery4"
+          timeout: 8000
+          fundesc: "压板到电池4抬起点"
+        - cmd: "WaitSetCompressBoardToReleaseBattery4"
+          timeout: 600000
+          fundesc: "等压板到电池4抬起点"
+      - - cmd: "SetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "把手定位电机运动到原点位置"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到原点位置"
+      # b
+      - - cmd: "SetZServoToBat4RisePos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：Z运动到抬起点"
+        - cmd: "WaitSetZServoToBat4RisePos"
+          timeout: 600000
+          fundesc: "等航站4号电池仓：等Z运动到抬起点"
+      # c
+      - - cmd: "SleepMs"
+          timeout: 1000
+          fundesc: "延时"
+      - - cmd: "SetCompressBoardToBattery4"
+          timeout: 8000
+          fundesc: "压板运动到电池4位置"
+        - cmd: "WaitSetCompressBoardToBattery4"
+          timeout: 60000
+          fundesc: "等压板运动到电池4位置"
+      - - cmd: "SleepMs"
+          timeout: 500
+          fundesc: "延时0.5s"
+      - - cmd: "SetCompressBoardToOrigin"
+          timeout: 8000
+          fundesc: "压板运动到原点位置"
+        - cmd: "WaitSetCompressBoardToOrigin"
+          timeout: 60000
+          fundesc: "等压板运动到原点位置"
+        - cmd: "WaitCompressBoardOriginFeedback"
+          timeout: 60000
+          fundesc: "等压紧板原点反馈"
+      - - cmd: "SetPositioningServoToOrigin"
+          timeout: 8000
+          fundesc: "定位电机运动到原点位置"
+        - cmd: "WaitSetPositioningServoToOrigin"
+          timeout: 60000
+          fundesc: "等定位电机运动到原点位置"
+        - cmd: "WaitPositioningOriginFeedback"
+          timeout: 60000
+          fundesc: "等定位电机原点反馈"
+      - - cmd: "SetSteer7ToHandPos"
+          timeout: 61000
+          fundesc: "7号舵机运动到把手卡位（4仓上）"
+        - cmd: "WaitSetSteer7ToHandPos"
+          timeout: 60000
+          fundesc: "等7号舵机运动到把手卡位（4仓上）"
+        - cmd: "SetSteer8ToHandPos"
+          timeout: 61000
+          fundesc: "8号舵机运动到把手卡位（4仓下）"
+        - cmd: "WaitSetSteer8ToHandPos"
+          timeout: 60000
+          fundesc: "等8号舵机运动到把手卡位（4仓下）"
+      - - cmd: "SetHandlePositioningToOrigin"
+          timeout: 8000
+          fundesc: "把手定位电机运动到原点位置"
+        - cmd: "WaitSetHandlePositioningToOrigin"
+          timeout: 60000
+          fundesc: "等把手定位电机运动到原点位置"
+        - cmd: "WaitHandlePositioningOriginFeedback"
+          timeout: 60000
+          fundesc: "等把手定位原点反馈"
+      - - cmd: "SetZServoToBat4ReadyRisePos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：Z运动到准备抬起点"
+        - cmd: "WaitSetZServoToBat4ReadyRisePos"
+          timeout: 60000
+          fundesc: "航站4号电池仓：等Z运动到准备抬起点"
+      - - cmd: "SetYServoToBat4ReadyInsertPos"
+          timeout: 8000
+          fundesc: "航站4号电池仓：y运动到准备插入点"
+        - cmd: "WaitSetYServoToBat4ReadyInsertPos"
+          timeout: 60000
+          fundesc: "航站4号电池仓：等y运动到准备插入点"
+      - - cmd: "SetZServoToOrigin"
+          timeout: 8000
+          fundesc: "Z轴运动到原点位置"
+        - cmd: "WaitSetZServoToOrigin"
+          timeout: 600000
+          fundesc: "等Z轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeZAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Z轴原点反馈"
+      - - cmd: "SetYServoToOrigin"
+          timeout: 8000
+          fundesc: "Y轴运动到原点位置"
+        - cmd: "WaitSetYServoToOrigin"
+          timeout: 60000
+          fundesc: "等Y轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeYAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电Y轴原点反馈"
+      - - cmd: "SetXServoToOrigin"
+          timeout: 8000
+          fundesc: "X轴运动到原点位置"
+        - cmd: "WaitSetXServoToOrigin"
+          timeout: 60000
+          fundesc: "等X轴运动到原点位置"
+      - - cmd: "WaitBatteryChangeXAxisOriginFeedback"
+          timeout: 8000
+          fundesc: "等换电X轴原点反馈"
+      - - cmd: "ZformServoDisable"
+          timeout: 8000
+          fundesc: "Z伺服失能"
+        - cmd: "CompressBoardformServoDisable"
+          timeout: 8000
+          fundesc: "压板伺服失能"
